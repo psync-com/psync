@@ -152,8 +152,8 @@
           <p class="hint">Se lo preguntamos a todas las personas. Tu respuesta es confidencial y nos ayuda a cuidarte mejor.</p>
           <div class="choice-group">
             <label class="choice"><input type="radio" name="riesgo" value="no">No</label>
-            <label class="choice"><input type="radio" name="riesgo" value="si">Sí, en algún momento</label>
-            <label class="choice"><input type="radio" name="riesgo" value="urgente">Sí, y siento que estoy en riesgo ahora</label>
+            <label class="choice"><input type="radio" name="riesgo" value="medio">Sí, en algún momento</label>
+            <label class="choice"><input type="radio" name="riesgo" value="alto">Sí, y siento que estoy en riesgo ahora</label>
           </div>
           <div class="alerta-riesgo" id="alerta-riesgo" hidden>
             <strong>Gracias por contárnoslo. No tienes que esperar a tu sesión.</strong><br>
@@ -378,7 +378,7 @@
   // ----- Aviso de riesgo -----
   document.querySelectorAll('input[name="riesgo"]').forEach((r) => r.addEventListener('change', () => {
     const v = document.querySelector('input[name="riesgo"]:checked')?.value;
-    document.getElementById('alerta-riesgo').hidden = !(v === 'si' || v === 'urgente');
+    document.getElementById('alerta-riesgo').hidden = !(v === 'medio' || v === 'alto');
   }));
 
   // ----- Envío -----
