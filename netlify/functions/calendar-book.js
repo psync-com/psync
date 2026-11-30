@@ -7,8 +7,21 @@ const RESEND_KEY   = process.env.RESEND_API_KEY;
 // Set RESEND_FROM in Netlify env vars once you verify a domain in Resend (e.g. hola@psync.cl).
 // Without it, only psync.cl@gmail.com can receive (onboarding@resend.dev restriction).
 const RESEND_FROM  = process.env.RESEND_FROM || 'onboarding@resend.dev';
-const SUPA_URL     = process.env.SUPABASE_URL;
-const SUPA_KEY     = process.env.SUPABASE_ANON_KEY;
+// Clave pública (anon): solo puede llamar a las funciones acotadas reservar_sesion,
+// estado_sesion_token y confirmar_sesion_token; no puede leer la tabla sesiones.
+const SUPA_URL     = process.env.SUPABASE_URL || 'https://ngtkghhjkdrwcxavktxu.supabase.co';
+const SUPA_KEY     = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ndGtnaGhqa2Ryd2N4YXZrdHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MTkxNjAsImV4cCI6MjA5NTQ5NTE2MH0.MB3RlA5iFdd1PB62ftx6pqfkucZTNbBnpQ_641G86I0';
+
+async function rpc(nombre, args) {
+  const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${nombre}`, {
+    method: 'POST',
+    headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+  });
+  const txt = await r.text();
+  if (!r.ok) throw new Error(`Supabase ${nombre}: ${r.status} ${txt}`);
+  return txt ? JSON.parse(txt) : null;
+}
 const TEAM_EMAIL   = 'psync.cl@gmail.com';
 
 const CORS = {
@@ -79,21 +92,11 @@ exports.handler = async (event) => {
       return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Faltan campos requeridos' }) };
     }
 
-    const supaHeaders = {
-      apikey: SUPA_KEY,
-      Authorization: `Bearer ${SUPA_KEY}`,
-      'Content-Type': 'application/json',
-    };
-
     // Validate token if psychologist flow
     if (token) {
-      const chk = await fetch(
-        `${SUPA_URL}/rest/v1/sesiones?token=eq.${encodeURIComponent(token)}&select=estado`,
-        { headers: supaHeaders }
-      );
-      const chkData = await chk.json();
-      if (!chkData.length) return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Link inválido o expirado' }) };
-      if (chkData[0].estado === 'confirmada') return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Este link ya fue utilizado' }) };
+      const estadoToken = await rpc('estado_sesion_token', { p_token: token });
+      if (!estadoToken) return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Link inválido o expirado' }) };
+      if (estadoToken === 'confirmada') return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Este link ya fue utilizado' }) };
     }
 
     // Build datetime strings with Chile timezone offset
@@ -144,33 +147,21 @@ exports.handler = async (event) => {
 
     console.log(`Evento creado: ${googleEventId} | Meet: ${meetLink}`);
 
-    // Persist to Supabase
-    if (token) {
-      await fetch(
-        `${SUPA_URL}/rest/v1/sesiones?token=eq.${encodeURIComponent(token)}`,
-        {
-          method: 'PATCH',
-          headers: supaHeaders,
-          body: JSON.stringify({
-            nombre, email, fecha, hora_inicio,
-            google_event_id: googleEventId,
-            meet_link: meetLink,
-            estado: 'confirmada',
-          }),
-        }
-      );
-    } else {
-      await fetch(`${SUPA_URL}/rest/v1/sesiones`, {
-        method: 'POST',
-        headers: { ...supaHeaders, Prefer: 'return=minimal' },
-        body: JSON.stringify({
-          tipo, nombre, email, fecha, hora_inicio,
-          google_event_id: googleEventId,
-          meet_link: meetLink,
-          estado: 'confirmada',
-          paciente_id: paciente_id || null,
-        }),
-      });
+    // Persist to Supabase (si falla, la hora ya quedó en Google Calendar y el correo igual sale)
+    try {
+      if (token) {
+        await rpc('confirmar_sesion_token', {
+          p_token: token, p_nombre: nombre, p_email: email, p_fecha: fecha, p_hora: hora_inicio,
+          p_google_event_id: googleEventId, p_meet_link: meetLink,
+        });
+      } else {
+        await rpc('reservar_sesion', {
+          p_tipo: tipo, p_paciente_id: paciente_id || null, p_nombre: nombre, p_email: email,
+          p_fecha: fecha, p_hora: hora_inicio, p_google_event_id: googleEventId, p_meet_link: meetLink,
+        });
+      }
+    } catch (e) {
+      console.error('No se pudo guardar la sesión en Supabase (evento ya creado en Calendar):', e.message);
     }
 
     // ── Email ──────────────────────────────────────────────────────────────
