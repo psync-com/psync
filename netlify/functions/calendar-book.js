@@ -203,6 +203,8 @@ exports.handler = async (event) => {
       ${meetBlock}
     </div>
 
+    ${tipo === 'arquitectura' ? '<p style="margin:24px 0 0;line-height:1.65;color:#3D2212;">El valor de la Sesión de Arquitectura es <strong>$25.000</strong>. Te escribiremos para coordinar el pago antes de la sesión.</p>' : ''}
+
     ${cnipBlock}
 
     <p style="margin-top:28px;color:#7A5840;font-size:13px;line-height:1.6;">¿Necesitas reprogramar? Responde este correo o escríbenos a <a href="mailto:${TEAM_EMAIL}" style="color:#6B3C24;font-weight:600;">${TEAM_EMAIL}</a></p>

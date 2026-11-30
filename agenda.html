@@ -95,7 +95,7 @@
           </label>
         </div>
         <button class="btn btn--solid booking-confirm-btn" id="confirm-btn" onclick="irAlPago()">
-          Continuar al pago →
+          <span id="confirm-btn-text">Continuar al pago →</span>
         </button>
         <p class="booking-feedback" id="booking-feedback"></p>
       </div>
@@ -156,6 +156,7 @@
         <span class="mono eyebrow">Sesión agendada</span>
         <h1>¡Listo!</h1>
         <p id="confirm-main-msg">Confirmamos tu reserva y te enviamos un correo con todos los detalles.</p>
+        <p id="confirm-pago-nota" hidden style="font-size:0.95rem;">El valor de la Sesión de Arquitectura es <strong>$25.000</strong>. Te escribiremos para coordinar el pago antes de la sesión.</p>
         <div class="booking-meet-box" id="confirm-meet-box" hidden>
           <span class="mono" style="font-size:0.7rem; color:var(--ink-soft);">Videollamada</span>
           <a id="confirm-meet-link" href="#" target="_blank" rel="noopener" class="meet-link" style="display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;">🎥 Entrar a videollamada</a>
@@ -193,6 +194,22 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
 <script>
+// Pago online con Webpay: desactivado mientras no haya credenciales de producción
+// de Transbank (webpay-init usa el ambiente de integración). Con false, la reserva
+// se confirma directo y el pago de $25.000 se coordina aparte.
+const PAGO_ONLINE = false;
+if (!PAGO_ONLINE) {
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.getElementById('confirm-btn-text');
+    if (b) b.textContent = 'Reservar mi sesión →';
+    const n = document.getElementById('confirm-pago-nota');
+    if (n) n.hidden = false;
+    const be = document.querySelector('#state-booking-error h1');
+    if (be) be.textContent = 'No pudimos confirmar tu reserva';
+    const bp = document.querySelector('#state-booking-error h1 + p');
+    if (bp) bp.textContent = 'Hubo un problema al reservar tu hora. Escríbenos y te coordinamos la sesión.';
+  });
+}
 // Header: transparente arriba del todo, sólido al hacer scroll
 (function () {
   const h = document.querySelector('header');
@@ -361,6 +378,13 @@ function irAlPago() {
     fecha: selectedSlot.date,
     hora_inicio: selectedSlot.hora,
   }));
+
+  if (!PAGO_ONLINE) {
+    const btn = document.getElementById('confirm-btn');
+    if (btn) btn.disabled = true;
+    completarReservaPostPago();
+    return;
+  }
 
   const [y, mo, d] = selectedSlot.date.split('-').map(Number);
   const dow = new Date(y, mo - 1, d).getDay();
