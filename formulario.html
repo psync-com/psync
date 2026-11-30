@@ -386,6 +386,7 @@
   const submitBtn = document.getElementById('submit-btn');
   const submitError = document.getElementById('submit-error');
   psyncBloquearEnter(form);
+  const emailPendiente = psyncActivarSugerenciaEmail(document.getElementById('email'));
 
   const getVal = (id) => {
     const el = document.getElementById(id);
@@ -415,6 +416,7 @@
       { el: $('nombre'), ok: !!nombre, msg: 'Escribe tu nombre.' },
       { el: $('edad'), ok: edadNum >= 1 && edadNum <= 110, msg: 'Escribe tu edad (o la de quien hará la terapia).' },
       { el: $('email'), ok: psyncEmailValido(email), msg: 'Revisa tu correo: debe tener la forma nombre@dominio.com' },
+      { el: $('email'), ok: !emailPendiente(), msg: 'Revisa la sugerencia: corrige tu correo o confirma que está bien así.' },
       { el: $('telefono'), ok: psyncTelefonoValido(getVal('telefono')), msg: 'Escribe un teléfono de contacto (ej: +56 9 1234 5678).' },
       { el: $n('area'), ok: !!getRadio('area'), msg: 'Elige el área que más se acerca a lo que te pasa.' },
       { el: $('motivo'), ok: !!getVal('motivo'), msg: 'Cuéntanos brevemente qué te trae a terapia.' },

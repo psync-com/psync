@@ -2415,3 +2415,16 @@ input[type="range"] {
 /* Casilla de consentimiento */
 .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; cursor: pointer; }
 .consent input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent, #4B1E23); }
+
+/* Sugerencia de correo ("¿Quisiste decir gmail.com?") */
+.email-sugerencia {
+  margin-top: 10px; padding: 10px 12px; border-radius: 10px;
+  background: #FDF6E7; border: 1px solid #EAD6A8; font-size: 0.9rem;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.email-sugerencia button {
+  border: 1px solid var(--accent, #4B1E23); background: var(--accent, #4B1E23); color: #fff;
+  border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 0.85rem; cursor: pointer;
+}
+.email-sugerencia button.secundario { background: transparent; color: var(--accent, #4B1E23); }
+.email-sugerencia[hidden], .alerta-riesgo[hidden] { display: none !important; }
