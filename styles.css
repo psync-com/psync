@@ -2394,3 +2394,24 @@ input[type="range"] {
   background: var(--bg);
   color: var(--ink);
 }
+
+/* ----- Validación de formularios (form-validation.js) ----- */
+.req { color: var(--accent, #4B1E23); font-weight: 600; margin-left: 2px; }
+.field--error > label,
+.field--error .field-label { color: #A3261E; }
+.field--error input:not([type=radio]):not([type=checkbox]):not([type=range]),
+.field--error textarea { border-color: #A3261E !important; }
+.field--error .choice { border-color: #D9A09A; }
+.field-error-msg { color: #A3261E; font-size: 0.85rem; margin: 8px 0 0; }
+
+/* Aviso de riesgo en el formulario de pacientes */
+.alerta-riesgo {
+  margin-top: 16px; padding: 16px 18px; border-radius: 12px;
+  background: #FBEDEA; border: 1px solid #E2B4AD; color: #4B1E23;
+  font-size: 0.95rem; line-height: 1.55;
+}
+.alerta-riesgo a { color: #4B1E23; font-weight: 700; }
+
+/* Casilla de consentimiento */
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; line-height: 1.5; cursor: pointer; }
+.consent input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent, #4B1E23); }

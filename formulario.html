@@ -92,27 +92,27 @@
     <!-- 01 — DATOS DE CONTACTO -->
     <section class="form-section" data-step="1">
       <div class="form-shell">
-        <span class="step-label">01 / 07 — Datos de contacto</span>
+        <span class="step-label">01 / 06 — Datos de contacto</span>
         <h2>Empecemos por lo básico</h2>
         <p class="section-desc">Así podemos contactarte para coordinar tu Sesión de Arquitectura.</p>
 
         <div class="row-2">
           <div class="field">
-            <label for="nombre">Nombre completo</label>
+            <label for="nombre">Nombre completo <span class="req">*</span></label>
             <input type="text" id="nombre" name="nombre" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="edad">Edad</label>
+            <label for="edad">Edad <span class="req">*</span></label>
             <input type="number" id="edad" name="edad" min="1" max="110" inputmode="numeric">
           </div>
         </div>
         <div class="row-2">
           <div class="field">
-            <label for="email">Correo electrónico</label>
+            <label for="email">Correo electrónico <span class="req">*</span></label>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="telefono">Teléfono</label>
+            <label for="telefono">Teléfono <span class="req">*</span></label>
             <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="+56 9 ...">
           </div>
         </div>
@@ -122,12 +122,12 @@
     <!-- 02 — MOTIVO DE CONSULTA -->
     <section class="form-section" data-step="2">
       <div class="form-shell">
-        <span class="step-label">02 / 07 — Motivo de consulta</span>
+        <span class="step-label">02 / 06 — Motivo de consulta</span>
         <h2>¿Qué te trae a terapia?</h2>
         <p class="section-desc">No hace falta que tengas un diagnóstico ni una palabra exacta para esto — solo cuéntanos lo que sientes que necesitas trabajar.</p>
 
         <div class="field">
-          <label>Área principal</label>
+          <label>Área principal <span class="req">*</span></label>
           <div class="choice-group">
             <label class="choice"><input type="radio" name="area" value="ansiedad">Ansiedad</label>
             <label class="choice"><input type="radio" name="area" value="animo_bajo">Ánimo bajo / depresión</label>
@@ -142,9 +142,24 @@
         </div>
 
         <div class="field">
-          <label for="motivo">Cuéntanos con tus palabras</label>
+          <label for="motivo">Cuéntanos con tus palabras <span class="req">*</span></label>
           <p class="hint">¿Qué está pasando? ¿Qué te gustaría que fuera distinto?</p>
           <textarea id="motivo" name="motivo" rows="4" autocomplete="off"></textarea>
+        </div>
+
+        <div class="field">
+          <label>En las últimas semanas, ¿has tenido pensamientos de hacerte daño o de quitarte la vida? <span class="req">*</span></label>
+          <p class="hint">Se lo preguntamos a todas las personas. Tu respuesta es confidencial y nos ayuda a cuidarte mejor.</p>
+          <div class="choice-group">
+            <label class="choice"><input type="radio" name="riesgo" value="no">No</label>
+            <label class="choice"><input type="radio" name="riesgo" value="si">Sí, en algún momento</label>
+            <label class="choice"><input type="radio" name="riesgo" value="urgente">Sí, y siento que estoy en riesgo ahora</label>
+          </div>
+          <div class="alerta-riesgo" id="alerta-riesgo" hidden>
+            <strong>Gracias por contárnoslo. No tienes que esperar a tu sesión.</strong><br>
+            Si sientes que estás en riesgo ahora, llama gratis al <a href="tel:*4141">*4141</a> (Línea de Prevención del Suicidio, 24 horas, todos los días), al <a href="tel:131">131</a> (SAMU) o acude al servicio de urgencia más cercano.<br>
+            Igual puedes terminar el formulario: nuestro equipo te va a contactar a la brevedad.
+          </div>
         </div>
       </div>
     </section>
@@ -152,7 +167,7 @@
     <!-- 03 — HISTORIAL -->
     <section class="form-section" data-step="3">
       <div class="form-shell">
-        <span class="step-label">03 / 07 — Tu historial</span>
+        <span class="step-label">03 / 06 — Tu historial</span>
         <h2>Un poco de contexto</h2>
         <p class="section-desc">Todas las preguntas de esta sección son opcionales, pero nos ayudan mucho a diseñar tu match.</p>
 
@@ -188,7 +203,7 @@
     <!-- 04 — PREFERENCIAS DEL TERAPEUTA -->
     <section class="form-section" data-step="4">
       <div class="form-shell">
-        <span class="step-label">04 / 07 — Tu terapeuta ideal</span>
+        <span class="step-label">04 / 06 — Tu terapeuta ideal</span>
         <h2>¿Cómo te gustaría que fuera tu terapeuta?</h2>
         <p class="section-desc">No tienes que tener todo claro — "sin preferencia" es una respuesta perfectamente válida.</p>
 
@@ -239,11 +254,11 @@
     <!-- 05 — LOGÍSTICA -->
     <section class="form-section" data-step="5">
       <div class="form-shell">
-        <span class="step-label">05 / 07 — Logística</span>
+        <span class="step-label">05 / 06 — Logística</span>
         <h2>Modalidad, horario y presupuesto</h2>
 
         <div class="field">
-          <label>Modalidad</label>
+          <label>Modalidad <span class="req">*</span></label>
           <div class="choice-group">
             <label class="choice"><input type="radio" name="modalidad" value="online">Online</label>
             <label class="choice"><input type="radio" name="modalidad" value="presencial">Presencial</label>
@@ -252,7 +267,7 @@
         </div>
 
         <div class="field">
-          <label>¿Qué horarios te acomodan? <span style="font-weight:400; color:var(--ink-soft);">(puedes elegir más de uno)</span></label>
+          <label>¿Qué horarios te acomodan? <span class="req">*</span> <span style="font-weight:400; color:var(--ink-soft);">(puedes elegir más de uno)</span></label>
           <div class="choice-group">
             <label class="choice"><input type="checkbox" name="horario" value="mañana">Mañana</label>
             <label class="choice"><input type="checkbox" name="horario" value="tarde">Tarde</label>
@@ -262,7 +277,7 @@
         </div>
 
         <div class="field">
-          <label for="presupuesto">Presupuesto aproximado por sesión (CLP)</label>
+          <label for="presupuesto">Presupuesto aproximado por sesión (CLP) <span class="req">*</span></label>
           <p class="hint">Esto nos ayuda a recomendarte opciones que realmente puedas sostener en el tiempo.</p>
           <input type="text" id="presupuesto" name="presupuesto" inputmode="numeric" pattern="[0-9]*" placeholder="Ej: 30000" oninput="this.value = this.value.replace(/\D/g, '')">
         </div>
@@ -283,6 +298,12 @@
             <label class="choice"><input type="radio" name="como" value="recomendacion_profesional">Recomendación de un profesional de salud</label>
             <label class="choice"><input type="radio" name="como" value="otro">Otro</label>
           </div>
+        </div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" id="consentimiento" name="consentimiento">
+            <span>Acepto los <a href="terminos.html" target="_blank">Términos y Condiciones</a> y la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a>, y autorizo a PSYNC a usar la información que entrego, incluida la relativa a mi salud, solo para coordinar mi Sesión de Arquitectura y diseñar mi match. <span class="req">*</span></span>
+          </label>
         </div>
 
         <div class="submit-section">
@@ -307,6 +328,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
+<script src="form-validation.js"></script>
 <script>
   // Header: transparente arriba del todo, sólido al hacer scroll
   (function () {
@@ -353,10 +375,17 @@
   }
   document.querySelectorAll('input[name="historial_terapia"]').forEach((r) => r.addEventListener('change', syncExpTerapia));
 
+  // ----- Aviso de riesgo -----
+  document.querySelectorAll('input[name="riesgo"]').forEach((r) => r.addEventListener('change', () => {
+    const v = document.querySelector('input[name="riesgo"]:checked')?.value;
+    document.getElementById('alerta-riesgo').hidden = !(v === 'si' || v === 'urgente');
+  }));
+
   // ----- Envío -----
   const form = document.getElementById('psync-form');
   const submitBtn = document.getElementById('submit-btn');
   const submitError = document.getElementById('submit-error');
+  psyncBloquearEnter(form);
 
   const getVal = (id) => {
     const el = document.getElementById(id);
@@ -378,10 +407,25 @@
 
     const nombre = getVal('nombre');
     const email = getVal('email');
+    const $ = (id) => document.getElementById(id);
+    const $n = (name) => document.querySelector(`input[name="${name}"]`);
+    const edadNum = parseInt(getVal('edad') || '', 10);
 
-    if (!nombre || !email) {
-      submitError.textContent = 'Por favor completa al menos tu nombre y correo electrónico (sección 1).';
-      document.querySelector('.form-section[data-step="1"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const valido = psyncValidar([
+      { el: $('nombre'), ok: !!nombre, msg: 'Escribe tu nombre.' },
+      { el: $('edad'), ok: edadNum >= 1 && edadNum <= 110, msg: 'Escribe tu edad (o la de quien hará la terapia).' },
+      { el: $('email'), ok: psyncEmailValido(email), msg: 'Revisa tu correo: debe tener la forma nombre@dominio.com' },
+      { el: $('telefono'), ok: psyncTelefonoValido(getVal('telefono')), msg: 'Escribe un teléfono de contacto (ej: +56 9 1234 5678).' },
+      { el: $n('area'), ok: !!getRadio('area'), msg: 'Elige el área que más se acerca a lo que te pasa.' },
+      { el: $('motivo'), ok: !!getVal('motivo'), msg: 'Cuéntanos brevemente qué te trae a terapia.' },
+      { el: $n('riesgo'), ok: !!getRadio('riesgo'), msg: 'Por favor responde esta pregunta.' },
+      { el: $n('modalidad'), ok: !!getRadio('modalidad'), msg: 'Elige una modalidad.' },
+      { el: $n('horario'), ok: getCheckboxes('horario').length > 0, msg: 'Elige al menos un horario.' },
+      { el: $('presupuesto'), ok: !!getVal('presupuesto'), msg: 'Indica un presupuesto aproximado.' },
+      { el: $('consentimiento'), ok: $('consentimiento').checked, msg: 'Necesitamos tu autorización para continuar.' },
+    ]);
+    if (!valido) {
+      submitError.textContent = 'Faltan algunos datos. Te marcamos en rojo lo que hay que completar.';
       return;
     }
 
@@ -391,7 +435,9 @@
     const edadVal = getVal('edad');
     const presupuestoVal = getVal('presupuesto');
 
+    const pacienteId = crypto.randomUUID();
     const formData = {
+      id: pacienteId,
       nombre,
       email,
       telefono: getVal('telefono'),
@@ -411,15 +457,17 @@
       gen_pref: getRadio('gen_pref'),
       edad_terapeuta: getRadio('edad_terapeuta'),
       como: getRadio('como'),
+      riesgo: getRadio('riesgo'),
+      consentimiento: true,
+      consentimiento_fecha: new Date().toISOString(),
       estado: 'formulario',
     };
 
     try {
-      const { data: paciente, error: errPaciente } = await psyncDB
+      const { error: errPaciente } = await psyncDB
         .from('pacientes')
-        .insert(formData)
-        .select()
-        .single();
+        .insert(formData);
+      const paciente = { id: pacienteId };
 
       if (errPaciente) throw errPaciente;
 

@@ -60,21 +60,21 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="nombre">Nombre completo</label>
+            <label for="nombre">Nombre completo <span class="req">*</span></label>
             <input type="text" id="nombre" name="nombre" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="telefono">Teléfono</label>
+            <label for="telefono">Teléfono <span class="req">*</span></label>
             <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="+56 9 ...">
           </div>
         </div>
         <div class="row-2">
           <div class="field">
-            <label for="email">Correo electrónico</label>
+            <label for="email">Correo electrónico <span class="req">*</span></label>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </div>
           <div class="field">
-            <label for="ciudad">Ciudad o región donde ejerces</label>
+            <label for="ciudad">Ciudad o región donde ejerces <span class="req">*</span></label>
             <input type="text" id="ciudad" name="ciudad" autocomplete="address-level2" placeholder="Ej: Santiago, Valparaíso...">
           </div>
         </div>
@@ -89,21 +89,21 @@
 
         <div class="row-2">
           <div class="field">
-            <label for="titulo">Título profesional</label>
+            <label for="titulo">Título profesional <span class="req">*</span></label>
             <input type="text" id="titulo" name="titulo" placeholder="Ej: Psicólogo/a clínico/a">
           </div>
           <div class="field">
-            <label for="universidad">Universidad</label>
+            <label for="universidad">Universidad <span class="req">*</span></label>
             <input type="text" id="universidad" name="universidad" placeholder="Ej: Universidad de Chile">
           </div>
         </div>
         <div class="row-2">
           <div class="field">
-            <label for="anio_titulacion">Año de titulación</label>
+            <label for="anio_titulacion">Año de titulación <span class="req">*</span></label>
             <input type="number" id="anio_titulacion" name="anio_titulacion" min="1970" max="2026" inputmode="numeric" placeholder="Ej: 2018">
           </div>
           <div class="field">
-            <label for="anios_experiencia">Años de experiencia clínica</label>
+            <label for="anios_experiencia">Años de experiencia clínica <span class="req">*</span></label>
             <input type="number" id="anios_experiencia" name="anios_experiencia" min="0" max="50" inputmode="numeric" placeholder="Ej: 5">
           </div>
         </div>
@@ -118,7 +118,7 @@
         <p class="section-desc">Puedes marcar más de una opción donde corresponda.</p>
 
         <div class="field">
-          <label>Enfoque(s) terapéutico(s)</label>
+          <label>Enfoque(s) terapéutico(s) <span class="req">*</span></label>
           <div class="choice-group">
             <label class="choice"><input type="checkbox" name="enfoque" value="tcc">Cognitivo-conductual (TCC)</label>
             <label class="choice"><input type="checkbox" name="enfoque" value="psicodinamico">Psicodinámico</label>
@@ -132,13 +132,13 @@
         </div>
 
         <div class="field">
-          <label for="especializaciones">Áreas de especialización</label>
+          <label for="especializaciones">Áreas de especialización <span class="req">*</span></label>
           <p class="hint">¿Con qué temáticas o problemáticas tienes más experiencia?</p>
           <textarea id="especializaciones" name="especializaciones" rows="3" placeholder="Ej: ansiedad, trauma, duelo, TDAH en adultos, dificultades relacionales..."></textarea>
         </div>
 
         <div class="field">
-          <label>Poblaciones que atiendes</label>
+          <label>Poblaciones que atiendes <span class="req">*</span></label>
           <div class="choice-group">
             <label class="choice"><input type="checkbox" name="poblaciones" value="adultos">Adultos</label>
             <label class="choice"><input type="checkbox" name="poblaciones" value="adolescentes">Adolescentes</label>
@@ -158,7 +158,7 @@
         <h2>Modalidad, horarios y tarifas</h2>
 
         <div class="field">
-          <label>Modalidad de atención</label>
+          <label>Modalidad de atención <span class="req">*</span></label>
           <div class="choice-group">
             <label class="choice"><input type="radio" name="modalidad" value="online">Online</label>
             <label class="choice"><input type="radio" name="modalidad" value="presencial">Presencial</label>
@@ -167,7 +167,7 @@
         </div>
 
         <div class="field">
-          <label>Horarios disponibles <span style="font-weight:400; color:var(--ink-soft);">(puedes elegir más de uno)</span></label>
+          <label>Horarios disponibles <span class="req">*</span> <span style="font-weight:400; color:var(--ink-soft);">(puedes elegir más de uno)</span></label>
           <div class="choice-group">
             <label class="choice"><input type="checkbox" name="horarios" value="manana">Mañana (8–13h)</label>
             <label class="choice"><input type="checkbox" name="horarios" value="tarde">Tarde (13–18h)</label>
@@ -177,12 +177,12 @@
         </div>
 
         <div class="field">
-          <label for="precio_sesion">Tarifa regular por sesión (CLP)</label>
-          <input type="text" id="precio_sesion" name="precio_sesion" inputmode="numeric" pattern="[0-9]*" placeholder="Ej: 50000" oninput="this.value = this.value.replace(/\D/g, '')">
+          <label for="precio_sesion">Tarifa regular por sesión (CLP) <span class="req">*</span></label>
+          <input type="text" id="precio_sesion" name="precio_sesion" inputmode="numeric" pattern="[0-9]*" placeholder="Ej: 35000 (el monto completo)" oninput="this.value = this.value.replace(/\D/g, '')">
         </div>
 
         <div class="field">
-          <label>¿Podrías ofrecer una tarifa preferencial PSYNC para la primera sesión?</label>
+          <label>¿Podrías ofrecer una tarifa preferencial PSYNC para la primera sesión? <span class="req">*</span></label>
           <p class="hint">Esto aumenta mucho la conversión — los pacientes vienen pre-calificados para trabajar contigo.</p>
           <div class="choice-group">
             <label class="choice"><input type="radio" name="tarifa_psync" value="si">Sí, puedo ofrecer descuento en la primera sesión</label>
@@ -199,7 +199,7 @@
         <h2>Por qué PSYNC</h2>
 
         <div class="field">
-          <label for="motivacion">¿Por qué quieres formar parte de la red PSYNC?</label>
+          <label for="motivacion">¿Por qué quieres formar parte de la red PSYNC? <span class="req">*</span></label>
           <p class="hint">Cuéntanos con tus palabras — no hay respuestas correctas o incorrectas.</p>
           <textarea id="motivacion" name="motivacion" rows="4"></textarea>
         </div>
@@ -237,6 +237,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
+<script src="form-validation.js"></script>
 <script>
   // Header: transparente arriba del todo, sólido al hacer scroll
   (function () {
@@ -266,6 +267,7 @@
   const form        = document.getElementById('psync-form');
   const submitBtn   = document.getElementById('submit-btn');
   const submitError = document.getElementById('submit-error');
+  psyncBloquearEnter(form);
 
   const getVal = (id) => {
     const el = document.getElementById(id);
@@ -282,9 +284,32 @@
 
     const nombre = getVal('nombre');
     const email  = getVal('email');
-    if (!nombre || !email) {
-      submitError.textContent = 'Por favor completa al menos tu nombre y correo electrónico (sección 1).';
-      document.querySelector('.form-section[data-step="1"]').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const $  = (id) => document.getElementById(id);
+    const $n = (name) => document.querySelector(`input[name="${name}"]`);
+    const anio   = parseInt(getVal('anio_titulacion') || '', 10);
+    const exp    = parseInt(getVal('anios_experiencia') || '', 10);
+    const precio = parseInt(getVal('precio_sesion') || '', 10);
+
+    const valido = psyncValidar([
+      { el: $('nombre'),   ok: !!nombre, msg: 'Escribe tu nombre completo.' },
+      { el: $('telefono'), ok: psyncTelefonoValido(getVal('telefono')), msg: 'Escribe un teléfono de contacto (ej: +56 9 1234 5678).' },
+      { el: $('email'),    ok: psyncEmailValido(email), msg: 'Revisa tu correo: debe tener la forma nombre@dominio.com' },
+      { el: $('ciudad'),   ok: !!getVal('ciudad'), msg: 'Indica dónde ejerces.' },
+      { el: $('titulo'),   ok: !!getVal('titulo'), msg: 'Indica tu título profesional.' },
+      { el: $('universidad'), ok: !!getVal('universidad'), msg: 'Indica tu universidad.' },
+      { el: $('anio_titulacion'), ok: anio >= 1970 && anio <= new Date().getFullYear(), msg: 'Indica tu año de titulación.' },
+      { el: $('anios_experiencia'), ok: exp >= 0 && exp <= 60, msg: 'Indica tus años de experiencia clínica (0 si recién empiezas).' },
+      { el: $n('enfoque'), ok: getCheckboxes('enfoque').length > 0, msg: 'Elige al menos un enfoque.' },
+      { el: $('especializaciones'), ok: !!getVal('especializaciones'), msg: 'Cuéntanos tus áreas de especialización.' },
+      { el: $n('poblaciones'), ok: getCheckboxes('poblaciones').length > 0, msg: 'Elige al menos una población.' },
+      { el: $n('modalidad'), ok: !!getRadio('modalidad'), msg: 'Elige una modalidad.' },
+      { el: $n('horarios'), ok: getCheckboxes('horarios').length > 0, msg: 'Elige al menos un horario.' },
+      { el: $('precio_sesion'), ok: precio >= 5000, msg: 'Escribe tu tarifa completa en pesos, por ejemplo 35000.' },
+      { el: $n('tarifa_psync'), ok: !!getRadio('tarifa_psync'), msg: 'Elige una opción.' },
+      { el: $('motivacion'), ok: !!getVal('motivacion'), msg: 'Cuéntanos brevemente por qué quieres ser parte de la red.' },
+    ]);
+    if (!valido) {
+      submitError.textContent = 'Faltan algunos datos. Te marcamos en rojo lo que hay que completar.';
       return;
     }
 
