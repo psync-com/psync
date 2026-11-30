@@ -119,11 +119,16 @@
       <p class="login-subtitle">Acceso exclusivo para el equipo PSYNC.</p>
       <form id="login-form" novalidate>
         <div class="field">
+          <label for="login-email">Correo</label>
+          <input type="email" id="login-email" autocomplete="username" value="psync.cl@gmail.com" required>
+        </div>
+        <div class="field">
           <label for="login-password">Contraseña</label>
           <input type="password" id="login-password" autocomplete="current-password" required autofocus>
         </div>
         <button type="submit" class="btn btn--solid" id="login-btn" style="width:100%; justify-content:center;">Ingresar</button>
         <p class="login-error" id="login-error"></p>
+        <p class="login-subtitle" style="margin-top:14px;font-size:.85rem">¿No recuerdas la contraseña? Restablécela en <a href="/portal-psicologo" target="_blank">el portal</a> con «Olvidé mi contraseña».</p>
       </form>
     </div>
   </div>
@@ -882,8 +887,6 @@
 // ================================================================
 // STATE
 // ================================================================
-const PANEL_PASSWORD = 'psync2026';
-const SESSION_KEY    = 'psync_panel_auth';
 
 let pacientesList  = [];
 let psicologosList = [];
@@ -906,16 +909,24 @@ let entrevistaEditando = null; // fila en edición (null = nueva)
 // INIT
 // ================================================================
 async function init() {
-  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+  const { data: { session } } = await dbAdmin.auth.getSession();
+  if (session && await esCuentaAdmin()) {
     await activarPanel();
   } else {
     mostrarLogin();
   }
 }
 
+async function esCuentaAdmin() {
+  try {
+    const { data, error } = await dbAdmin.rpc('es_admin');
+    return !error && data === true;
+  } catch (e) { return false; }
+}
+
 // ================================================================
 // ADMIN AUTH (Supabase Auth real, separado del login del panel y
-// del cliente anon `psyncDB`). Solo se usa para cnip_respuestas,
+// del cliente anon `psyncDB`). Ahora todo el panel usa esta sesión.
 // match_config y la función cnip_afinidad — todo lo demás del panel
 // sigue funcionando igual que antes, con la anon key.
 // ================================================================
@@ -1130,22 +1141,34 @@ function renderCnipDetalleHTML(row, tipo) {
 // ================================================================
 document.getElementById('login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
+  const email    = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
   const errorEl  = document.getElementById('login-error');
   const btn      = document.getElementById('login-btn');
 
-  if (password === PANEL_PASSWORD) {
-    sessionStorage.setItem(SESSION_KEY, '1');
-    btn.textContent = 'Ingresando...';
-    await activarPanel();
-  } else {
-    errorEl.textContent = 'Contraseña incorrecta.';
-    btn.disabled = false;
+  errorEl.textContent = '';
+  btn.disabled = true;
+  btn.textContent = 'Ingresando...';
+
+  const { error } = await dbAdmin.auth.signInWithPassword({ email, password });
+  if (error) {
+    errorEl.textContent = error.message.includes('Invalid login credentials')
+      ? 'Correo o contraseña incorrectos.' : error.message;
+    btn.disabled = false; btn.textContent = 'Ingresar';
+    return;
   }
+  if (!(await esCuentaAdmin())) {
+    await dbAdmin.auth.signOut();
+    errorEl.textContent = 'Esta cuenta no tiene permisos para el panel.';
+    btn.disabled = false; btn.textContent = 'Ingresar';
+    return;
+  }
+  btn.disabled = false; btn.textContent = 'Ingresar';
+  await activarPanel();
 });
 
-function handleLogout() {
-  sessionStorage.removeItem(SESSION_KEY);
+async function handleLogout() {
+  await dbAdmin.auth.signOut();
   mostrarLogin();
   document.getElementById('login-password').value = '';
   document.getElementById('login-error').textContent = '';
@@ -1194,7 +1217,7 @@ function volverALista() {
 // DATA LOADING
 // ================================================================
 async function cargarPacientes() {
-  const { data, error } = await psyncDB
+  const { data, error } = await dbAdmin
     .from('pacientes')
     .select('*')
     .order('created_at', { ascending: false });
@@ -1213,7 +1236,7 @@ async function cargarPacientes() {
 }
 
 async function cargarPsicologos() {
-  const { data, error } = await psyncDB
+  const { data, error } = await dbAdmin
     .from('psicologos')
     .select('id, nombre, email, enfoque, especializacion, precio_primera, precio_normal, modalidad, calidez, estado, cnip_enviado, cnip_completado')
     .order('nombre');
@@ -1301,8 +1324,8 @@ async function abrirDetalle(id) {
   if (!currentPaciente) return;
 
   const [{ data: matches }, { data: sesiones }] = await Promise.all([
-    psyncDB.from('matches').select('*, psicologos(id, nombre, enfoque)').eq('paciente_id', id).order('ranking'),
-    psyncDB.from('sesiones').select('*').eq('tipo', 'arquitectura')
+    dbAdmin.from('matches').select('*, psicologos(id, nombre, enfoque)').eq('paciente_id', id).order('ranking'),
+    dbAdmin.from('sesiones').select('*').eq('tipo', 'arquitectura')
       .or(`paciente_id.eq.${id}${currentPaciente.email ? ',email.eq.' + currentPaciente.email : ''}`)
       .order('created_at', { ascending: false }).limit(1),
   ]);
@@ -1521,7 +1544,7 @@ async function guardarMatch() {
 
   try {
     // Borrar matches existentes del paciente
-    const { error: delErr } = await psyncDB
+    const { error: delErr } = await dbAdmin
       .from('matches')
       .delete()
       .eq('paciente_id', currentPaciente.id);
@@ -1544,7 +1567,7 @@ async function guardarMatch() {
     }
 
     if (nuevos.length > 0) {
-      const { error: insErr } = await psyncDB.from('matches').insert(nuevos);
+      const { error: insErr } = await dbAdmin.from('matches').insert(nuevos);
       if (insErr) throw insErr;
 
       // Auto-avanzar estado si sigue en 'formulario'
@@ -1555,7 +1578,7 @@ async function guardarMatch() {
     }
 
     // Recargar matches
-    const { data: refreshed } = await psyncDB
+    const { data: refreshed } = await dbAdmin
       .from('matches')
       .select('*, psicologos(id, nombre, enfoque)')
       .eq('paciente_id', currentPaciente.id)
@@ -1617,7 +1640,7 @@ async function cambiarEstadoDesdePanel(nuevoEstado) {
 }
 
 async function _actualizarEstado(nuevoEstado) {
-  const { error } = await psyncDB
+  const { error } = await dbAdmin
     .from('pacientes')
     .update({ estado: nuevoEstado, updated_at: new Date().toISOString() })
     .eq('id', currentPaciente.id);
@@ -1704,7 +1727,7 @@ async function toggleCnip() {
   const btn = document.getElementById('cnip-toggle-btn');
   btn.disabled = true;
 
-  const { error } = await psyncDB
+  const { error } = await dbAdmin
     .from('pacientes')
     .update({ cnip_completado: nuevoValor })
     .eq('id', currentPaciente.id);
@@ -1732,7 +1755,7 @@ async function guardarNotas() {
   feedback.textContent = '';
   feedback.className = 'panel-feedback';
 
-  const { error } = await psyncDB
+  const { error } = await dbAdmin
     .from('pacientes')
     .update({ notas_vinculacion: notas })
     .eq('id', currentPaciente.id);
@@ -1942,7 +1965,7 @@ async function guardarNuevoPaciente() {
   fb.textContent = '';
   fb.className = 'panel-feedback';
 
-  const { data, error } = await psyncDB
+  const { data, error } = await dbAdmin
     .from('pacientes')
     .insert({ nombre, email, telefono: tel || null, area: area || null, estado, riesgo: 'no' })
     .select()
@@ -1970,7 +1993,7 @@ const STORAGE_BUCKET = 'pacientes-docs';
 
 async function cargarArchivos() {
   if (!currentPaciente) return;
-  const { data, error } = await psyncDB.storage
+  const { data, error } = await dbAdmin.storage
     .from(STORAGE_BUCKET)
     .list(currentPaciente.id, { sortBy: { column: 'created_at', order: 'desc' } });
 
@@ -1981,19 +2004,22 @@ async function cargarArchivos() {
   renderArchivos(data || []);
 }
 
-function renderArchivos(archivos) {
+async function renderArchivos(archivos) {
   const list = document.getElementById('archivo-list');
   if (archivos.length === 0) {
     list.innerHTML = '';
     return;
   }
+  const paths = archivos.map(a => currentPaciente.id + '/' + a.name);
+  const { data: firmados } = await dbAdmin.storage.from(STORAGE_BUCKET).createSignedUrls(paths, 60 * 60);
+  const urlDe = {};
+  (firmados || []).forEach(f => { if (f && f.path) urlDe[f.path] = f.signedUrl; });
   list.innerHTML = archivos.map(a => {
     const path = currentPaciente.id + '/' + a.name;
-    const { data: urlData } = psyncDB.storage.from(STORAGE_BUCKET).getPublicUrl(path);
     const displayName = a.name.replace(/^\d+_/, '');
     return `<div class="archivo-item">
       <span class="archivo-nombre">${esc(displayName)}</span>
-      <a href="${urlData.publicUrl}" target="_blank" rel="noopener" class="archivo-link">Abrir</a>
+      <a href="${esc(urlDe[path] || '#')}" target="_blank" rel="noopener" class="archivo-link">Abrir</a>
       <button class="archivo-del" onclick="eliminarArchivo('${esc(path)}', this)" title="Eliminar">✕</button>
     </div>`;
   }).join('');
@@ -2002,7 +2028,7 @@ function renderArchivos(archivos) {
 async function eliminarArchivo(path, btn) {
   if (!confirm('¿Eliminar este archivo?')) return;
   btn.disabled = true;
-  const { error } = await psyncDB.storage.from(STORAGE_BUCKET).remove([path]);
+  const { error } = await dbAdmin.storage.from(STORAGE_BUCKET).remove([path]);
   if (error) { alert('Error al eliminar: ' + error.message); btn.disabled = false; return; }
   await cargarArchivos();
 }
@@ -2018,7 +2044,7 @@ async function subirArchivos(files) {
     const path = `${currentPaciente.id}/${Date.now()}_${file.name}`;
     status.textContent = `Subiendo ${file.name}...`;
 
-    const { error } = await psyncDB.storage.from(STORAGE_BUCKET).upload(path, file);
+    const { error } = await dbAdmin.storage.from(STORAGE_BUCKET).upload(path, file);
     if (error) {
       status.textContent = 'Error: ' + error.message;
       return;
@@ -2058,7 +2084,7 @@ async function cargarAgenda() {
   document.getElementById('agenda-arquitectura').innerHTML = '<p class="dash-empty">Cargando...</p>';
   document.getElementById('agenda-entrevistas').innerHTML  = '<p class="dash-empty">Cargando...</p>';
 
-  const { data, error } = await psyncDB
+  const { data, error } = await dbAdmin
     .from('sesiones')
     .select('*')
     .order('fecha', { ascending: true })
@@ -2142,7 +2168,7 @@ async function generarLinkEntrevista() {
 
   try {
     const token = crypto.randomUUID();
-    const { error } = await psyncDB.from('sesiones').insert({
+    const { error } = await dbAdmin.from('sesiones').insert({
       tipo: 'entrevista',
       nombre,
       email,
@@ -2181,8 +2207,8 @@ async function cargarPsicologosView() {
 
   const [, postRes, sesRes] = await Promise.all([
     cargarPsicologos(),
-    psyncDB.from('postulaciones_psicologos').select('*').order('created_at', { ascending: false }),
-    psyncDB.from('sesiones').select('*').eq('tipo', 'entrevista').order('fecha', { ascending: true }),
+    dbAdmin.from('postulaciones_psicologos').select('*').order('created_at', { ascending: false }),
+    dbAdmin.from('sesiones').select('*').eq('tipo', 'entrevista').order('fecha', { ascending: true }),
   ]);
 
   postulacionesList = postRes.data || [];
@@ -2413,6 +2439,7 @@ async function enviarCnipPsicologo(id, nombre, email, btn) {
     btn.classList.add('psico-cnip-btn--sent');
     const p = psicologosList.find(x => x.id === id);
     if (p) p.cnip_enviado = true;
+    await dbAdmin.from('psicologos').update({ cnip_enviado: true }).eq('id', id);
   } catch (e) {
     btn.textContent = 'Error — reintentar';
     btn.disabled = false;
@@ -2422,7 +2449,7 @@ async function enviarCnipPsicologo(id, nombre, email, btn) {
 
 async function toggleCnipPsicologo(id, completadoActual) {
   const nuevoValor = !completadoActual;
-  const { error } = await psyncDB.from('psicologos').update({ cnip_completado: nuevoValor }).eq('id', id);
+  const { error } = await dbAdmin.from('psicologos').update({ cnip_completado: nuevoValor }).eq('id', id);
   if (error) { console.error(error); return; }
   const p = psicologosList.find(x => x.id === id);
   if (p) p.cnip_completado = nuevoValor;
@@ -2512,7 +2539,7 @@ async function actualizarEstadoPostulacion() {
   const nuevoEstado = document.getElementById('pm-estado').value;
   const fb = document.getElementById('pm-feedback');
 
-  const { error } = await psyncDB
+  const { error } = await dbAdmin
     .from('postulaciones_psicologos')
     .update({ estado: nuevoEstado })
     .eq('id', currentPostulacion.id);
@@ -2662,7 +2689,7 @@ function renderTablaGastos() {
 
 // ================================================================
 // ENTREVISTAS — solo admins. Toda lectura/escritura va por dbAdmin
-// (sesión del usuario logueado); nunca por psyncDB / anon key.
+// (sesión del usuario logueado); nunca por dbAdmin / anon key.
 // ================================================================
 const TIPOS_ENTREVISTA = {
   arquitectura: 'Sesión de Arquitectura',
