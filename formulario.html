@@ -300,10 +300,25 @@
           </div>
         </div>
 
+        <div class="nota-confidencial">🔒 <strong>Tu información es confidencial.</strong> Solo la ven las cofundadoras de PSYNC (ambas psicólogas) y, más adelante, la psicóloga o el psicólogo que tú elijas. No la compartimos con nadie más ni la usamos para otros fines.</div>
+
         <div class="field">
           <label class="consent"><input type="checkbox" id="consentimiento" name="consentimiento">
-            <span>Acepto los <a href="terminos.html" target="_blank">Términos y Condiciones</a> y la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a>, y autorizo a PSYNC a usar la información que entrego, incluida la relativa a mi salud, solo para coordinar mi Sesión de Arquitectura y diseñar mi match. <span class="req">*</span></span>
+            <span>Acepto los <a href="terminos.html" target="_blank">Términos y Condiciones</a> y la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a> de PSYNC. <span class="req">*</span></span>
           </label>
+        </div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" id="consentimiento_salud" name="consentimiento_salud">
+            <span>Autorizo a PSYNC a usar la información que entrego, incluida la relativa a mi salud, solo para coordinar mi Sesión de Arquitectura y diseñar mi match. Sé que se guarda de forma confidencial y que puedo pedir que se borre escribiendo a <a href="mailto:contacto@psync.cl">contacto@psync.cl</a>. <span class="req">*</span></span>
+          </label>
+        </div>
+
+        <div class="field" id="campo-tutor" hidden>
+          <label class="consent"><input type="checkbox" id="consentimiento_tutor" name="consentimiento_tutor">
+            <span>Soy la madre, el padre o el tutor legal de la persona que hará la terapia, y doy mi consentimiento para que PSYNC trate su información con este fin. <span class="req">*</span></span>
+          </label>
+          <p class="hint" style="margin-top:8px">Si eres adolescente y estás llenando esto por tu cuenta, pídele a tu mamá, papá o tutor que lo lea contigo y marque esta casilla.</p>
         </div>
 
         <div class="submit-section">
@@ -344,6 +359,7 @@
 
   function elegirPoblacion(valor) {
     selectedPoblacion = valor;
+    document.getElementById('campo-tutor').hidden = !(valor === 'nino' || valor === 'adolescente');
     document.getElementById('pre-form').hidden = true;
     document.getElementById('formulario').hidden = false;
     document.getElementById('progress-bar').hidden = false;
@@ -424,7 +440,9 @@
       { el: $n('modalidad'), ok: !!getRadio('modalidad'), msg: 'Elige una modalidad.' },
       { el: $n('horario'), ok: getCheckboxes('horario').length > 0, msg: 'Elige al menos un horario.' },
       { el: $('presupuesto'), ok: !!getVal('presupuesto'), msg: 'Indica un presupuesto aproximado.' },
-      { el: $('consentimiento'), ok: $('consentimiento').checked, msg: 'Necesitamos tu autorización para continuar.' },
+      { el: $('consentimiento'), ok: $('consentimiento').checked, msg: 'Debes aceptar los Términos y la Política de Privacidad para continuar.' },
+      { el: $('consentimiento_salud'), ok: $('consentimiento_salud').checked, msg: 'Necesitamos tu autorización para usar esta información.' },
+      { el: $('consentimiento_tutor'), ok: $('campo-tutor').hidden || $('consentimiento_tutor').checked, msg: 'Para menores de edad necesitamos el consentimiento de un adulto responsable.' },
     ]);
     if (!valido) {
       submitError.textContent = 'Faltan algunos datos. Te marcamos en rojo lo que hay que completar.';
@@ -461,7 +479,10 @@
       como: getRadio('como'),
       riesgo: getRadio('riesgo'),
       consentimiento: true,
+      consentimiento_salud: true,
+      consentimiento_tutor: document.getElementById('campo-tutor').hidden ? null : true,
       consentimiento_fecha: new Date().toISOString(),
+      consentimiento_version: '2026-11-30',
       estado: 'formulario',
     };
 

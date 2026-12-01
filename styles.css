@@ -2428,3 +2428,10 @@ input[type="range"] {
 }
 .email-sugerencia button.secundario { background: transparent; color: var(--accent, #4B1E23); }
 .email-sugerencia[hidden], .alerta-riesgo[hidden] { display: none !important; }
+
+/* Recuadro de confidencialidad en formularios */
+.nota-confidencial {
+  margin: 8px 0 22px; padding: 14px 16px; border-radius: 12px;
+  background: #EEF4F1; border: 1px solid #C9DDD3; color: #2F4A3F;
+  font-size: 0.92rem; line-height: 1.55;
+}

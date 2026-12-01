@@ -215,6 +215,14 @@
           </div>
         </div>
 
+        <div class="nota-confidencial">🔒 <strong>Tu información es confidencial.</strong> Tus datos solo los ven las cofundadoras de PSYNC y se usan para evaluar tu postulación. Si quedas en la red, te enviaremos los Términos para profesionales junto con el C-NIP.</div>
+
+        <div class="field">
+          <label class="consent"><input type="checkbox" id="consentimiento" name="consentimiento">
+            <span>Acepto la <a href="politica-de-privacidad.html" target="_blank">Política de Privacidad</a> de PSYNC y autorizo que mis datos se guarden de forma confidencial y se usen solo para evaluar mi postulación. <span class="req">*</span></span>
+          </label>
+        </div>
+
         <div class="submit-section">
           <p class="hint">Revisamos cada postulación personalmente. Te escribiremos al correo en los próximos días.</p>
           <button type="submit" class="btn btn--solid" id="submit-btn">Enviar postulación</button>
@@ -309,6 +317,7 @@
       { el: $('precio_sesion'), ok: precio >= 5000, msg: 'Escribe tu tarifa completa en pesos, por ejemplo 35000.' },
       { el: $n('tarifa_psync'), ok: !!getRadio('tarifa_psync'), msg: 'Elige una opción.' },
       { el: $('motivacion'), ok: !!getVal('motivacion'), msg: 'Cuéntanos brevemente por qué quieres ser parte de la red.' },
+      { el: $('consentimiento'), ok: $('consentimiento').checked, msg: 'Debes aceptar la Política de Privacidad para enviar tu postulación.' },
     ]);
     if (!valido) {
       submitError.textContent = 'Faltan algunos datos. Te marcamos en rojo lo que hay que completar.';
@@ -342,6 +351,9 @@
       motivacion:        getVal('motivacion'),
       como:              getRadio('como'),
       estado:            'nueva',
+      consentimiento:        true,
+      consentimiento_fecha:  new Date().toISOString(),
+      consentimiento_version: '2026-11-30',
     };
 
     try {

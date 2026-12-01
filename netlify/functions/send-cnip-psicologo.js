@@ -30,7 +30,9 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return { statusCode: 405, headers: CORS, body: JSON.stringify({ error: 'Method not allowed' }) };
 
   try {
-    const { psicologo_id, nombre, email } = JSON.parse(event.body || '{}');
+    const { psicologo_id, nombre, email, terminos_url } = JSON.parse(event.body || '{}');
+    // Solo se aceptan enlaces a la página de términos de psync.cl
+    const linkTerminos = (typeof terminos_url === 'string' && terminos_url.startsWith('https://psync.cl/terminos-profesionales?t=')) ? terminos_url : null;
 
     if (!email || !nombre) {
       return { statusCode: 400, headers: CORS, body: JSON.stringify({ error: 'Faltan nombre y email' }) };
@@ -57,6 +59,13 @@ exports.handler = async (event) => {
       </a>
       <p style="margin:14px 0 0;font-size:13px;color:#7A5840;">Demora aproximadamente 5 minutos</p>
     </div>
+
+    ${linkTerminos ? `
+    <div style="border:1px solid #DDD4C8;border-radius:10px;padding:20px 24px;margin-bottom:24px;">
+      <p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#7A5840;">Paso 2 · Términos de la red</p>
+      <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#3D2212;">Para completar tu ingreso, lee y acepta los Términos para profesionales de la red PSYNC (cómo funcionan las derivaciones, el fee de la primera sesión y la confidencialidad).</p>
+      <a href="${linkTerminos}" style="display:inline-block;background:#3D2212;color:#F2ECE4 !important;text-decoration:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:600;">Leer y aceptar los términos →</a>
+    </div>` : ''}
 
     <p style="margin-top:20px;color:#7A5840;font-size:13px;line-height:1.6;">¿Tienes preguntas? Escríbenos a <a href="mailto:${TEAM_EMAIL}" style="color:#6B3C24;font-weight:600;">${TEAM_EMAIL}</a></p>
     <p style="margin-top:20px;color:#3D2212;">— Equipo PSYNC</p>

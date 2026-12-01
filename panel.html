@@ -1349,7 +1349,7 @@ async function cargarPacientes() {
 async function cargarPsicologos() {
   const { data, error } = await dbAdmin
     .from('psicologos')
-    .select('id, nombre, email, enfoque, especializacion, precio_primera, precio_normal, modalidad, calidez, estado, cnip_enviado, cnip_completado')
+    .select('id, nombre, email, enfoque, especializacion, precio_primera, precio_normal, modalidad, calidez, estado, cnip_enviado, cnip_completado, terminos_token, terminos_aceptados, terminos_fecha')
     .order('nombre');
 
   if (error) {
@@ -2380,6 +2380,12 @@ function renderRedPsicologos() {
           ${cnipBadge}
           ${p.email ? cnipBtn : '<span style="font-size:0.75rem;color:var(--ink-soft);">Sin email</span>'}
         </div>
+        <div class="psico-cnip-row">
+          ${p.terminos_aceptados
+            ? `<span class="badge badge--activo" title="Aceptó el ${esc(new Date(p.terminos_fecha).toLocaleDateString('es-CL'))}">Términos aceptados ✓</span>`
+            : `<span class="badge badge--riesgo-medio">Términos pendientes</span>
+               <button class="psico-cnip-btn" onclick="copiarEnlaceTerminos('${esc(p.terminos_token || '')}', this)">Copiar enlace</button>`}
+        </div>
       </div>
     </div>`;
   }).join('') + '</div>';
@@ -2534,6 +2540,22 @@ async function guardarPesoCnip() {
   feedback.className = 'panel-feedback ok';
 }
 
+function enlaceTerminos(token) {
+  return `https://psync.cl/terminos-profesionales?t=${encodeURIComponent(token)}`;
+}
+
+async function copiarEnlaceTerminos(token, btn) {
+  if (!token) return;
+  const url = enlaceTerminos(token);
+  try {
+    await navigator.clipboard.writeText(url);
+    btn.textContent = 'Copiado ✓';
+  } catch (e) {
+    prompt('Copia este enlace:', url);
+  }
+  setTimeout(() => { btn.textContent = 'Copiar enlace'; }, 2500);
+}
+
 async function enviarCnipPsicologo(id, nombre, email, btn) {
   if (!email) return;
   btn.disabled = true;
@@ -2542,7 +2564,9 @@ async function enviarCnipPsicologo(id, nombre, email, btn) {
     const res  = await fetch('/.netlify/functions/send-cnip-psicologo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ psicologo_id: id, nombre, email }),
+      body: JSON.stringify({ psicologo_id: id, nombre, email,
+        terminos_url: (psicologosList.find(x => x.id === id) || {}).terminos_aceptados ? null
+          : enlaceTerminos((psicologosList.find(x => x.id === id) || {}).terminos_token || '') }),
     });
     const data = await res.json();
     if (!data.ok) throw new Error(data.error || 'Error');
