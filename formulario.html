@@ -335,7 +335,8 @@
   <div class="form-shell">
     <span class="mono eyebrow">Paso 1 completo</span>
     <h1>Recibimos tu información.</h1>
-    <p>El siguiente paso es agendar tu <strong>Sesión de Arquitectura</strong>: una conversación de 40 minutos con nuestro equipo donde profundizamos en lo que nos contaste y empezamos a diseñar tu match terapéutico.</p>
+    <p id="success-msg-agenda">El siguiente paso es agendar tu <strong>Sesión de Arquitectura</strong>: una conversación de 40 minutos con nuestro equipo donde profundizamos en lo que nos contaste y empezamos a diseñar tu match terapéutico.</p>
+    <p id="success-msg-coordinar" hidden>El siguiente paso es tu <strong>Sesión de Arquitectura</strong>: una conversación online de 40 minutos con nosotras, ambas psicólogas, donde profundizamos en lo que nos contaste y empezamos a diseñar tu match terapéutico. <strong>Te escribiremos en las próximas 24 a 48 horas</strong> para coordinar el día y la hora.</p>
     <a id="link-agenda" href="agenda.html" class="btn btn--solid" style="margin-top:8px;">Agendar Sesión de Arquitectura →</a>
     <a href="index.html" class="btn btn--ghost" style="margin-top:12px;">Volver al inicio</a>
   </div>
@@ -353,6 +354,10 @@
     sync();
     window.addEventListener('scroll', sync, { passive: true });
   })();
+
+  // Agenda en línea: desactivada mientras se ajustan los horarios reales (30 nov 2026).
+  // Con false, al terminar el formulario no se ofrece reservar y se avisa que escribiremos.
+  const AGENDA_ACTIVA = false;
 
   // ----- Pantalla inicial -----
   let selectedPoblacion = null;
@@ -505,6 +510,11 @@
       document.getElementById('formulario').hidden = true;
       document.querySelector('.progress-bar').hidden = true;
       document.getElementById('success').hidden = false;
+      if (!AGENDA_ACTIVA) {
+        document.getElementById('link-agenda').style.display = 'none';
+        document.getElementById('success-msg-agenda').hidden = true;
+        document.getElementById('success-msg-coordinar').hidden = false;
+      }
       document.getElementById('link-agenda').href =
         `agenda.html?paciente_id=${paciente.id}&nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}`;
       window.scrollTo({ top: 0, behavior: 'smooth' });

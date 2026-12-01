@@ -240,7 +240,21 @@ function showError(msg) {
   showState('state-error');
 }
 
+// Agenda en línea desactivada mientras se ajustan los horarios reales (30 nov 2026).
+const AGENDA_ACTIVA = false;
+
 async function init() {
+  if (!AGENDA_ACTIVA) {
+    document.getElementById('error-msg').innerHTML =
+      'Por ahora coordinamos la <strong>Sesión de Arquitectura</strong> directamente contigo. ' +
+      'Si ya completaste el formulario, te escribiremos en las próximas 24 a 48 horas. ' +
+      'Si aún no lo haces, <a href="formulario.html">empieza aquí</a>, o escríbenos a ' +
+      '<a href="mailto:contacto@psync.cl">contacto@psync.cl</a>.';
+    const b = document.querySelector('#state-error button');
+    if (b) b.hidden = true;
+    showState('state-error');
+    return;
+  }
   const pagoParam = params.get('pago');
 
   if (pagoParam === 'ok') {
