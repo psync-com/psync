@@ -2435,3 +2435,5 @@ input[type="range"] {
   background: #EEF4F1; border: 1px solid #C9DDD3; color: #2F4A3F;
   font-size: 0.92rem; line-height: 1.55;
 }
+.field label.consent { font-weight: 400; display: flex; gap: 12px; align-items: flex-start; }
+.field label.consent a { font-weight: 600; }
