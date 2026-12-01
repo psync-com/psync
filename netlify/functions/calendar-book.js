@@ -12,6 +12,19 @@ const RESEND_FROM  = process.env.RESEND_FROM || 'onboarding@resend.dev';
 const SUPA_URL     = process.env.SUPABASE_URL || 'https://ngtkghhjkdrwcxavktxu.supabase.co';
 const SUPA_KEY     = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ndGtnaGhqa2Ryd2N4YXZrdHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MTkxNjAsImV4cCI6MjA5NTQ5NTE2MH0.MB3RlA5iFdd1PB62ftx6pqfkucZTNbBnpQ_641G86I0';
 
+// Registro de correos (tabla correos_enviados, visible en el panel → Correos)
+async function registrarCorreo(datos) {
+  try {
+    await fetch(`${SUPA_URL}/rest/v1/rpc/registrar_correo`, {
+      method: 'POST',
+      headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos),
+    });
+  } catch (e) {
+    console.error('No se pudo registrar el correo:', e.message);
+  }
+}
+
 async function rpc(nombre, args) {
   const r = await fetch(`${SUPA_URL}/rest/v1/rpc/${nombre}`, {
     method: 'POST',
@@ -240,7 +253,18 @@ exports.handler = async (event) => {
     });
 
     const resendData = await resendRes.json();
-    if (resendData.error || !resendRes.ok) {
+    const envioOk = !(resendData.error || !resendRes.ok);
+    await registrarCorreo({
+      p_tipo: tipo === 'arquitectura' ? 'confirmacion_reserva' : 'confirmacion_entrevista',
+      p_para: [...emailTo, ...emailCc].join(', '),
+      p_asunto: tipo === 'arquitectura' ? `Sesión de Arquitectura confirmada — ${fechaFmt}` : `Entrevista PSYNC confirmada — ${fechaFmt}`,
+      p_remitente: `PSYNC <${RESEND_FROM}>`, p_resend_id: resendData.id || null, p_ok: envioOk,
+      p_detalle: envioOk
+        ? (RESEND_FROM === 'onboarding@resend.dev' ? 'OJO: salió desde la dirección de prueba de Resend; al paciente no le llega (falta RESEND_FROM en Netlify)' : null)
+        : (resendData.message || JSON.stringify(resendData)).slice(0, 300),
+      p_paciente_id: paciente_id || null, p_psicologo_id: null,
+    });
+    if (!envioOk) {
       console.error('Resend error (booking saved, email failed):', JSON.stringify(resendData),
         '| paciente:', email, '| from:', RESEND_FROM);
     } else {

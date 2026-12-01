@@ -2,8 +2,21 @@ const RESEND_KEY  = process.env.RESEND_API_KEY;
 const RESEND_FROM = process.env.RESEND_FROM || 'onboarding@resend.dev';
 const TEAM_EMAIL  = 'psync.cl@gmail.com';
 const CNIP_URL    = 'https://docs.google.com/forms/d/1CvZhe-TfOPZzh_qTEGMCjayZ2YlffGu-N61AfWKnaqQ';
-const SUPA_URL    = process.env.SUPABASE_URL;
-const SUPA_KEY    = process.env.SUPABASE_ANON_KEY;
+const SUPA_URL    = process.env.SUPABASE_URL || 'https://ngtkghhjkdrwcxavktxu.supabase.co';
+const SUPA_KEY    = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5ndGtnaGhqa2Ryd2N4YXZrdHh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MTkxNjAsImV4cCI6MjA5NTQ5NTE2MH0.MB3RlA5iFdd1PB62ftx6pqfkucZTNbBnpQ_641G86I0';
+
+// Registro de correos (tabla correos_enviados, visible en el panel → Correos)
+async function registrarCorreo(datos) {
+  try {
+    await fetch(`${SUPA_URL}/rest/v1/rpc/registrar_correo`, {
+      method: 'POST',
+      headers: { apikey: SUPA_KEY, Authorization: `Bearer ${SUPA_KEY}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos),
+    });
+  } catch (e) {
+    console.error('No se pudo registrar el correo:', e.message);
+  }
+}
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -63,7 +76,14 @@ exports.handler = async (event) => {
     });
 
     const resendData = await resendRes.json();
-    if (resendData.error || !resendRes.ok) {
+    const envioOk = !(resendData.error || !resendRes.ok);
+    await registrarCorreo({
+      p_tipo: 'cnip_psicologo', p_para: email, p_asunto: 'Tu perfil terapéutico — PSYNC',
+      p_remitente: `PSYNC <${RESEND_FROM}>`, p_resend_id: resendData.id || null, p_ok: envioOk,
+      p_detalle: envioOk ? null : (resendData.message || JSON.stringify(resendData)).slice(0, 300),
+      p_paciente_id: null, p_psicologo_id: psicologo_id || null,
+    });
+    if (!envioOk) {
       console.error('Resend error:', JSON.stringify(resendData));
       return { statusCode: 500, headers: CORS, body: JSON.stringify({ error: 'Error al enviar email' }) };
     }

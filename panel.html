@@ -170,6 +170,11 @@
         </button>
       </li>
       <li>
+        <button class="sidebar-nav-btn" id="nav-correos" onclick="navigateTo('correos')">
+          Correos
+        </button>
+      </li>
+      <li>
         <button class="sidebar-nav-btn" id="nav-gastos" onclick="navigateTo('gastos')">
           Gastos
         </button>
@@ -560,6 +565,40 @@
     </div>
 
     <!-- ── VISTA: Gastos compartidos ── -->
+    <div id="view-correos" class="panel-view" hidden>
+      <div class="panel-header">
+        <div class="panel-header-row">
+          <h1>Correos enviados</h1>
+          <button class="panel-save-btn" onclick="cargarCorreos()">Actualizar</button>
+        </div>
+        <p style="color:var(--ink-soft);font-size:.9rem;margin-top:6px">Cada correo que sale de PSYNC: a quién, qué y si llegó. El estado se actualiza solo cada 5 minutos.</p>
+      </div>
+      <div class="panel-search" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" id="correos-search" class="search-input" style="flex:1;min-width:220px" placeholder="Buscar por destinatario o asunto..." oninput="renderCorreos()">
+        <select id="correos-filtro" class="search-input" style="max-width:230px" onchange="renderCorreos()">
+          <option value="todos">Todos</option>
+          <option value="externos">Solo a pacientes y psicólogas</option>
+          <option value="problemas">Con problemas</option>
+        </select>
+      </div>
+      <div class="panel-table-wrap">
+        <table class="panel-table">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Para</th>
+              <th>Qué</th>
+              <th>Asunto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="correos-tbody">
+            <tr><td colspan="5" class="panel-table-empty">Cargando correos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <div id="view-gastos" class="panel-view" hidden>
 
       <div class="gastos-header">
@@ -1203,8 +1242,80 @@ function navigateTo(vista) {
   if (vista === 'psicologos') cargarPsicologosView();
   if (vista === 'entrevistas') cargarEntrevistas();
   if (vista === 'gastos') { initGastos(); renderGastos(); }
+  if (vista === 'correos') cargarCorreos();
   const main = document.querySelector('.panel-main');
   if (main) main.scrollTop = 0;
+}
+
+// ================================================================
+// CORREOS ENVIADOS (tabla correos_enviados)
+// ================================================================
+let correosList = [];
+const CORREO_TIPO = {
+  aviso_paciente_nuevo:     'Aviso interno: paciente nuevo',
+  agradecimiento_paciente:  'Agradecimiento al paciente',
+  aviso_postulacion_nueva:  'Aviso interno: postulación nueva',
+  confirmacion_postulacion: 'Confirmación de postulación',
+  aviso_cnip_completado:    'Aviso interno: C-NIP completado',
+  cnip_psicologo:           'Envío del C-NIP a psicóloga/o',
+  confirmacion_reserva:     'Confirmación de Sesión de Arquitectura',
+  confirmacion_entrevista:  'Confirmación de entrevista',
+};
+const CORREO_ESTADO = {
+  enviando:      { label: 'Enviando…',       cls: 'badge--formulario' },
+  enviado:       { label: 'Enviado',         cls: 'badge--sesion_coordinada' },
+  entregado:     { label: 'Entregado ✓',     cls: 'badge--activo' },
+  abierto:       { label: 'Abierto ✓',       cls: 'badge--activo' },
+  retrasado:     { label: 'Retrasado',       cls: 'badge--riesgo-medio' },
+  rebotado:      { label: 'Rebotó ✕',        cls: 'badge--riesgo-alto' },
+  spam:          { label: 'Marcado spam',    cls: 'badge--riesgo-alto' },
+  rechazado:     { label: 'No se envió ✕',   cls: 'badge--riesgo-alto' },
+  sin_respuesta: { label: 'Sin respuesta',   cls: 'badge--riesgo-medio' },
+};
+const CORREO_PROBLEMA = ['rebotado', 'spam', 'rechazado', 'sin_respuesta', 'retrasado'];
+
+async function cargarCorreos() {
+  const tbody = document.getElementById('correos-tbody');
+  try { await dbAdmin.rpc('actualizar_estado_correos'); } catch (e) {}
+  const { data, error } = await dbAdmin
+    .from('correos_enviados')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(500);
+  if (error) {
+    tbody.innerHTML = `<tr><td colspan="5" class="panel-table-empty">Error al cargar: ${esc(error.message)}</td></tr>`;
+    return;
+  }
+  correosList = data || [];
+  renderCorreos();
+}
+
+function renderCorreos() {
+  const tbody = document.getElementById('correos-tbody');
+  const q = (document.getElementById('correos-search').value || '').toLowerCase().trim();
+  const filtro = document.getElementById('correos-filtro').value;
+  let lista = correosList;
+  if (filtro === 'externos') lista = lista.filter(c => !(c.tipo || '').startsWith('aviso_'));
+  if (filtro === 'problemas') lista = lista.filter(c => CORREO_PROBLEMA.includes(c.estado) || (c.detalle || '').startsWith('OJO'));
+  if (q) lista = lista.filter(c => ((c.para || '') + ' ' + (c.asunto || '')).toLowerCase().includes(q));
+  if (lista.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" class="panel-table-empty">${correosList.length ? 'No hay correos con ese filtro.' : 'Todavía no hay correos registrados (el registro empezó el 30 de noviembre de 2026).'}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = lista.map(c => {
+    const f = new Date(c.created_at);
+    const fecha = f.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' }) + ' ' +
+                  f.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    const est = CORREO_ESTADO[c.estado] || { label: c.estado || '—', cls: 'badge--formulario' };
+    const detalle = c.detalle ? `<div style="font-size:.78rem;color:#A3261E;margin-top:4px">${esc(c.detalle)}</div>` : '';
+    return `<tr>
+      <td style="white-space:nowrap">${esc(fecha)}</td>
+      <td>${esc(c.para || '—')}</td>
+      <td>${esc(CORREO_TIPO[c.tipo] || c.tipo || '—')}</td>
+      <td>${esc(c.asunto || '—')}</td>
+      <td><span class="badge ${est.cls}">${esc(est.label)}</span>${detalle}</td>
+    </tr>`;
+  }).join('');
 }
 
 function volverALista() {
