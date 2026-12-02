@@ -106,6 +106,36 @@
   .entrevista-item { grid-template-columns: 1fr; }
   .entrevista-item-resumen { white-space: normal; }
 }
+
+/* ----- Inicio accionable ----- */
+.hoy-list { display: flex; flex-direction: column; gap: 8px; }
+.hoy-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--surface, #FDFAF7); border: 1px solid var(--line, #DDD4C8); }
+.hoy-item.urgente { background: #FBEDEA; border-color: #E2B4AD; }
+.hoy-item.atencion { background: #FDF6E7; border-color: #EAD6A8; }
+.hoy-item.ok { background: #EEF4F1; border-color: #C9DDD3; }
+.hoy-txt { flex: 1; font-size: .95rem; line-height: 1.45; }
+.hoy-txt small { display: block; color: var(--ink-soft, #7A5840); font-size: .8rem; margin-top: 2px; }
+.hoy-acciones { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mini-btn { font: inherit; font-size: .78rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--accent, #4B1E23); background: transparent; color: var(--accent, #4B1E23); cursor: pointer; text-decoration: none; white-space: nowrap; }
+.mini-btn.solid { background: var(--accent, #4B1E23); color: #fff; }
+.funnel-sub { display: block; font-size: .72rem; color: #A3261E; margin-top: 4px; }
+.red-bar-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; font-size: .9rem; }
+.red-bar-lbl { width: 150px; color: var(--ink-soft, #7A5840); }
+.red-bar { flex: 1; height: 10px; border-radius: 5px; background: #EBE3DD; overflow: hidden; }
+.red-bar > span { display: block; height: 100%; border-radius: 5px; }
+.red-bar-num { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+.cob-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cob-chip { font-size: .8rem; padding: 4px 12px; border-radius: 999px; }
+.cob-0 { background: #FBEDEA; color: #8C2A1F; }
+.cob-1 { background: #FDF6E7; color: #7A5410; }
+.cob-3 { background: #EEF4F1; color: #2F4A3F; }
+.vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.vis-card { background: var(--surface, #FDFAF7); border: 1px solid var(--line, #DDD4C8); border-radius: 12px; padding: 12px 16px; }
+.vis-num { font-size: 1.6rem; font-weight: 600; }
+.vis-lbl { font-size: .8rem; color: var(--ink-soft, #7A5840); }
+.espera-roja { color: #A3261E; font-weight: 600; }
+.espera-suave { color: var(--ink-soft, #7A5840); }
+.detalle-contacto { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: .8rem; color: var(--ink-soft, #7A5840); }
 </style>
 </head>
 <body>
@@ -154,7 +184,7 @@
           Pacientes
         </button>
       </li>
-      <li>
+      <li hidden><!-- Agenda oculta mientras la agenda en línea está desactivada -->
         <button class="sidebar-nav-btn" id="nav-agenda" onclick="navigateTo('agenda')">
           Agenda
         </button>
@@ -180,7 +210,7 @@
         </button>
       </li>
     </ul>
-    <div class="sidebar-admin">
+    <div class="sidebar-admin" style="display:none">
       <span class="sidebar-admin-dot" id="admin-dot"></span>
       <span class="sidebar-admin-text" id="admin-status-text">Admin: no autenticado</span>
       <button class="sidebar-admin-link" id="admin-auth-btn" onclick="abrirModalAdmin()">Iniciar sesión</button>
@@ -201,20 +231,25 @@
       </div>
 
       <div class="dash-section">
-        <span class="dash-section-title">Funnel de proceso</span>
+        <span class="dash-section-title">Para hoy</span>
+        <div id="dash-hoy"><p class="dash-empty">Cargando...</p></div>
+      </div>
+
+      <div class="dash-section">
+        <span class="dash-section-title">Proceso de pacientes</span>
         <div class="funnel-row" id="funnel-row">
           <div class="funnel-card"><span class="funnel-count">—</span><span class="funnel-label">Cargando...</span></div>
         </div>
       </div>
 
       <div class="dash-section">
-        <span class="dash-section-title">⚠ Alertas de riesgo alto</span>
-        <div id="dash-alertas"><p class="dash-empty">Cargando...</p></div>
+        <span class="dash-section-title">Red de psicólogas</span>
+        <div id="dash-red"><p class="dash-empty">Cargando...</p></div>
       </div>
 
       <div class="dash-section">
-        <span class="dash-section-title">Últimos pacientes ingresados</span>
-        <div id="dash-recientes"><p class="dash-empty">Cargando...</p></div>
+        <span class="dash-section-title">Visitas a la página · últimos 7 días</span>
+        <div id="dash-visitas"><p class="dash-empty">Cargando...</p></div>
       </div>
     </div>
 
@@ -271,6 +306,7 @@
               <th>Área</th>
               <th>Estado</th>
               <th>Riesgo</th>
+              <th>Espera</th>
               <th>Fecha</th>
             </tr>
           </thead>
@@ -290,6 +326,7 @@
           <div class="detalle-nombre" id="detalle-nombre">—</div>
           <div class="detalle-sub" id="detalle-sub">—</div>
           <div class="detalle-badges" id="detalle-badges"></div>
+          <div class="detalle-contacto" id="detalle-contacto"></div>
         </div>
       </div>
 
@@ -493,8 +530,11 @@
         <button class="filter-btn active" id="tab-red" onclick="setTabPsicologos('red', this)">Red activa</button>
         <button class="filter-btn" id="tab-postulaciones" onclick="setTabPsicologos('postulaciones', this)">Postulaciones</button>
       </div>
-      <div class="dash-section" id="cnip-admin-panel"><p class="dash-empty">Cargando...</p></div>
       <div id="psico-content"><p class="dash-empty">Cargando...</p></div>
+      <details class="dash-section" style="margin-top:24px">
+        <summary style="cursor:pointer;font-size:.85rem;color:var(--ink-soft)">Configuración avanzada del C-NIP</summary>
+        <div id="cnip-admin-panel" style="margin-top:14px"><p class="dash-empty">Cargando...</p></div>
+      </details>
     </div>
 
     <!-- ── VISTA: Detalle psicólogo/a ── -->
@@ -1227,7 +1267,8 @@ async function activarPanel() {
   document.getElementById('panel-shell').hidden = false;
   document.getElementById('sidebar-email').textContent = 'contacto@psync.cl';
   navigateTo('inicio');
-  await Promise.all([cargarPacientes(), cargarPsicologos()]);
+  await Promise.all([cargarPacientes(), cargarPsicologos(), cargarDatosInicio()]);
+  renderDashboard();
 }
 
 function navigateTo(vista) {
@@ -1237,7 +1278,7 @@ function navigateTo(vista) {
   document.querySelectorAll('.sidebar-nav-btn').forEach(b => b.classList.remove('active'));
   const navBtn = document.getElementById('nav-' + vista);
   if (navBtn) navBtn.classList.add('active');
-  if (vista === 'inicio') renderDashboard();
+  if (vista === 'inicio') { renderDashboard(); cargarDatosInicio().then(renderDashboard); }
   if (vista === 'lista') { renderEstadisticas(); renderListaPacientes(); }
   if (vista === 'agenda') cargarAgenda();
   if (vista === 'psicologos') cargarPsicologosView();
@@ -1351,7 +1392,7 @@ async function cargarPacientes() {
 async function cargarPsicologos() {
   const { data, error } = await dbAdmin
     .from('psicologos')
-    .select('id, nombre, email, enfoque, especializacion, precio_primera, precio_normal, modalidad, calidez, estado, cnip_enviado, cnip_completado, terminos_token, terminos_aceptados, terminos_fecha')
+    .select('id, nombre, email, enfoque, especializacion, poblacion, precio_primera, precio_normal, modalidad, calidez, estado, cnip_enviado, cnip_completado, terminos_token, terminos_aceptados, terminos_fecha, acepta_ninos, acepta_adolescentes, acepta_crisis, acepta_tca, acepta_trauma')
     .order('nombre');
 
   if (error) {
@@ -1405,7 +1446,7 @@ function renderListaPacientes() {
   const tbody = document.getElementById('pacientes-tbody');
 
   if (filtrados.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" class="panel-table-empty">Sin resultados.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="panel-table-empty">Sin resultados.</td></tr>';
     return;
   }
 
@@ -1419,6 +1460,7 @@ function renderListaPacientes() {
       <td>${esc(p.area || '—')}</td>
       <td>${badgeEstado(p.estado)}</td>
       <td>${badgeRiesgo(p.riesgo)}</td>
+      <td>${esperaHTML(p)}</td>
       <td class="td-mono">${fecha}</td>
     </tr>`;
   }).join('');
@@ -1435,6 +1477,7 @@ function buscarPacientes(query) {
 async function abrirDetalle(id) {
   currentPaciente = pacientesList.find(p => p.id === id) || null;
   if (!currentPaciente) return;
+  renderContactoDetalle(currentPaciente);
 
   const [{ data: matches }, { data: sesiones }] = await Promise.all([
     dbAdmin.from('matches').select('*, psicologos(id, nombre, enfoque)').eq('paciente_id', id).order('ranking'),
@@ -1979,7 +2022,133 @@ function iniciales(nombre) {
 // ================================================================
 // DASHBOARD
 // ================================================================
+// ================================================================
+// INICIO ACCIONABLE (1 dic 2026)
+// ================================================================
+let dashExtra = { postulaciones: [], cuentas: [], correosProblema: 0, visitas: [], cargado: false };
+
+function diasDesde(fecha) {
+  if (!fecha) return null;
+  return Math.max(0, Math.floor((Date.now() - new Date(fecha).getTime()) / 86400000));
+}
+function txtDias(n) { return n === 0 ? 'hoy' : (n === 1 ? 'hace 1 día' : `hace ${n} días`); }
+function nombrePila(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+
+function linkWhatsApp(p) {
+  let d = String(p.telefono || '').replace(/\D/g, '');
+  if (!d) return null;
+  if (d.length === 9 && d.startsWith('9')) d = '56' + d;
+  if (d.length === 8) d = '569' + d;
+  const msg = `Hola ${nombrePila(p.nombre)}, te escribimos de PSYNC por el formulario que completaste. ¿Te acomoda que coordinemos tu Sesión de Arquitectura?`;
+  return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
+}
+function linkCorreo(p) {
+  if (!p.email || !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(p.email)) return null;
+  return `mailto:${p.email}?subject=${encodeURIComponent('Tu Sesión de Arquitectura en PSYNC')}`;
+}
+function botonesContacto(p, extra) {
+  const wa = linkWhatsApp(p), ma = linkCorreo(p);
+  return (wa ? `<a class="mini-btn solid" href="${esc(wa)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">WhatsApp</a>` : '')
+    + (ma ? `<a class="mini-btn" href="${esc(ma)}" onclick="event.stopPropagation()">Correo</a>` : '')
+    + `<button class="mini-btn" onclick="event.stopPropagation(); marcarContactado('${esc(p.id)}')">${p.ultimo_contacto ? 'Volví a escribir' : 'Ya lo contacté'}</button>`
+    + (extra || '');
+}
+
+function esperaHTML(p) {
+  if (p.estado !== 'formulario') return '<span class="espera-suave">—</span>';
+  if (p.ultimo_contacto) return `<span class="espera-suave">contactado ${txtDias(diasDesde(p.ultimo_contacto))}</span>`;
+  const n = diasDesde(p.created_at);
+  return `<span class="${n > 2 ? 'espera-roja' : ''}">${n === 0 ? 'hoy' : n + (n === 1 ? ' día' : ' días')}</span>`;
+}
+
+function renderContactoDetalle(p) {
+  const el = document.getElementById('detalle-contacto');
+  if (!el) return;
+  const ultimo = p.ultimo_contacto
+    ? `Último contacto: ${new Date(p.ultimo_contacto).toLocaleDateString('es-CL', { day: 'numeric', month: 'short' })}`
+    : 'Aún sin contactar';
+  el.innerHTML = botonesContacto(p) + `<span style="margin-left:6px">${ultimo}</span>`;
+}
+
+async function marcarContactado(id) {
+  const ahora = new Date().toISOString();
+  const { error } = await dbAdmin.from('pacientes').update({ ultimo_contacto: ahora }).eq('id', id);
+  if (error) { alert('No se pudo guardar: ' + error.message); return; }
+  const p = pacientesList.find(x => x.id === id);
+  if (p) p.ultimo_contacto = ahora;
+  renderDashboard(); renderListaPacientes();
+  if (currentPaciente && currentPaciente.id === id) renderContactoDetalle(p);
+}
+
+async function cargarDatosInicio() {
+  try {
+    const desde14 = new Date(Date.now() - 14 * 86400000).toISOString();
+    const desde7 = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+    const [post, cuentas, correos, visitas] = await Promise.all([
+      dbAdmin.from('postulaciones_psicologos').select('id, nombre, estado, created_at, psicologo_id, especializaciones, poblaciones'),
+      dbAdmin.rpc('psicologos_con_cuenta'),
+      dbAdmin.from('correos_enviados').select('id, estado, detalle, tipo').gte('created_at', desde14),
+      dbAdmin.from('visitas').select('dia, pagina, origen, n').gte('dia', desde7),
+    ]);
+    dashExtra.postulaciones = post.data || [];
+    dashExtra.cuentas = (cuentas.data || []).map(x => typeof x === 'string' ? x : Object.values(x)[0]);
+    const PROB = ['rebotado', 'spam', 'rechazado', 'sin_respuesta', 'retrasado'];
+    dashExtra.correosProblema = (correos.data || []).filter(c => PROB.includes(c.estado) || (c.detalle || '').startsWith('OJO')).length;
+    dashExtra.visitas = visitas.data || [];
+    dashExtra.cargado = true;
+  } catch (e) { console.error('Inicio:', e); }
+}
+
+function irAPostulaciones() {
+  navigateTo('psicologos');
+  const b = document.getElementById('tab-postulaciones');
+  if (b) setTabPsicologos('postulaciones', b);
+}
+
 function renderDashboard() {
+  // ---- Para hoy ----
+  const items = [];
+  const SIN_SESION = ['formulario', 'sesion_coordinada'];
+  pacientesList.filter(p => (p.riesgo === 'alto' || p.riesgo === 'medio') && SIN_SESION.includes(p.estado)).forEach(p => {
+    items.push({ orden: 0, cls: 'urgente', id: p.id,
+      txt: `<strong>${p.riesgo === 'alto' ? '🚨 Riesgo alto' : '⚠️ Riesgo'}: ${esc(p.nombre)}</strong><small>Contactar hoy, por teléfono si es posible. Llegó ${txtDias(diasDesde(p.created_at))}.</small>`,
+      acc: botonesContacto(p) });
+  });
+  pacientesList.filter(p => p.estado === 'formulario' && !(p.riesgo === 'alto' || p.riesgo === 'medio')).forEach(p => {
+    if (p.ultimo_contacto) {
+      items.push({ orden: 3, cls: 'atencion', id: p.id,
+        txt: `${esc(p.nombre)}: le escribimos ${txtDias(diasDesde(p.ultimo_contacto))}<small>Esperando su respuesta</small>`,
+        acc: botonesContacto(p) });
+    } else {
+      const n = diasDesde(p.created_at);
+      items.push({ orden: n > 2 ? 1 : 2, cls: n > 2 ? 'urgente' : 'atencion', id: p.id, dias: n,
+        txt: `<strong>${esc(p.nombre)}</strong> espera ${txtDias(n)}<small>${n > 2 ? 'Pasó el plazo de 24–48 h que promete la página' : 'Nuevo: responder dentro de 24–48 h'}${p.telefono ? '' : ' · sin teléfono'}</small>`,
+        acc: botonesContacto(p) });
+    }
+  });
+  const nuevas = (dashExtra.postulaciones || []).filter(q => q.estado === 'nueva');
+  if (nuevas.length) {
+    const vieja = Math.max(...nuevas.map(q => diasDesde(q.created_at)));
+    items.push({ orden: 4, cls: '', txt: `${nuevas.length} ${nuevas.length === 1 ? 'postulación' : 'postulaciones'} sin revisar<small>La más antigua lleva ${vieja} días esperando respuesta</small>`,
+      acc: `<button class="mini-btn" onclick="irAPostulaciones()">Revisar</button>` });
+  }
+  const sinCnip = psicologosList.filter(p => !p.cnip_completado).length;
+  const sinTerm = psicologosList.filter(p => !p.terminos_aceptados).length;
+  if (psicologosList.length && (sinCnip || sinTerm)) {
+    items.push({ orden: 5, cls: '', txt: `Red: ${sinCnip} sin C-NIP · ${sinTerm} sin términos aceptados<small>Reenviar C-NIP o copiar el enlace de términos desde la ficha</small>`,
+      acc: `<button class="mini-btn" onclick="navigateTo('psicologos')">Ver red</button>` });
+  }
+  if (dashExtra.correosProblema) {
+    items.push({ orden: 6, cls: 'atencion', txt: `${dashExtra.correosProblema} correo${dashExtra.correosProblema === 1 ? '' : 's'} con problemas en las últimas 2 semanas<small>Rebotados, no enviados o marcados como spam</small>`,
+      acc: `<button class="mini-btn" onclick="navigateTo('correos'); setTimeout(() => { const s = document.getElementById('correos-filtro'); if (s) { s.value = 'problemas'; renderCorreos(); } }, 300)">Ver correos</button>` });
+  }
+  items.sort((a, b) => a.orden - b.orden || (b.dias || 0) - (a.dias || 0));
+  document.getElementById('dash-hoy').innerHTML = items.length
+    ? '<div class="hoy-list">' + items.map(i => `<div class="hoy-item ${i.cls}" ${i.id ? `onclick="abrirDetalle('${esc(i.id)}')" style="cursor:pointer"` : ''}>
+        <div class="hoy-txt">${i.txt}</div><div class="hoy-acciones">${i.acc || ''}</div></div>`).join('') + '</div>'
+    : '<div class="hoy-item ok"><div class="hoy-txt"><strong>Todo al día ✓</strong><small>No hay pacientes ni postulaciones esperando.</small></div></div>';
+
+  // ---- Proceso ----
   const ETAPAS = [
     { key: 'formulario',            label: 'Formulario',      num: '01' },
     { key: 'sesion_coordinada',     label: 'Sesión coord.',   num: '02' },
@@ -1988,47 +2157,72 @@ function renderDashboard() {
     { key: 'devolucion_coordinada', label: 'Devolución',      num: '05' },
     { key: 'activo',                label: 'Activos',         num: '06' },
   ];
-
   document.getElementById('funnel-row').innerHTML = ETAPAS.map(e => {
-    const count = pacientesList.filter(p => p.estado === e.key).length;
+    const lista = pacientesList.filter(p => p.estado === e.key);
+    let sub = '';
+    if (e.key === 'formulario' && lista.length) {
+      const prom = Math.round(lista.reduce((s, p) => s + diasDesde(p.created_at), 0) / lista.length);
+      sub = `<span class="funnel-sub">prom. ${prom} días esperando</span>`;
+    }
     return `<div class="funnel-card" onclick="irAListaConFiltro('${e.key}')">
       <span class="funnel-num">${e.num}</span>
-      <span class="funnel-count">${count}</span>
-      <span class="funnel-label">${e.label}</span>
+      <span class="funnel-count">${lista.length}</span>
+      <span class="funnel-label">${e.label}</span>${sub}
     </div>`;
   }).join('');
 
-  const alertas = pacientesList.filter(p => p.riesgo === 'alto');
-  const alertasEl = document.getElementById('dash-alertas');
-  if (alertas.length === 0) {
-    alertasEl.innerHTML = '<p class="dash-empty">Sin alertas de riesgo alto.</p>';
-  } else {
-    alertasEl.innerHTML = '<div class="dash-alert-list">' + alertas.map(p => `
-      <div class="dash-alert-item" onclick="abrirDetalle('${esc(p.id)}')">
-        <div class="avatar-circle avatar-sm">${iniciales(p.nombre)}</div>
-        <div class="dash-alert-info">
-          <span class="dash-alert-name">${esc(p.nombre)}</span>
-          <span class="dash-alert-detail">${p.area || '—'}</span>
-        </div>
-        ${badgeEstado(p.estado)}
-        <span class="dash-alert-tag">Riesgo alto</span>
-      </div>
-    `).join('') + '</div>';
-  }
+  // ---- Red ----
+  const total = psicologosList.length;
+  const barra = (lbl, n, color) => `<div class="red-bar-row"><span class="red-bar-lbl">${lbl}</span>
+    <div class="red-bar"><span style="width:${total ? Math.max(2, Math.round(n / total * 100)) : 0}%;background:${color}"></span></div>
+    <span class="red-bar-num">${n}/${total}</span></div>`;
+  const color = (n) => n === total ? '#4D7A68' : (n / total >= 0.4 ? '#C9963A' : '#A3261E');
+  const nCnip = psicologosList.filter(p => p.cnip_completado).length;
+  const nTerm = psicologosList.filter(p => p.terminos_aceptados).length;
+  const nCuenta = psicologosList.filter(p => (dashExtra.cuentas || []).includes(p.id)).length;
 
-  const recientes = pacientesList.slice(0, 5);
-  document.getElementById('dash-recientes').innerHTML =
-    '<div class="dash-recent-list">' + recientes.map(p => {
-      const fecha = new Date(p.created_at).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: '2-digit' });
-      return `<div class="dash-recent-item" onclick="abrirDetalle('${esc(p.id)}')">
-        <div class="avatar-circle avatar-sm">${iniciales(p.nombre)}</div>
-        <div class="dash-recent-info">
-          <span class="dash-recent-name">${esc(p.nombre)}</span>
-          <span class="dash-recent-meta">${esc(p.area || '—')} · ${fecha}</span>
-        </div>
-        ${badgeEstado(p.estado)}
-      </div>`;
-    }).join('') + '</div>';
+  const porPsico = {};
+  (dashExtra.postulaciones || []).filter(q => q.psicologo_id).forEach(q => {
+    porPsico[q.psicologo_id] = ((q.especializaciones || '') + ' ' + (q.poblaciones || '')).toLowerCase();
+  });
+  const AREAS = [
+    ['Ansiedad', /ansiedad|p[aá]nico/], ['Depresión', /depresi|[aá]nimo/], ['Trauma', /trauma|tept|abuso/],
+    ['Duelo', /duelo/], ['Pareja', /pareja/], ['Familia', /famil/], ['TCA', /alimentaria|\btca\b/],
+    ['Personalidad', /personalidad/], ['TDAH / TEA', /tdah|tea\b|neurodiv|neurodesarrollo/],
+    ['Riesgo suicida', /suicid/], ['Adicciones', /adicci|consumo/],
+    ['Niños', /ninos|niños|niñas|infant/], ['Adolescentes', /adolescent/], ['Adultos mayores', /adultos_mayores|adulto mayor|adultos mayores/],
+  ];
+  const textoDe = (p) => [porPsico[p.id] || '', (p.especializacion || []).join(' '), (p.poblacion || []).join(' '),
+    p.acepta_ninos ? 'niños' : '', p.acepta_adolescentes ? 'adolescentes' : '', p.acepta_crisis ? 'suicida' : '',
+    p.acepta_tca ? 'alimentaria' : '', p.acepta_trauma ? 'trauma' : ''].join(' ').toLowerCase();
+  const chips = AREAS.map(([lbl, re]) => {
+    const n = psicologosList.filter(p => re.test(textoDe(p))).length;
+    return `<span class="cob-chip ${n === 0 ? 'cob-0' : n <= 2 ? 'cob-1' : 'cob-3'}">${lbl} · ${n}</span>`;
+  }).join('');
+  document.getElementById('dash-red').innerHTML = total
+    ? `<div class="vis-card">${barra('C-NIP completado', nCnip, color(nCnip))}${barra('Términos aceptados', nTerm, color(nTerm))}${barra('Cuenta en el portal', nCuenta, color(nCuenta))}
+       <div style="margin-top:14px;font-size:.85rem;color:var(--ink-soft)">Cobertura por área (cuántas psicólogas la trabajan, según su postulación)</div>
+       <div class="cob-chips">${chips}</div></div>`
+    : '<p class="dash-empty">Sin psicólogas en la red.</p>';
+
+  // ---- Visitas ----
+  const vis = dashExtra.visitas || [];
+  const suma = (f) => vis.filter(f).reduce((s, v) => s + v.n, 0);
+  const vInicio = suma(v => v.pagina === '/' || v.pagina === '/index');
+  const vForm = suma(v => v.pagina === '/formulario');
+  const vPost = suma(v => v.pagina === '/postulacion-psicologo');
+  const hace7 = Date.now() - 7 * 86400000;
+  const enviados = pacientesList.filter(p => new Date(p.created_at).getTime() >= hace7).length;
+  const origenes = {};
+  vis.forEach(v => { origenes[v.origen] = (origenes[v.origen] || 0) + v.n; });
+  const top = Object.entries(origenes).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([o, n]) => `${esc(o)} (${n})`).join(' · ');
+  document.getElementById('dash-visitas').innerHTML = `<div class="vis-grid">
+      <div class="vis-card"><div class="vis-num">${vInicio}</div><div class="vis-lbl">visitas al inicio</div></div>
+      <div class="vis-card"><div class="vis-num">${vForm}</div><div class="vis-lbl">abrieron el formulario</div></div>
+      <div class="vis-card"><div class="vis-num">${enviados}</div><div class="vis-lbl">formularios enviados</div></div>
+      <div class="vis-card"><div class="vis-num">${vPost}</div><div class="vis-lbl">visitas a postulación</div></div>
+    </div>
+    <p class="dash-empty" style="margin-top:10px">${vis.length ? 'De dónde vienen: ' + top : 'El contador empezó el 1 de diciembre de 2026; los números aparecen a medida que entre gente.'}</p>`;
 }
 
 function irAListaConFiltro(filtro) {
@@ -2857,7 +3051,7 @@ async function verificarAdmin() {
 }
 
 function aplicarVisibilidadEntrevistas() {
-  document.getElementById('nav-entrevistas-li').hidden = !esAdmin;
+  document.getElementById('nav-entrevistas-li').hidden = true; // oculta hasta que se use
   document.getElementById('card-entrevistas-paciente').hidden = !esAdmin;
   document.getElementById('card-entrevistas-psicologo').hidden = !esAdmin;
 
