@@ -78,6 +78,16 @@
             <input type="text" id="ciudad" name="ciudad" autocomplete="address-level2" placeholder="Ej: Santiago, Valparaíso...">
           </div>
         </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="instagram">Instagram profesional <span style="font-weight:400;color:var(--ink-soft);">(opcional)</span></label>
+            <input type="text" id="instagram" name="instagram" autocomplete="off" placeholder="@tuusuario">
+          </div>
+          <div class="field">
+            <label for="linkedin">LinkedIn <span style="font-weight:400;color:var(--ink-soft);">(opcional)</span></label>
+            <input type="url" id="linkedin" name="linkedin" autocomplete="url" placeholder="linkedin.com/in/tu-perfil">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -276,6 +286,20 @@
   const submitBtn   = document.getElementById('submit-btn');
   const submitError = document.getElementById('submit-error');
   psyncBloquearEnter(form);
+
+  // Redes opcionales: se guardan como link completo
+  function normalizarInstagram(v) {
+    if (!v) return null;
+    let s = v.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+    s = s.replace(/^instagram\.com\//i, '').replace(/^@/, '').split(/[/?#]/)[0];
+    return /^[A-Za-z0-9._]{1,30}$/.test(s) ? 'https://instagram.com/' + s : null;
+  }
+  function normalizarLinkedin(v) {
+    if (!v) return null;
+    let s = v.trim().replace(/^https?:\/\//i, '').replace(/^([a-z]{2,3}\.)?www\./i, '');
+    s = s.replace(/^[a-z]{2}\.linkedin\.com/i, 'linkedin.com');
+    return /^linkedin\.com\/(in|pub|company)\/[^\s]+$/i.test(s) ? 'https://www.' + s.replace(/\/+$/, '') : null;
+  }
   const emailPendiente = psyncActivarSugerenciaEmail(document.getElementById('email'));
 
   const getVal = (id) => {
@@ -305,6 +329,8 @@
       { el: $('email'),    ok: psyncEmailValido(email), msg: 'Revisa tu correo: debe tener la forma nombre@dominio.com' },
       { el: $('email'), ok: !emailPendiente(), msg: 'Revisa la sugerencia: corrige tu correo o confirma que está bien así.' },
       { el: $('ciudad'),   ok: !!getVal('ciudad'), msg: 'Indica dónde ejerces.' },
+      { el: $('instagram'), ok: !getVal('instagram') || !!normalizarInstagram(getVal('instagram')), msg: 'Escribe tu usuario de Instagram (ej: @tuusuario) o el link a tu perfil.' },
+      { el: $('linkedin'),  ok: !getVal('linkedin') || !!normalizarLinkedin(getVal('linkedin')), msg: 'Pega el link a tu perfil de LinkedIn (ej: linkedin.com/in/tu-perfil).' },
       { el: $('titulo'),   ok: !!getVal('titulo'), msg: 'Indica tu título profesional.' },
       { el: $('universidad'), ok: !!getVal('universidad'), msg: 'Indica tu universidad.' },
       { el: $('anio_titulacion'), ok: anio >= 1970 && anio <= new Date().getFullYear(), msg: 'Indica tu año de titulación.' },
@@ -337,6 +363,8 @@
       email,
       telefono:          getVal('telefono'),
       ciudad:            getVal('ciudad'),
+      instagram:         normalizarInstagram(getVal('instagram')),
+      linkedin:          normalizarLinkedin(getVal('linkedin')),
       titulo:            getVal('titulo'),
       universidad:       getVal('universidad'),
       anio_titulacion:   anioVal  ? parseInt(anioVal, 10)  : null,

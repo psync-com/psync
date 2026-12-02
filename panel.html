@@ -759,6 +759,7 @@
           <div class="field-group"><span class="field-lbl">Email</span><span class="field-val" id="pm-email">—</span></div>
           <div class="field-group"><span class="field-lbl">Teléfono</span><span class="field-val" id="pm-tel">—</span></div>
           <div class="field-group"><span class="field-lbl">Ciudad</span><span class="field-val" id="pm-ciudad">—</span></div>
+          <div class="field-group span-2"><span class="field-lbl">Redes</span><span class="field-val" id="pm-redes">—</span></div>
         </div>
       </div>
       <div class="post-section">
@@ -2643,6 +2644,10 @@ function verDetallePostulacion(id) {
   set('pm-email',  p.email);
   set('pm-tel',    p.telefono);
   set('pm-ciudad', p.ciudad);
+  const redes = [];
+  if (p.instagram && /^https:\/\/instagram\.com\//.test(p.instagram)) redes.push(`<a href="${esc(p.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+  if (p.linkedin && /^https:\/\/www\.linkedin\.com\//.test(p.linkedin)) redes.push(`<a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`);
+  document.getElementById('pm-redes').innerHTML = redes.length ? redes.join(' · ') : '—';
   set('pm-titulo', p.titulo);
   set('pm-uni',    p.universidad);
   set('pm-anio',   p.anio_titulacion);
