@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /panel
+Disallow: /portal
+Disallow: /portal-psicologo
+Allow: /
+
+Sitemap: https://psync.cl/sitemap.xml
