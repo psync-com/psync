@@ -2206,7 +2206,12 @@ function renderDashboard() {
     : '<p class="dash-empty">Sin psicólogas en la red.</p>';
 
   // ---- Visitas ----
-  const vis = dashExtra.visitas || [];
+  const visTodo = dashExtra.visitas || [];
+  const vis = visTodo.filter(v => !v.pagina.startsWith('/asistente/'));
+  const NOMBRES_ASIS = { 'como-funciona': 'Cómo funciona', 'precio': 'Precio', 'modalidad': 'Online/presencial', 'isapre': 'Isapre', 'tiempos': 'Cuándo me contactan', 'confidencial': 'Confidencialidad', 'no-convence': 'Si no me convence', 'psicologa': 'Soy psicóloga/o', 'crisis': 'Momento difícil' };
+  const asis = {};
+  visTodo.filter(v => v.pagina.startsWith('/asistente/')).forEach(v => { const k = v.pagina.slice(11); asis[k] = (asis[k] || 0) + v.n; });
+  const asisTxt = Object.entries(asis).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(NOMBRES_ASIS[k] || k)} (${n})`).join(' · ');
   const suma = (f) => vis.filter(f).reduce((s, v) => s + v.n, 0);
   const vInicio = suma(v => v.pagina === '/' || v.pagina === '/index');
   const vForm = suma(v => v.pagina === '/formulario');
@@ -2222,7 +2227,8 @@ function renderDashboard() {
       <div class="vis-card"><div class="vis-num">${enviados}</div><div class="vis-lbl">formularios enviados</div></div>
       <div class="vis-card"><div class="vis-num">${vPost}</div><div class="vis-lbl">visitas a postulación</div></div>
     </div>
-    <p class="dash-empty" style="margin-top:10px">${vis.length ? 'De dónde vienen: ' + top : 'El contador empezó el 1 de diciembre de 2026; los números aparecen a medida que entre gente.'}</p>`;
+    <p class="dash-empty" style="margin-top:10px">${vis.length ? 'De dónde vienen: ' + top : 'El contador empezó el 1 de diciembre de 2026; los números aparecen a medida que entre gente.'}</p>
+    ${asisTxt ? `<p class="dash-empty" style="margin-top:4px">Preguntas abiertas en el asistente: ${asisTxt}</p>` : ''}`;
 }
 
 function irAListaConFiltro(filtro) {

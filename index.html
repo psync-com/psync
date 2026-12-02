@@ -1348,16 +1348,9 @@
     quienesBtn.setAttribute('aria-expanded', open);
   });
 
-  // Leer más — Términos y Condiciones
-  const terminosMore = document.getElementById('terminos-more');
-  const terminosBtn  = document.getElementById('terminos-btn');
-  terminosBtn.addEventListener('click', () => {
-    const open = terminosMore.classList.toggle('open');
-    terminosBtn.textContent = open ? 'Leer menos ←' : 'Leer más →';
-    terminosBtn.setAttribute('aria-expanded', open);
-  });
 </script>
 
 <script src="visitas.js" defer></script>
+<script src="asistente.js" defer></script>
 </body>
 </html>
