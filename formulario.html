@@ -22,22 +22,111 @@
 <meta name="description" content="Cuéntanos qué te trae a terapia. Es el primer paso antes de tu Sesión de Arquitectura con el equipo PSYNC.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
   :root {
-    --bg: #EBDFDB;
-    --surface: #FDFAF7;
-    --ink: #3D2212;
-    --ink-soft: #7A5840;
+    --bg: #F6E8E6;
+    --surface: #FFFBF9;
+    --ink: #2F1B1E;
+    --ink-soft: #71565A;
     --accent: #4B1E23;
-    --accent-deep: #35161A;
+    --accent-deep: #3A171B;
+    --accent-vivid: #A8545F;
     --teal: #4D7A68;
-    --line: #DDD4C8;
-    --line-strong: #C8BDB0;
+    --line: #ECD9D6;
+    --line-strong: #D6B9B6;
     --font-display: var(--font-base); /* --font-base viene de styles.css */
     --font-body: var(--font-base);
   }
+</style>
+
+<style>
+  /* ── Estilo nuevo (13 dic 2026), a tono con el inicio ── */
+  body { background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 50; background: rgba(46,18,21,.92) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 0 !important; box-shadow: 0 6px 20px rgba(30,8,12,.18); }
+  header nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+  header .site-logo { filter: brightness(0) invert(1); opacity: .95; }
+  header .logo-wordmark { color: #f3e9e2 !important; letter-spacing: 5px; font-weight: 400; }
+  #step-indicator { color: rgba(243,233,226,.8); font-family: var(--font-body); font-size: 13px; letter-spacing: .5px; }
+  .nav-volver { color: rgba(243,233,226,.85); font-family: var(--font-body); font-size: 13px; text-decoration: none; border: 1px solid rgba(243,233,226,.35); border-radius: 999px; padding: 8px 14px; white-space: nowrap; }
+  .nav-volver:hover { color: #fff; border-color: #f3e9e2; }
+  .progress-bar { position: sticky; top: 64px; z-index: 49; height: 4px; background: rgba(168,84,95,.15); }
+  .progress-bar-fill { background: var(--accent-vivid); height: 100%; transition: width .5s cubic-bezier(.3,.8,.3,1); border-radius: 0 4px 4px 0; }
+
+  .form-shell { max-width: 640px; }
+  .eyebrow, .step-label { background: none !important; padding: 0 !important; }
+  .eyebrow { color: var(--accent-vivid) !important; letter-spacing: 1.5px; }
+  .form-header h1, .success-screen h1 { font-weight: 300; color: var(--accent); line-height: 1.12; }
+  .form-header h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent-vivid); }
+  .form-header::after { display: none !important; }
+  .form-intro { font-size: 15px; color: var(--ink-soft); }
+
+  #pre-form { padding-bottom: 60px; }
+  .poblacion-grid { gap: 12px; }
+  .poblacion-btn { display: grid !important; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: center; border-radius: 18px; border-color: var(--line); background: var(--surface); transition: transform .2s, border-color .2s, box-shadow .2s !important; }
+  .poblacion-btn:hover { transform: translateY(-2px); border-color: var(--accent-vivid); box-shadow: 0 12px 26px rgba(75,30,35,.10); }
+  .pob-ic { grid-row: span 2; width: 44px; height: 44px; padding: 9px; border-radius: 50%; background: rgba(168,84,95,.10); fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .pob-label { font-weight: 600; color: var(--ink); }
+  .pob-hint { color: var(--ink-soft); }
+
+  .form-section { border: 0 !important; padding-top: 28px; padding-bottom: 40px; }
+  .form-section.activo .form-shell { animation: pasoIn .4s cubic-bezier(.2,.7,.2,1); }
+  @keyframes pasoIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+  .form-section > .form-shell { background: var(--surface); border-radius: 22px; padding: 30px 30px 26px; box-shadow: 0 18px 40px rgba(75,30,35,.07); }
+  .step-label { color: var(--accent-vivid) !important; font-family: var(--font-body) !important; font-size: 12px !important; letter-spacing: 1.5px; text-transform: uppercase; }
+  .form-section h2 { font-size: 24px; font-weight: 500; color: var(--accent); margin-top: 6px; }
+  .field label { color: var(--ink); }
+  .field input[type=text], .field input[type=email], .field input[type=tel], .field input[type=number], .field textarea {
+    border-radius: 12px !important; border: 1.5px solid var(--line) !important; background: #fff !important; font-size: 16px !important; padding: 12px 14px !important; transition: border-color .2s, box-shadow .2s; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent-vivid) !important; box-shadow: 0 0 0 4px rgba(168,84,95,.12); }
+  .choice-group { gap: 8px; }
+  .choice { border: 1.5px solid var(--line) !important; background: #fff !important; padding: 11px 18px !important; transition: border-color .15s, background .15s, color .15s, transform .15s !important; }
+  .choice:hover { border-color: var(--accent-vivid) !important; }
+  .choice:has(input:checked), .choice.selected { background: var(--accent) !important; border-color: var(--accent) !important; color: #f3e9e2 !important; }
+  .choice:active { transform: scale(.97); }
+  input[type=range] { accent-color: var(--accent); }
+  .alerta-riesgo { border-radius: 14px; }
+  .nota-confidencial { border-radius: 14px; background: rgba(168,84,95,.08) !important; border: 0 !important; }
+  .consent { align-items: flex-start; }
+  .consent input { accent-color: var(--accent); width: 20px; height: 20px; flex: none; margin-top: 2px; }
+
+  .paso-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .btn-atras { all: unset; cursor: pointer; font-family: var(--font-body); font-size: 15px; color: var(--ink-soft); padding: 12px 6px; }
+  .btn-atras:hover { color: var(--accent); }
+  .btn-atras::before { content: '← '; }
+  .btn-sig, #submit-btn { all: unset; box-sizing: border-box; cursor: pointer; font-family: var(--font-body); font-size: 15px; font-weight: 600; background: var(--accent); color: #f3e9e2; padding: 14px 26px; border-radius: 999px; transition: transform .2s, background .2s; text-align: center; }
+  .btn-sig::after { content: ' →'; }
+  .btn-sig:hover, #submit-btn:hover { background: var(--accent-deep); transform: translateY(-1px); }
+  #submit-btn[disabled] { opacity: .6; pointer-events: none; }
+  .btn-atras:focus-visible, .btn-sig:focus-visible, #submit-btn:focus-visible, .poblacion-btn:focus-visible { outline: 2px solid var(--accent-vivid); outline-offset: 3px; }
+  .submit-section { margin-top: 18px; }
+
+  .success-screen { padding: 56px 0 70px; }
+  .success-screen .form-shell { background: var(--surface); border-radius: 24px; padding: 36px 30px; box-shadow: 0 18px 40px rgba(75,30,35,.08); }
+  .ok-check svg { width: 68px; height: 68px; margin: 0 auto 14px; display: block; }
+  .ok-check circle { fill: none; stroke: var(--accent-vivid); stroke-width: 2.5; stroke-dasharray: 160; stroke-dashoffset: 160; animation: trazo 1s ease forwards; }
+  .ok-check path { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: trazo .5s .8s ease forwards; }
+  @keyframes trazo { to { stroke-dashoffset: 0; } }
+  .sigue { list-style: none; text-align: left; display: grid; gap: 10px; margin: 18px 0 8px; padding: 0; }
+  .sigue li { display: flex; gap: 14px; align-items: flex-start; background: var(--bg); border-radius: 14px; padding: 14px 16px; }
+  .sigue .n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #f3e9e2; font-weight: 600; font-size: 14px; }
+  .sigue b { display: block; color: var(--ink); font-size: 15px; }
+  .sigue span:not(.n) { display: block; color: var(--ink-soft); font-size: 14px; line-height: 1.45; margin-top: 2px; }
+  .success-acc { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
+  .success-acc .btn { border-radius: 999px !important; }
+  .success-ig { font-family: var(--font-body); font-size: 14px; color: var(--accent); margin-top: 6px; }
+
+  @media (max-width: 600px) {
+    .form-section > .form-shell { padding: 22px 18px 20px; border-radius: 18px; margin: 0 12px; }
+    .form-section h2 { font-size: 21px; }
+    .row-2 { grid-template-columns: 1fr !important; }
+    .btn-sig, #submit-btn { flex: 1; }
+    .success-screen .form-shell { margin: 0 12px; padding: 28px 20px; }
+    #step-indicator { font-size: 12px; }
+    .nav-volver { padding: 7px 12px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .form-section.activo .form-shell, .ok-check * { animation: none !important; stroke-dashoffset: 0 !important; } }
 </style>
 </head>
 <body>
@@ -47,7 +136,7 @@
     <nav>
       <a href="index.html" class="logo" style="text-decoration:none;"><img src="logo-burdeos-128.webp" class="site-logo" alt="PSYNC" width="38" height="38"><span class="logo-wordmark">PSYNC</span></a>
       <span class="mono" id="step-indicator" hidden>Paso 1 de 6</span>
-      <a href="terminos.html" target="_blank" class="nav-tc-link">Términos y Condiciones</a>
+      <a href="index.html" class="nav-volver">Volver al inicio</a>
     </nav>
   </div>
 </header>
@@ -57,32 +146,32 @@
 <section id="pre-form">
   <div class="form-shell">
     <div class="form-header">
-      <span class="mono eyebrow">Primer paso</span>
-      <h1>¿Para quién es esta terapia?</h1>
-      <p>Esto nos ayuda a orientar las preguntas que siguen.</p>
+      <span class="mono eyebrow">Formulario · ~5 minutos</span>
+      <h1>¿Para quién es esta <em>terapia</em>?</h1>
+      <p>Con lo que nos cuentes aquí preparamos tu Sesión de Arquitectura. Es confidencial y puedes volver atrás cuando quieras.</p>
     </div>
     <div class="poblacion-grid">
-      <button class="poblacion-btn" onclick="elegirPoblacion('adulto')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('adulto')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>
         <span class="pob-label">Para mí</span>
         <span class="pob-hint">Soy adulto/a</span>
       </button>
-      <button class="poblacion-btn" onclick="elegirPoblacion('adulto_mayor')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('adulto_mayor')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="7" r="3.2"/><path d="M5 20c0-3.5 2.7-6.5 6-6.5 2 0 3.7 1 4.8 2.6M18 12v8"/></svg>
         <span class="pob-label">Para mí</span>
         <span class="pob-hint">Soy adulto/a mayor</span>
       </button>
-      <button class="poblacion-btn" onclick="elegirPoblacion('adolescente')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('adolescente')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.2"/><path d="M7 20l1.2-5.5h7.6L17 20M9 14.5l-1.5-3"/></svg>
         <span class="pob-label">Para mí</span>
         <span class="pob-hint">Soy adolescente (13–17 años)</span>
       </button>
-      <button class="poblacion-btn" onclick="elegirPoblacion('nino')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('nino')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="6.5" r="2.8"/><path d="M3.5 20c0-3 2.2-5.5 5-5.5s5 2.5 5 5.5"/><circle cx="17" cy="11" r="2"/><path d="M14 20c0-2 1.3-3.6 3-3.6s3 1.6 3 3.6"/></svg>
         <span class="pob-label">Para mi hijo/a</span>
         <span class="pob-hint">Lo completo como madre, padre o tutor/a</span>
       </button>
-      <button class="poblacion-btn" onclick="elegirPoblacion('pareja')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('pareja')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><circle cx="15.5" cy="8" r="3"/><path d="M3 20c0-3.3 2.5-6 5.5-6 1.4 0 2.6.5 3.5 1.4.9-.9 2.1-1.4 3.5-1.4 3 0 5.5 2.7 5.5 6"/></svg>
         <span class="pob-label">Para nosotros</span>
         <span class="pob-hint">Buscamos terapia de pareja</span>
       </button>
-      <button class="poblacion-btn" onclick="elegirPoblacion('familia')">
+      <button type="button" class="poblacion-btn" onclick="elegirPoblacion('familia')"><svg class="pob-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="7" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M2.5 19c0-2.8 2-5 4.5-5M21.5 19c0-2.8-2-5-4.5-5M8.5 20c0-2 1.6-3.6 3.5-3.6s3.5 1.6 3.5 3.6"/></svg>
         <span class="pob-label">Para nuestra familia</span>
         <span class="pob-hint">Buscamos terapia familiar</span>
       </button>
@@ -93,9 +182,8 @@
 <main id="formulario" hidden>
   <div class="form-shell">
     <div class="form-header">
-      <span class="mono eyebrow">Antes de tu sesión de arquitectura</span>
-      <h1>Cuéntanos qué te trae por aquí.</h1>
-      <p>Esto nos toma a ambos unos 5 minutos. Con esta información, más la conversación de tu Sesión de Arquitectura, diseñamos tu match. Puedes responder con total libertad — lo que compartas aquí es confidencial.</p>
+      <span class="mono eyebrow">Antes de tu Sesión de Arquitectura</span>
+      <p class="form-intro">Responde con total libertad: lo que compartas aquí es confidencial.</p>
     </div>
   </div>
 
@@ -128,6 +216,7 @@
             <input type="tel" id="telefono" name="telefono" autocomplete="tel" placeholder="+56 9 ...">
           </div>
         </div>
+        <div class="paso-nav"><button type="button" class="btn-atras">Atrás</button><button type="button" class="btn-sig">Siguiente</button></div>
       </div>
     </section>
 
@@ -173,6 +262,7 @@
             Igual puedes terminar el formulario: nuestro equipo te va a contactar a la brevedad.
           </div>
         </div>
+        <div class="paso-nav"><button type="button" class="btn-atras">Atrás</button><button type="button" class="btn-sig">Siguiente</button></div>
       </div>
     </section>
 
@@ -209,6 +299,7 @@
           <p class="hint">¿Qué funcionó y qué no? Esto nos ayuda a no repetir lo que no te sirvió.</p>
           <textarea id="exp_terapia" name="exp_terapia" rows="3" autocomplete="off"></textarea>
         </div>
+        <div class="paso-nav"><button type="button" class="btn-atras">Atrás</button><button type="button" class="btn-sig">Siguiente</button></div>
       </div>
     </section>
 
@@ -260,6 +351,7 @@
             </div>
           </div>
         </div>
+        <div class="paso-nav"><button type="button" class="btn-atras">Atrás</button><button type="button" class="btn-sig">Siguiente</button></div>
       </div>
     </section>
 
@@ -293,6 +385,7 @@
           <p class="hint">Esto nos ayuda a recomendarte opciones que realmente puedas sostener en el tiempo.</p>
           <input type="text" id="presupuesto" name="presupuesto" inputmode="numeric" pattern="[0-9]*" placeholder="Ej: 30000" oninput="this.value = this.value.replace(/\D/g, '')">
         </div>
+        <div class="paso-nav"><button type="button" class="btn-atras">Atrás</button><button type="button" class="btn-sig">Siguiente</button></div>
       </div>
     </section>
 
@@ -335,7 +428,7 @@
 
         <div class="submit-section">
           <p class="hint">Al enviar, nuestro equipo revisará tu información y te escribirá para coordinar tu Sesión de Arquitectura (40 minutos).</p>
-          <button type="submit" class="btn btn--solid" id="submit-btn">Enviar formulario</button>
+          <div class="paso-nav paso-nav--final"><button type="button" class="btn-atras">Atrás</button><button type="submit" class="btn btn--solid" id="submit-btn">Enviar formulario</button></div>
           <p class="submit-error" id="submit-error"></p>
         </div>
       </div>
@@ -345,12 +438,21 @@
 
 <section class="success-screen" id="success" hidden>
   <div class="form-shell">
+    <div class="ok-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
     <span class="mono eyebrow">Paso 1 completo</span>
-    <h1>Recibimos tu información.</h1>
+    <h1 id="success-titulo">Recibimos tu información.</h1>
     <p id="success-msg-agenda">El siguiente paso es agendar tu <strong>Sesión de Arquitectura</strong>: una conversación de 40 minutos con nuestro equipo donde profundizamos en lo que nos contaste y empezamos a diseñar tu match terapéutico.</p>
-    <p id="success-msg-coordinar" hidden>El siguiente paso es tu <strong>Sesión de Arquitectura</strong>: una conversación online de 40 minutos con nosotras, ambas psicólogas, donde profundizamos en lo que nos contaste y empezamos a diseñar tu match terapéutico. <strong>Te escribiremos en las próximas 24 a 48 horas</strong> para coordinar el día y la hora.</p>
-    <a id="link-agenda" href="agenda.html" class="btn btn--solid" style="margin-top:8px;">Agendar Sesión de Arquitectura →</a>
-    <a href="index.html" class="btn btn--ghost" style="margin-top:12px;">Volver al inicio</a>
+    <p id="success-msg-coordinar" hidden>Gracias por dar este primer paso. Esto es lo que viene:</p>
+    <ol class="sigue" id="success-pasos" hidden>
+      <li><span class="n">1</span><div><b>Te escribimos en 24 a 48 horas</b><span>Por correo o WhatsApp, para coordinar el día y la hora.</span></div></li>
+      <li><span class="n">2</span><div><b>Sesión de Arquitectura</b><span>40 minutos online con una psicóloga de nuestro equipo para ver qué necesitas.</span></div></li>
+      <li><span class="n">3</span><div><b>Sesión de Devolución</b><span>Te presentamos 2 o 3 profesionales de nuestra red y te explicamos por qué.</span></div></li>
+    </ol>
+    <div class="success-acc">
+      <a id="link-agenda" href="agenda.html" class="btn btn--solid">Agendar Sesión de Arquitectura →</a>
+      <a href="index.html" class="btn btn--ghost">Volver al inicio</a>
+      <a href="https://www.instagram.com/psync.cl/" target="_blank" rel="noopener" class="success-ig">Mientras tanto, síguenos en Instagram: @psync.cl</a>
+    </div>
   </div>
 </section>
 
@@ -381,25 +483,74 @@
     document.getElementById('formulario').hidden = false;
     document.getElementById('progress-bar').hidden = false;
     document.getElementById('step-indicator').hidden = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    mostrarPaso(1);
   }
 
-  // ----- Progreso -----
-  const sections = document.querySelectorAll('.form-section');
+  // ----- Un paso a la vez -----
+  const sections = Array.from(document.querySelectorAll('.form-section'));
   const fill = document.getElementById('progress-fill');
   const stepIndicator = document.getElementById('step-indicator');
   const total = sections.length;
+  let pasoActual = 1;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const step = parseInt(entry.target.dataset.step, 10);
-        fill.style.width = ((step / total) * 100) + '%';
-        stepIndicator.textContent = `Paso ${step} de ${total}`;
-      }
+  function mostrarPaso(n, mover = true) {
+    pasoActual = Math.max(1, Math.min(total, n));
+    sections.forEach((sec) => {
+      const on = parseInt(sec.dataset.step, 10) === pasoActual;
+      sec.classList.toggle('activo', on);
+      sec.hidden = !on;
     });
-  }, { threshold: 0.4 });
-  sections.forEach((s) => observer.observe(s));
+    fill.style.width = ((pasoActual / total) * 100) + '%';
+    stepIndicator.textContent = `Paso ${pasoActual} de ${total}`;
+    document.querySelector('#formulario .form-shell').hidden = pasoActual !== 1;
+    if (mover) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Revisión de cada paso antes de avanzar (las mismas reglas del envío final)
+  function reglasPaso(n) {
+    const $ = (id) => document.getElementById(id);
+    const $n = (name) => document.querySelector(`input[name="${name}"]`);
+    const v = (id) => { const el = $(id); return el && el.value.trim() !== '' ? el.value.trim() : null; };
+    const r = (name) => !!document.querySelector(`input[name="${name}"]:checked`);
+    const edadNum = parseInt(v('edad') || '', 10);
+    if (n === 1) return [
+      { el: $('nombre'), ok: !!v('nombre'), msg: 'Escribe tu nombre.' },
+      { el: $('edad'), ok: edadNum >= 1 && edadNum <= 110, msg: 'Escribe tu edad (o la de quien hará la terapia).' },
+      { el: $('email'), ok: psyncEmailValido(v('email')), msg: 'Revisa tu correo: debe tener la forma nombre@dominio.com' },
+      { el: $('email'), ok: !emailPendiente(), msg: 'Revisa la sugerencia: corrige tu correo o confirma que está bien así.' },
+      { el: $('telefono'), ok: psyncTelefonoValido(v('telefono')), msg: 'Escribe un teléfono de contacto (ej: +56 9 1234 5678).' },
+    ];
+    if (n === 2) return [
+      { el: $n('area'), ok: r('area'), msg: 'Elige el área que más se acerca a lo que te pasa.' },
+      { el: $('motivo'), ok: !!v('motivo'), msg: 'Cuéntanos brevemente qué te trae a terapia.' },
+      { el: $n('riesgo'), ok: r('riesgo'), msg: 'Por favor responde esta pregunta.' },
+    ];
+    if (n === 5) return [
+      { el: $n('modalidad'), ok: r('modalidad'), msg: 'Elige una modalidad.' },
+      { el: $n('horario'), ok: document.querySelectorAll('input[name="horario"]:checked').length > 0, msg: 'Elige al menos un horario.' },
+      { el: $('presupuesto'), ok: !!v('presupuesto'), msg: 'Indica un presupuesto aproximado.' },
+    ];
+    return [];
+  }
+  document.querySelectorAll('.btn-sig').forEach((b) => b.addEventListener('click', () => {
+    if (!psyncValidar(reglasPaso(pasoActual))) return;
+    mostrarPaso(pasoActual + 1);
+  }));
+  document.querySelectorAll('.btn-atras').forEach((b) => b.addEventListener('click', () => {
+    if (pasoActual === 1) {
+      document.getElementById('formulario').hidden = true;
+      document.getElementById('progress-bar').hidden = true;
+      document.getElementById('step-indicator').hidden = true;
+      document.getElementById('pre-form').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else mostrarPaso(pasoActual - 1);
+  }));
+  // Si falta algo al enviar, ir al paso donde está
+  function irAlError() {
+    const f = document.querySelector('.field--error');
+    const sec = f && f.closest('.form-section');
+    if (sec) { mostrarPaso(parseInt(sec.dataset.step, 10), false); setTimeout(() => f.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }
+  }
 
   // ----- Campos condicionales -----
   function syncExpTerapia() {
@@ -463,6 +614,7 @@
     ]);
     if (!valido) {
       submitError.textContent = 'Faltan algunos datos. Te marcamos en rojo lo que hay que completar.';
+      irAlError();
       return;
     }
 
@@ -521,11 +673,15 @@
 
       document.getElementById('formulario').hidden = true;
       document.querySelector('.progress-bar').hidden = true;
+      document.getElementById('step-indicator').hidden = true;
       document.getElementById('success').hidden = false;
+      const pila = (nombre || '').split(' ')[0];
+      if (pila) document.getElementById('success-titulo').textContent = `Gracias, ${pila}. Recibimos tu información.`;
       if (!AGENDA_ACTIVA) {
         document.getElementById('link-agenda').style.display = 'none';
         document.getElementById('success-msg-agenda').hidden = true;
         document.getElementById('success-msg-coordinar').hidden = false;
+        document.getElementById('success-pasos').hidden = false;
       }
       document.getElementById('link-agenda').href =
         `agenda.html?paciente_id=${paciente.id}&nombre=${encodeURIComponent(nombre)}&email=${encodeURIComponent(email)}`;
