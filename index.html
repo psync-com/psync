@@ -1435,6 +1435,51 @@
     .fc-in { min-height: 0 !important; }
     .section-title .t-sub svg { bottom: -.22em; height: .32em; }
   }
+
+  /* ── BARRA DE ARRIBA a tono con la portada ── */
+  :root { --navh: 80px; }
+  nav { background: transparent; border-bottom: 0; box-shadow: none; transition: background .35s, box-shadow .35s, backdrop-filter .35s; }
+  nav.scrolled { background: rgba(46,18,21,.86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 0; box-shadow: 0 6px 24px rgba(30,8,12,.25); }
+  .hero { margin-top: calc(var(--navh) * -1); padding-top: calc(var(--navh) + 40px); }
+  .nav-logo img { filter: brightness(0) invert(1); opacity: .95; }
+  .nav-wordmark { color: #f3e9e2; font-weight: 400; letter-spacing: 6px; }
+  .nav-links { color: rgba(243,233,226,.72); }
+  .nav-links a { position: relative; padding: 6px 0; }
+  .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: #E5A9A4; transform: scaleX(0); transform-origin: left; transition: transform .3s; border-radius: 2px; }
+  .nav-links a:hover { color: #fff; } .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-portal { border-radius: 999px; color: #f3e9e2; border-color: rgba(243,233,226,.4); text-transform: none; letter-spacing: .3px; font-size: 13px; padding: 9px 18px; }
+  .nav-portal:hover { color: #fff; border-color: #f3e9e2; background: rgba(255,255,255,.06); }
+  .nav-cta, .nav-reservar { border-radius: 999px !important; background: #f3e9e2 !important; color: var(--accent) !important; font-weight: 600; text-transform: none !important; letter-spacing: .3px !important; font-size: 13px !important; transition: background .2s, transform .2s !important; }
+  .nav-cta { padding: 10px 20px; }
+  .nav-cta:hover, .nav-reservar:hover { opacity: 1 !important; background: #fff !important; transform: translateY(-1px); }
+  .nav-hamburger { position: relative; width: 44px; height: 44px; padding: 0; font-size: 0; color: #f3e9e2; }
+  .nav-hamburger span { position: absolute; left: 11px; right: 11px; height: 1.8px; border-radius: 2px; background: currentColor; transition: transform .3s, top .3s; }
+  .nav-hamburger span:first-child { top: 17px; } .nav-hamburger span:last-child { top: 25px; }
+  .nav-hamburger.abierto span:first-child { top: 21px; transform: rotate(45deg); }
+  .nav-hamburger.abierto span:last-child { top: 21px; transform: rotate(-45deg); }
+  .nav-mobile-menu { border-top-color: rgba(243,233,226,.15); }
+  .nav-mobile-menu li a { color: rgba(243,233,226,.85); border-bottom-color: rgba(243,233,226,.12); letter-spacing: .5px; font-size: 16px; }
+  .nav-mobile-menu li a:hover { color: #fff; }
+  .nav-mobile-cta { background: #f3e9e2 !important; color: var(--accent) !important; border-radius: 999px !important; font-weight: 600; text-transform: none !important; letter-spacing: .3px !important; font-size: 14px !important; }
+  @media (max-width: 1279px) { .nav-reservar { min-height: 40px; padding: 0 18px; } }
+  @media (max-width: 400px) { .nav-reservar { padding: 0 14px; } .nav-wordmark { letter-spacing: 4px; } }
+
+  /* Logo de la portada sin círculo ni ondas */
+  .hero-circle { border: 0 !important; background: none !important; backdrop-filter: none !important; }
+  .anillo { display: none !important; }
+  .hero-circle .logo-vivo { transform: scale(1.25); }
+
+  /* Demo: deslizar y tocar */
+  .demo-pant { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+  .demo-pant:active { cursor: grabbing; }
+  .demo-pant > div.desde-der { animation: desdeDer .35s cubic-bezier(.2,.7,.2,1); }
+  .demo-pant > div.desde-izq { animation: desdeIzq .35s cubic-bezier(.2,.7,.2,1); }
+  @keyframes desdeDer { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+  @keyframes desdeIzq { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+  .demo-ej { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .demo-gesto { font-size: 13px; color: var(--accent); font-weight: 600; }
+
+  @media (prefers-reduced-motion: reduce) { .demo-pant > div.desde-der, .demo-pant > div.desde-izq { animation: none; } }
 </style>
 <script type="application/ld+json">
 [
@@ -1577,7 +1622,7 @@
     <a href="formulario.html" class="nav-cta">Reservar sesión →</a>
   </div>
   <a href="formulario.html" class="nav-reservar">Reservar</a>
-  <button class="nav-hamburger" id="navHamburger" aria-label="Menú">☰</button>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menú" aria-expanded="false"><span></span><span></span></button>
   <ul class="nav-mobile-menu" id="navMobileMenu">
     <li><a href="#como-funciona">Cómo funciona</a></li>
     <li><a href="#sesiones-y-valores">Sesiones y valores</a></li>
@@ -1637,7 +1682,7 @@
       </div>
       <div class="demo-nav">
         <button type="button" class="demo-flecha" id="demoAtras" aria-label="Paso anterior">←</button>
-        <span class="demo-ej">Ejemplo ilustrativo</span>
+        <span class="demo-ej"><span class="demo-gesto">Desliza o toca los lados</span><span>Ejemplo ilustrativo</span></span>
         <button type="button" class="demo-flecha" id="demoSig" aria-label="Paso siguiente">→</button>
       </div>
     </div>
@@ -1985,11 +2030,13 @@
   };
   syncNav();
   window.addEventListener('scroll', syncNav, { passive: true });
+  const altoNav = () => document.documentElement.style.setProperty('--navh', navEl.querySelector('.nav-logo').getBoundingClientRect().height + parseFloat(getComputedStyle(navEl).paddingTop) * 2 + 'px');
+  altoNav(); window.addEventListener('resize', altoNav);
 
   // Hamburger toggle
   hamburgerBtn.addEventListener('click', () => {
     const isOpen = mobileMenuEl.classList.toggle('open');
-    hamburgerBtn.textContent = isOpen ? '✕' : '☰';
+    hamburgerBtn.classList.toggle('abierto', isOpen); hamburgerBtn.setAttribute('aria-expanded', isOpen);
     syncNav();
   });
   mobileMenuEl.querySelectorAll('a').forEach(link => {
@@ -2214,8 +2261,9 @@ document.querySelectorAll(".red-btn").forEach(btn=>btn.addEventListener("click",
   let i = 0, reloj;
   lista.innerHTML = pasos.map((p, k) => `<li><button type="button" data-ir="${k}"><span class="n">${k + 1}</span>${p.t}</button></li>`).join('');
   prog.innerHTML = pasos.map(() => '<span></span>').join('');
-  const ir = k => { i = Math.max(0, Math.min(pasos.length - 1, k)); clearInterval(reloj);
+  const ir = k => { const antes = i; i = Math.max(0, Math.min(pasos.length - 1, k)); clearInterval(reloj);
     pant.innerHTML = pasos[i].r();
+    if (i !== antes && pant.firstElementChild) pant.firstElementChild.classList.add(i > antes ? 'desde-der' : 'desde-izq');
     prog.querySelectorAll('span').forEach((s, k) => s.classList.toggle('ok', k <= i));
     lista.querySelectorAll('button').forEach((b, k) => { b.toggleAttribute('aria-current', k === i); if (k === i) b.setAttribute('aria-current', 'step'); b.classList.toggle('hecho', k < i); });
     atras.disabled = i === 0; sig.disabled = i === pasos.length - 1;
@@ -2233,7 +2281,22 @@ document.querySelectorAll(".red-btn").forEach(btn=>btn.addEventListener("click",
   });
   lista.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(+b.dataset.ir); });
   atras.addEventListener('click', () => ir(i - 1));
-  sig.addEventListener('click', () => { if (i === 0 && !st.motivo) { st.motivo = 'Ansiedad'; st.modo = 'Online'; } if (i === 4 && !st.op) st.op = 'B'; ir(i + 1); });
+  const avanzar = () => { if (i >= pasos.length - 1) return; if (i === 0 && !st.motivo) st.motivo = 'Ansiedad'; if (i === 0 && !st.modo) st.modo = 'Online'; if (i === 4 && !st.op) st.op = 'B'; ir(i + 1); };
+  const volver = () => { if (i > 0) ir(i - 1); };
+  sig.addEventListener('click', avanzar);
+  // Deslizar o tocar los lados de la pantalla del celular
+  let x0 = null, y0 = 0, t0 = 0;
+  pant.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); });
+  pant.addEventListener('pointerup', e => {
+    if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { dx < 0 ? avanzar() : volver(); return; }
+    if (Math.abs(dx) < 10 && Math.abs(dy) < 10 && Date.now() - t0 < 500 && !e.target.closest('button, a')) {
+      const r = pant.getBoundingClientRect(), xr = (e.clientX - r.left) / r.width;
+      if (xr > .62) avanzar(); else if (xr < .38) volver();
+    }
+  });
+  pant.addEventListener('pointercancel', () => { x0 = null; });
+  document.getElementById('demo').addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; if (e.key === 'ArrowRight') avanzar(); if (e.key === 'ArrowLeft') volver(); });
   ir(0);
 }
 </script>
