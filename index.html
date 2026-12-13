@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-paleta="p2">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +12,7 @@
 
 <!-- Open Graph / redes sociales -->
 <meta property="og:title" content="PSYNC — Tu psicólogo o psicóloga, diseñado para ti">
-<meta property="og:description" content="Primero te conocemos: una pre-entrevista clínica de 40 minutos con las cofundadoras de PSYNC, psicólogas. Después elegimos a mano 2 o 3 opciones de psicólogo/a para ti.">
+<meta property="og:description" content="Te ayudamos a encontrar al psicólogo o psicóloga correcto para ti. Conversas 40 minutos online con una psicóloga de nuestro equipo para ver qué necesitas, y elegimos a mano 2 o 3 profesionales de nuestra red.">
 <meta property="og:image" content="https://psync.cl/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -24,12 +24,12 @@
 <meta property="og:locale" content="es_CL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PSYNC — Tu psicólogo o psicóloga, diseñado para ti">
-<meta name="twitter:description" content="Primero te conocemos: una pre-entrevista clínica de 40 minutos con las cofundadoras de PSYNC, psicólogas. Después elegimos a mano 2 o 3 opciones de psicólogo/a para ti.">
+<meta name="twitter:description" content="Te ayudamos a encontrar al psicólogo o psicóloga correcto para ti. Conversas 40 minutos online con una psicóloga de nuestro equipo para ver qué necesitas, y elegimos a mano 2 o 3 profesionales de nuestra red.">
 <meta name="twitter:image" content="https://psync.cl/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #EBDFDB;
@@ -181,6 +181,16 @@
     max-width: 580px;
     margin: 0 auto 30px;
   }
+  .hero-nota {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(237,224,212,0.72);
+    max-width: 580px;
+    margin: -14px auto 30px;
+  }
+  .hero-nota { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .chip { border: 1px solid rgba(237,224,212,0.35); border-radius: 999px; padding: 5px 14px; font-size: 13px; color: rgba(237,224,212,0.9); }
   .hero-sub {
     font-family: var(--font-body);
     font-size: 13px;
@@ -419,6 +429,29 @@
   }
   .psicologos-inner { max-width: 760px; }
   .req-list { margin: 16px 0; list-style: none; }
+  .red-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 28px; align-items: start; }
+  .red-item { border: 1px solid rgba(122,88,64,0.2); border-radius: 12px; background: var(--bg); transition: border-color .2s, box-shadow .2s; }
+  .red-item:hover { border-color: rgba(75,30,35,0.45); }
+  .red-item.abierto { border-color: var(--accent); box-shadow: 0 6px 18px rgba(75,30,35,0.08); }
+  .red-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; }
+  .red-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 12px; }
+  .red-ic { color: var(--accent); display: flex; }
+  .red-titulo { flex: 1; font-size: 16px; font-weight: 600; color: var(--accent); }
+  .red-mas { font-size: 22px; line-height: 1; color: var(--accent); transition: transform .25s; }
+  .red-item.abierto .red-mas { transform: rotate(45deg); }
+  .red-det { padding: 0 18px 16px 58px; font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .red-det:not([hidden]) { animation: caminoIn .25s ease; }
+  .red-hint { font-style: italic; opacity: .75; }
+  .ses-strip { display: flex; gap: 6px; margin-top: 12px; }
+  .ses { display: flex; flex-direction: column; align-items: center; padding: 8px 10px; border-radius: 8px; background: rgba(122,88,64,0.08); font-size: 13px; font-weight: 600; color: var(--ink); flex: 1; min-width: 0; white-space: nowrap; }
+  .ses small { font-weight: 400; font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+  .ses-com { background: var(--accent); color: #f3e9e2; }
+  .ses-com small { color: rgba(243,233,226,0.8); }
+  .ses-mas { justify-content: center; flex: 0 0 auto; background: none; padding: 8px 2px; }
+  .red-sub { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+  .req-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .req-chips li { border: 1px solid rgba(122,88,64,0.3); border-radius: 999px; padding: 6px 14px; font-family: var(--font-body); font-size: 14px; color: var(--ink-soft); }
+  @media (max-width: 700px) { .red-grid { grid-template-columns: 1fr; } }
   .req-item {
     font-family: var(--font-body);
     font-size: 16px;
@@ -477,6 +510,7 @@
     transition: opacity 0.2s;
   }
   .btn-cta:hover { opacity: 0.85; }
+  .btn-red { background: var(--accent); color: #f3e9e2; }
 
   /* ── TÉRMINOS ─────────────────────────────────────── */
   .terminos {
@@ -785,6 +819,8 @@
   .puerta[aria-pressed="true"] { background: var(--bg); color: var(--accent); border-color: var(--bg); }
   .puerta:focus-visible { outline: 2px solid var(--bg); outline-offset: 3px; }
 
+  .camino-intro { font-family: var(--font-body); font-size: 16px; line-height: 1.65; color: rgba(237,224,212,0.85); max-width: 640px; margin: 0 auto 26px; }
+  .camino-intro a { color: rgba(237,224,212,0.95); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .camino-panel { max-width: 1080px; margin: 40px auto 0; text-align: center; }
   .camino-panel:not([hidden]) { animation: caminoIn 0.3s ease; }
   @keyframes caminoIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -917,6 +953,488 @@
     .hero-title { font-size: 20px; }
     .hero-lead { font-size: 14px; line-height: 1.55; margin-bottom: 18px; }
   }
+
+  /* ── HERO CON MÁS VIDA (vista previa) ── */
+  .hero { position: relative; overflow: hidden; isolation: isolate;
+    background: radial-gradient(ellipse 80% 70% at 50% 30%, #6a2a31 0%, #4B1E23 45%, #2e1215 100%); }
+  .hero-fondo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
+  .b1 { width: 420px; height: 420px; background: #851B33; left: -120px; top: 10%; animation: flota1 18s ease-in-out infinite alternate; }
+  .b2 { width: 360px; height: 360px; background: #9a5a4a; right: -100px; top: 35%; opacity: .35; animation: flota2 22s ease-in-out infinite alternate; }
+  .b3 { width: 300px; height: 300px; background: #c9a48f; left: 40%; bottom: -180px; opacity: .18; animation: flota1 26s ease-in-out infinite alternate-reverse; }
+  @keyframes flota1 { to { transform: translate(80px, -40px) scale(1.1); } }
+  @keyframes flota2 { to { transform: translate(-70px, 50px) scale(.9); } }
+  .hero-logo { position: relative; width: max-content; margin: 0 auto; }
+  .anillo { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(237,224,212,.35); animation: onda 6s ease-out infinite; opacity: 0; }
+  .a2 { animation-delay: 2s; } .a3 { animation-delay: 4s; }
+  @keyframes onda { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.7); opacity: 0; } }
+  .hero-circle { background: rgba(255,255,255,.04); backdrop-filter: blur(2px); }
+  .logo-vivo { width: 100%; height: 100%; transform: scale(1.12); fill: #fff; overflow: visible; }
+  .logo-vivo .lb, .logo-vivo .ld { transform-box: fill-box; transform-origin: center; }
+  .lb { animation: ola 5s cubic-bezier(.45,0,.25,1) infinite; }
+  .lb1 { animation-delay: .15s; } .lb2 { animation-delay: .3s; } .lb3 { animation-delay: .45s; } .lb4 { animation-delay: .6s; }
+  @keyframes ola { 0%, 34%, 100% { transform: scaleX(1); } 12% { transform: scaleX(.28); } 22% { transform: scaleX(1.06); } }
+  .ld-a { animation: punto-a 5s cubic-bezier(.45,0,.25,1) infinite; }
+  .ld-b { animation: punto-b 5s cubic-bezier(.45,0,.25,1) infinite .75s; }
+  @keyframes punto-a { 0%, 30%, 100% { transform: none; } 10% { transform: translateY(-10px) scale(.8); } }
+  @keyframes punto-b { 0%, 30%, 100% { transform: none; } 10% { transform: translateY(10px) scale(.8); } }
+  .hero-circle:hover .lb, .hero-circle:hover .ld { animation-duration: 2.2s; }
+  @keyframes respira { 50% { transform: scale(1.18); } }
+  .hero-title em { font-style: italic; color: #f3e9e2; }
+  .hero-title { color: rgba(243,233,226,.9); }
+  .hero-title, .hero-lead { text-wrap: balance; }
+  .hero > *:not(.hero-fondo) { animation: sube .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > .hero-wordmark { animation-delay: .1s; } .hero > .hero-title { animation-delay: .2s; }
+  .hero > .hero-lead { animation-delay: .3s; } .hero > .hero-nota { animation-delay: .4s; } .hero > .caminos { animation-delay: .5s; }
+  @keyframes sube { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .chip { background: rgba(255,255,255,.06); backdrop-filter: blur(4px); }
+  .puerta { display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; letter-spacing: 0; text-transform: none;
+    border-radius: 14px; padding: 18px 22px; background: rgba(255,255,255,.05); backdrop-filter: blur(6px);
+    transition: transform .25s, background .25s, border-color .25s, box-shadow .25s; }
+  .puerta[data-camino="paciente"] { background: #f3e9e2; color: var(--accent); border-color: #f3e9e2; }
+  .puerta:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  .puerta[data-camino="paciente"]:hover { background: #fff; }
+  .puerta[aria-pressed="true"] { box-shadow: 0 0 0 3px rgba(243,233,226,.35); }
+  .puerta[data-camino="psicologo"][aria-pressed="true"] { background: rgba(255,255,255,.14); color: var(--bg); border-color: var(--bg); }
+  .p-txt { display: flex; flex-direction: column; gap: 3px; }
+  .p-t { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+  .p-s { font-size: 14px; opacity: .75; }
+  .p-flecha { flex: none; transition: transform .25s; }
+  .puerta:hover .p-flecha { transform: translateX(4px); }
+  .puerta[aria-pressed="true"] .p-flecha { transform: rotate(90deg); }
+  @media (max-width: 768px) {
+    .blob { filter: blur(45px); } .b1 { width: 260px; height: 260px; } .b2 { width: 220px; height: 220px; }
+    .puerta { padding: 14px 18px; min-height: 64px; } .p-t { font-size: 12px; letter-spacing: 1.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .anillo, .logo-vivo *, .hero > * { animation: none !important; }
+    .anillo { display: none; }
+  }
+
+  /* ── PÁGINA INTERACTIVA (vista previa) ── */
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .pista { font-style: italic; opacity: .75; }
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .rv.visto { opacity: 1; transform: none; }
+  .valores-grid .rv:nth-child(2), .fund .rv:nth-child(2) { transition-delay: .12s; }
+  .valores-grid .rv:nth-child(3) { transition-delay: .24s; }
+
+  /* 1 · línea de tiempo */
+  .proceso { padding-top: 56px; padding-bottom: 56px; }
+  .tl { list-style: none; position: relative; margin-top: 28px; max-width: 760px; }
+  .tl-linea { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: var(--line-strong); border-radius: 2px; overflow: hidden; }
+  .tl-relleno { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--accent-vivid); transition: height .15s linear; }
+  .tl-paso { position: relative; padding-left: 64px; margin-bottom: 10px; }
+  .tl-punto { position: absolute; left: 0; top: 4px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--bg); border: 2px solid var(--line-strong); font-weight: 600; color: var(--ink-soft); transition: all .4s; z-index: 1; }
+  .tl-paso.on .tl-punto { background: var(--accent); border-color: var(--accent); color: #f3e9e2; transform: scale(1.08); box-shadow: 0 0 0 6px rgba(133,27,51,.12); }
+  .tl-btn { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    padding: 14px 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .tl-btn:hover { border-color: var(--accent); transform: translateX(3px); }
+  .tl-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tl-titulo { font-size: 17px; font-weight: 600; color: var(--ink); }
+  .tl-tiempo { font-family: var(--font-body); font-size: 13px; color: var(--accent-vivid); background: rgba(133,27,51,.08); padding: 3px 10px; border-radius: 999px; }
+  .tl-mas { margin-left: auto; font-size: 22px; color: var(--accent); transition: transform .25s; }
+  .tl-btn[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 8px 22px rgba(75,30,35,.08); }
+  .tl-btn[aria-expanded="true"] .tl-mas { transform: rotate(45deg); }
+  .tl-det { padding: 12px 18px 6px; font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .tl-det:not([hidden]) { animation: caminoIn .25s ease; }
+
+  /* 2 · valores + calculadora */
+  .valores-grid { margin-top: 26px; }
+  .valor-card { border-radius: 14px; padding: 26px; transition: transform .25s, box-shadow .25s; }
+  .valor-card:hover { transform: translateY(-6px); box-shadow: 0 16px 34px rgba(75,30,35,.12); }
+  .valor-big { font-size: 46px; font-weight: 300; color: var(--accent-vivid); line-height: 1; margin-bottom: 14px; }
+  .valor-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .valor-body { font-family: var(--font-body); font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+  .calc { margin-top: 22px; padding: 26px; border-radius: 14px; background: var(--accent); color: #f3e9e2; }
+  .calc-lbl { display: block; font-size: 17px; margin-bottom: 14px; }
+  .calc-lbl strong { font-weight: 600; }
+  .calc input[type=range] { width: 100%; accent-color: #f3e9e2; height: 32px; cursor: pointer; }
+  .calc-res { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .calc-res > div { background: rgba(255,255,255,.07); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+  .calc-k { font-size: 13px; opacity: .75; }
+  .calc-v { font-size: 30px; font-weight: 300; }
+  .calc-n { font-size: 13px; opacity: .8; }
+  .calc-nota { font-size: 13px; opacity: .65; margin-top: 12px; }
+
+  /* 3 · interruptor */
+  .porq { padding-top: 56px; padding-bottom: 56px; }
+  .sw { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 22px 0 26px; padding: 5px; border-radius: 999px; background: rgba(0,0,0,.2); }
+  .sw-op { all: unset; position: relative; z-index: 1; cursor: pointer; padding: 12px 22px; border-radius: 999px; text-align: center;
+    font-family: var(--font-body); font-size: 15px; color: rgba(243,233,226,.75); transition: color .3s; }
+  .sw-op[aria-checked="true"] { color: var(--accent); font-weight: 600; }
+  .sw-op:focus-visible { outline: 2px solid #f3e9e2; outline-offset: 2px; }
+  .sw-ind { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #f3e9e2; transition: transform .4s cubic-bezier(.3,.8,.3,1); }
+  .sw[data-modo="psync"] .sw-ind { transform: translateX(100%); }
+  .cmp { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 34px; align-items: center; }
+  .cmp-vis { display: grid; grid-template-columns: repeat(9, 1fr); gap: 10px; max-width: 380px; }
+  .cmp-vis span { aspect-ratio: 1; border-radius: 50%; background: rgba(243,233,226,.35); transition: transform .6s cubic-bezier(.3,.8,.3,1), opacity .5s, background .5s; }
+  .cmp[data-modo="psync"] .cmp-vis span { opacity: .12; transform: scale(.6); }
+  .cmp[data-modo="psync"] .cmp-vis span.elegido { opacity: 1; transform: scale(1.7); background: #f3e9e2; box-shadow: 0 0 0 4px rgba(243,233,226,.2); }
+  .cmp-lista { list-style: none; grid-column: 2; grid-row: 1; transition: opacity .4s, transform .4s; }
+  .cmp-lista li { font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: rgba(243,233,226,.9); padding: 12px 0 12px 30px; position: relative; border-bottom: 1px solid rgba(243,233,226,.15); }
+  .cmp-lista li strong { color: #fff; font-weight: 600; }
+  .cmp-solo li::before { content: '×'; position: absolute; left: 4px; opacity: .6; }
+  .cmp-psync li::before { content: '✓'; position: absolute; left: 2px; color: #fff; }
+  .cmp[data-modo="psync"] .cmp-solo, .cmp[data-modo="solo"] .cmp-psync { opacity: 0; transform: translateY(8px); pointer-events: none; visibility: hidden; }
+
+  /* 4 · guía de enfoques */
+  .corrientes { padding-top: 56px; padding-bottom: 56px; }
+  .guia { margin-top: 22px; padding: 26px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); max-width: 760px; }
+  .guia-prog { display: flex; gap: 6px; margin-bottom: 18px; }
+  .guia-prog span { flex: 1; height: 4px; border-radius: 4px; background: var(--line-strong); transition: background .3s; }
+  .guia-prog span.ok { background: var(--accent-vivid); }
+  .guia-q { font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 14px; }
+  .guia-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .guia-op { all: unset; box-sizing: border-box; cursor: pointer; padding: 14px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.4; color: var(--ink); transition: border-color .2s, transform .2s, background .2s; }
+  .guia-op:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .guia-op:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .guia-anim { animation: caminoIn .35s ease; }
+  .guia-res h3 { font-size: 24px; font-weight: 500; color: var(--accent); margin: 4px 0 8px; }
+  .guia-res .k { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); }
+  .guia-res p { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 10px; }
+  .guia-res .aviso { font-size: 14px; background: var(--surface); border-radius: 10px; padding: 12px 14px; }
+  .guia-acc { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+  .guia-acc .btn-cta { background: var(--accent); color: #f3e9e2; }
+  .guia-otra { all: unset; cursor: pointer; font-family: var(--font-body); font-size: 14px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .enf-sub { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-soft); margin: 34px 0 10px; }
+  .enf { max-width: 760px; }
+  .enf-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .enf-tab { all: unset; cursor: pointer; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-family: var(--font-body); font-size: 14px; color: var(--ink-soft); transition: all .2s; }
+  .enf-tab:hover { border-color: var(--accent); }
+  .enf-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #f3e9e2; }
+  .enf-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .enf-panel h3 { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .enf-panel p { font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+  .enf-panel:not([hidden]) { animation: caminoIn .3s ease; }
+
+  /* 5 · alianza */
+  .alianza { padding-top: 60px; padding-bottom: 60px; }
+  .alianza-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 40px; align-items: center; }
+  .alianza-inner { max-width: none; }
+  .alianza-dest { font-size: 19px; line-height: 1.5; color: var(--accent); border-left: 3px solid var(--accent-vivid); padding-left: 16px; margin-top: 16px; }
+  .ali-vis svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ali-c { mix-blend-mode: multiply; }
+  .ali-a { fill: rgba(133,27,51,.22); stroke: var(--accent-vivid); stroke-width: 1.5; }
+  .ali-b { fill: rgba(122,88,64,.2); stroke: var(--ink-soft); stroke-width: 1.5; }
+  .ali-i { fill: var(--accent); opacity: 0; }
+  .ali-t { font-family: var(--font-body); font-size: 15px; fill: var(--ink); }
+  .ali-ti { font-family: var(--font-body); font-size: 15px; font-weight: 600; fill: #f3e9e2; opacity: 0; letter-spacing: 1px; }
+
+  /* 6 · quiénes somos */
+  .quienes { padding-top: 56px; padding-bottom: 56px; }
+  .quienes .section-title { color: var(--bg); }
+  .fund { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0 14px; max-width: 760px; }
+  .fund-card { display: flex; gap: 16px; align-items: center; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(243,233,226,.15); transition: transform .25s, background .25s; }
+  .fund-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.12); }
+  .fund-av { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: #f3e9e2; color: var(--accent-vivid); font-size: 20px; font-weight: 600; letter-spacing: 1px; }
+  .fund-card h3 { font-size: 18px; font-weight: 600; color: #f3e9e2; }
+  .fund-card p { font-family: var(--font-body); font-size: 14px; color: rgba(243,233,226,.7); margin: 2px 0 4px; }
+  .fund-card a, .fund-wa a { font-family: var(--font-body); font-size: 14px; color: #f3e9e2; text-underline-offset: 3px; }
+  .fund-wa { margin-bottom: 18px; }
+  .quienes-hist { max-width: 760px; }
+
+  @media (max-width: 768px) {
+    .valores-grid, .calc-res, .fund { grid-template-columns: 1fr; }
+    .valor-big { font-size: 40px; }
+    .cmp { grid-template-columns: 1fr; gap: 22px; }
+    .cmp-vis { max-width: 300px; gap: 8px; }
+    .cmp-lista { grid-column: 1; grid-row: 2; }
+    .sw { display: grid; width: 100%; }
+    .sw-op { padding: 12px 10px; font-size: 14px; }
+    .guia { padding: 20px; }
+    .guia-ops { grid-template-columns: 1fr; }
+    .alianza-grid { grid-template-columns: 1fr; gap: 20px; }
+    .tl-paso { padding-left: 56px; }
+    .tl-btn { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; }
+    .tl-titulo { grid-column: 1; } .tl-tiempo { grid-column: 1; grid-row: 2; justify-self: start; }
+    .tl-mas { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .tl-btn:hover { transform: none; }
+    .sw-op { white-space: nowrap; font-size: 13px; padding: 12px 6px; }
+    .tl-punto { width: 38px; height: 38px; top: 7px; }
+    .tl-linea { left: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; transition: none; }
+    .tl-relleno, .sw-ind, .cmp-vis span, .cmp-lista, .valor-card, .fund-card, .tl-btn { transition: none !important; }
+  }
+
+  .psicologos { padding-top: 56px; padding-bottom: 56px; }
+  .psicologos-inner { max-width: 1080px; margin: 0 auto; }
+  .psicologos .red-grid { max-width: 820px; margin-top: 0; }
+  .red-hint { text-transform: none; letter-spacing: 0; }
+  .psicologos .section-body { margin-bottom: 22px; }
+  .pr { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; margin-bottom: 30px; position: relative; }
+  .pr::before { content: ""; position: absolute; left: 20px; right: calc(20% - 12px); top: 20px; height: 2px; background: var(--line-strong); }
+  .pr-paso { position: relative; }
+  .pr-num { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #f3e9e2; font-weight: 600; margin-bottom: 10px; box-shadow: 0 0 0 5px var(--surface); }
+  .pr-paso h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .pr-paso p { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+  .pr .rv:nth-child(2) { transition-delay: .1s; } .pr .rv:nth-child(3) { transition-delay: .2s; } .pr .rv:nth-child(4) { transition-delay: .3s; } .pr .rv:nth-child(5) { transition-delay: .4s; }
+  .puerta-psi { text-decoration: none; color: var(--bg); }
+  @media (max-width: 768px) {
+    .pr { grid-template-columns: 1fr; gap: 14px; }
+    .pr::before { left: 19px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
+    .pr-paso { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; }
+    .pr-num { grid-row: span 2; margin-bottom: 0; }
+  }
+
+
+
+  /* tarjetas que se dan vuelta */
+  .vc { all: unset; box-sizing: border-box; cursor: pointer; display: block; perspective: 1200px; min-height: 260px; border-radius: 16px; }
+  .vc:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .vc-in { position: relative; display: grid; height: 100%; min-height: 260px; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.8,.3,1); }
+  .vc[aria-pressed="true"] .vc-in { transform: rotateY(180deg); }
+  .vc-f, .vc-b { grid-area: 1 / 1; display: flex; flex-direction: column; border-radius: 16px; padding: 26px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .vc-f { background: var(--bg); transition: box-shadow .25s, transform .25s; }
+  .vc:hover .vc-f { box-shadow: 0 16px 34px rgba(75,30,35,.12); }
+  .vc-f .valor-big { display: block; font-size: 52px; }
+  .vc-f .valor-title { display: block; font-size: 18px; font-weight: 600; color: var(--ink); }
+  .vc-sub { display: block; margin-top: 6px; font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
+  @media (max-width: 768px) { .vc, .vc-in { min-height: 0; } }
+  .vc-b { background: var(--accent); color: #f3e9e2; transform: rotateY(180deg); }
+  .vc-bt { font-size: 15px; font-weight: 600; margin-bottom: 12px; opacity: .8; }
+  .vc-ul { display: grid; gap: 10px; }
+  .vc-li { position: relative; padding-left: 22px; font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+  .vc-li::before { content: '✓'; position: absolute; left: 0; color: #f3e9e2; opacity: .8; }
+  .vc-toca { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; color: var(--accent-vivid); }
+  .vc-b .vc-toca { color: rgba(243,233,226,.75); }
+  .vc:hover .vc-toca svg { transform: rotate(-40deg); }
+  .vc-toca svg { transition: transform .3s; }
+  .valores-grid .vc.rv:nth-child(2) { transition-delay: .12s; } .valores-grid .vc.rv:nth-child(3) { transition-delay: .24s; }
+  @media (prefers-reduced-motion: reduce) {
+    .vc-in { transition: none; transform: none !important; }
+    .vc[aria-pressed="true"] .vc-f { visibility: hidden; } .vc-b { transform: none; visibility: hidden; } .vc[aria-pressed="true"] .vc-b { visibility: visible; }
+  }
+
+  /* ── QUIÉNES: tarjetas + historia ── */
+  .fund { align-items: start; }
+  .fc { display: flex; flex-direction: column; gap: 8px; }
+  .fc-btn { all: unset; box-sizing: border-box; cursor: pointer; display: block; perspective: 1200px; border-radius: 16px; }
+  .fc-btn:focus-visible { outline: 2px solid #f3e9e2; outline-offset: 4px; }
+  .fc-in { display: grid; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.8,.3,1); min-height: 200px; }
+  .fc-btn[aria-pressed="true"] .fc-in { transform: rotateY(180deg); }
+  .fc-f, .fc-b { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 22px; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .fc-f { background: rgba(255,255,255,.08); border: 1px solid rgba(243,233,226,.18); transition: background .25s; }
+  .fc-btn:hover .fc-f { background: rgba(255,255,255,.13); }
+  .fc-f .fund-av { width: 72px; height: 72px; font-size: 22px; margin-bottom: 14px; }
+  .fc-n { display: block; font-size: 20px; font-weight: 600; color: #f3e9e2; }
+  .fc-r { display: block; font-family: var(--font-body); font-size: 14px; color: rgba(243,233,226,.7); margin-top: 2px; }
+  .fc-toca { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 13px; color: rgba(243,233,226,.75); }
+  .fc-toca svg { transition: transform .3s; } .fc-btn:hover .fc-toca svg { transform: rotate(-40deg); }
+  .fc-b { background: #f3e9e2; color: var(--accent); transform: rotateY(180deg); }
+  .fc-q { font-size: 18px; line-height: 1.45; font-style: italic; }
+  .fc-firma { font-family: var(--font-body); font-size: 14px; font-weight: 600; margin-top: 10px; }
+  .fc-b .fc-toca { color: var(--accent-vivid); }
+  .fc-mail { font-family: var(--font-body); font-size: 14px; color: #f3e9e2; text-underline-offset: 3px; padding-left: 4px; }
+  .fund .fc.rv:nth-child(2) { transition-delay: .12s; }
+
+  .hist { max-width: 520px; margin-top: 6px; }
+  .hist-abrir { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border-radius: 999px; background: rgba(255,255,255,.08); transition: background .25s; }
+  .hist-abrir:hover { background: rgba(255,255,255,.14); }
+  .hist-abrir:focus-visible { outline: 2px solid #f3e9e2; outline-offset: 3px; }
+  .hist-ring { padding: 3px; border-radius: 50%; background: conic-gradient(#f3e9e2, #d79ba2, #f3e9e2); display: grid; }
+  .hist-ring .fund-av { width: 48px; height: 48px; font-size: 14px; border: 3px solid #7E3843; }
+  .hist-t { display: block; font-size: 16px; font-weight: 600; color: #f3e9e2; }
+  .hist-s { display: block; font-family: var(--font-body); font-size: 13px; color: rgba(243,233,226,.7); }
+  .hist-abrir[aria-expanded="true"] { display: none; }
+  .st { position: relative; border-radius: 20px; background: #f3e9e2; color: var(--accent); padding: 22px 24px 16px; min-height: 300px; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(0,0,0,.2); animation: caminoIn .35s ease; }
+  .st-prog { display: flex; gap: 4px; margin-bottom: 22px; position: relative; z-index: 2; }
+  .st-prog span { flex: 1; height: 3px; border-radius: 3px; background: rgba(75,30,35,.15); overflow: hidden; }
+  .st-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s ease; }
+  .st-prog span.ok i { width: 100%; }
+  .st-cuerpo { flex: 1; }
+  .st-slide { animation: caminoIn .35s ease; }
+  .st-k { font-family: var(--font-body); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent-vivid); margin-bottom: 10px; }
+  .st-p { font-size: 19px; line-height: 1.5; color: var(--accent); }
+  .st-final { display: block; font-size: 28px; line-height: 1.25; margin: 20px 0 14px; }
+  .st-cierre { display: block; font-family: var(--font-body); font-size: 15px; color: var(--ink-soft); }
+  .st-zona { all: unset; position: absolute; top: 40px; bottom: 50px; width: 40%; cursor: pointer; z-index: 1; }
+  .st-ant { left: 0; } .st-sig { right: 0; width: 60%; }
+  .st-zona:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 12px; }
+  .st-pie { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; position: relative; z-index: 2; }
+  .st-hint { font-family: var(--font-body); font-size: 12px; color: var(--ink-soft); }
+  .st-cerrar { all: unset; cursor: pointer; font-family: var(--font-body); font-size: 13px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .fc-in { transition: none; transform: none !important; } .fc-b { transform: none; visibility: hidden; }
+    .fc-btn[aria-pressed="true"] .fc-f { visibility: hidden; } .fc-btn[aria-pressed="true"] .fc-b { visibility: visible; }
+  }
+
+  /* ── IDENTIDAD INSTAGRAM: franjas, grano, trazos ── */
+  .hero, .porq, .quienes, .cta-final, .franja { position: relative; isolation: isolate; }
+  .hero::after, .porq::after, .quienes::after, .cta-final::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .13; mix-blend-mode: overlay; }
+  .porq > *, .quienes > *, .cta-final > * { position: relative; z-index: 1; }
+  .franja::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29  0 0 0 0 .07  0 0 0 0 .12  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: .09; }
+  .franja { background: #F1E9DC; padding: clamp(56px, 9vw, 110px) 24px; text-align: center; overflow: hidden; }
+  .franja-t { max-width: 980px; margin: 0 auto; line-height: 1.08; }
+  .franja .f1 { display: block; font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(32px, 5.4vw, 66px); color: var(--accent); }
+  .franja .f2 { display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(34px, 5.8vw, 72px); color: #7E3843; margin-top: 4px; }
+
+  .trazo { position: relative; display: inline-block; white-space: nowrap; }
+  .trazo svg { position: absolute; overflow: visible; pointer-events: none; }
+  .trazo path { fill: none; stroke: var(--accent-vivid); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.6,.1,.3,1) .35s; }
+  .trazo.dibujado path { stroke-dashoffset: 0; }
+  .t-circulo svg { left: -9%; top: -20%; width: 118%; height: 145%; }
+  .t-sub svg { left: -3%; width: 106%; bottom: -.32em; height: .42em; }
+  .t-tacha svg { left: -4%; width: 108%; top: 18%; height: 70%; }
+  .franja .trazo path { stroke-width: 3.2; }
+  .hero .trazo path, .porq .trazo path, .quienes .trazo path { stroke: #E5A9A4; }
+  @media (prefers-reduced-motion: reduce) { .trazo path { transition: none; stroke-dashoffset: 0; } }
+
+  .fc-in { min-height: 0; }
+  .fc-f { padding: 0; overflow: hidden; }
+  .st[hidden] { display: none; }
+  .fc-foto { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 20%; transition: transform .6s ease; }
+  .fc-btn:hover .fc-foto { transform: scale(1.03); }
+  .fc-f .fc-txt { padding: 16px 20px 0; }
+  .fc-f .fc-toca { padding: 12px 20px 18px; }
+  .fc-b { justify-content: center; padding: 30px 26px; }
+  .fc-b .fc-q { font-family: 'Instrument Serif', Georgia, serif; font-size: 27px; line-height: 1.25; }
+  .fc-b .fc-toca { margin-top: 0; padding-top: 22px; }
+  /* ── DEMO ── */
+  .demo { padding: 60px 48px; background: var(--surface); scroll-margin-top: 80px; }
+  .demo-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,380px); gap: 56px; align-items: center; }
+  .demo-pasos { list-style: none; margin-top: 24px; display: grid; gap: 6px; }
+  .demo-pasos button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: flex; gap: 14px; align-items: center; padding: 10px 14px; border-radius: 12px; font-family: var(--font-body); font-size: 15px; color: var(--ink-soft); transition: background .2s, color .2s; }
+  .demo-pasos button:hover { background: var(--bg); }
+  .demo-pasos button:focus-visible { outline: 2px solid var(--accent); }
+  .demo-pasos .n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; border: 1.5px solid var(--line-strong); }
+  .demo-pasos button[aria-current="step"] { background: var(--bg); color: var(--ink); font-weight: 600; }
+  .demo-pasos button[aria-current="step"] .n, .demo-pasos button.hecho .n { background: var(--accent); border-color: var(--accent); color: #f3e9e2; }
+  .demo-tel-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .demo-tel { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 18.5; border-radius: 42px; background: #1d0d10; padding: 12px; box-shadow: 0 30px 60px rgba(75,30,35,.25), inset 0 0 0 2px #3a1a1f; }
+  .demo-notch { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); width: 90px; height: 22px; border-radius: 20px; background: #1d0d10; z-index: 3; }
+  .demo-prog { position: absolute; top: 50px; left: 28px; right: 28px; display: flex; gap: 4px; z-index: 2; }
+  .demo-prog span { flex: 1; height: 3px; border-radius: 3px; background: rgba(75,30,35,.15); overflow: hidden; }
+  .demo-prog span.ok { background: var(--accent-vivid); }
+  .demo-pant { position: relative; width: 100%; height: 100%; border-radius: 32px; background: var(--bg); overflow: hidden; padding: 66px 18px 18px; display: flex; flex-direction: column; font-family: var(--font-body); color: var(--ink); }
+  .demo-pant > div { display: flex; flex-direction: column; flex: 1; animation: caminoIn .35s ease; min-height: 0; }
+  .d-k { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .d-h { font-size: 19px; line-height: 1.25; font-weight: 600; margin-bottom: 12px; }
+  .d-p { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+  .d-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .d-chip { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 13px; transition: all .2s; }
+  .d-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #f3e9e2; }
+  .d-chip:focus-visible, .d-btn:focus-visible, .d-op:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .d-btn { all: unset; box-sizing: border-box; cursor: pointer; margin-top: auto; text-align: center; padding: 13px; border-radius: 14px; background: var(--accent); color: #f3e9e2; font-size: 14px; font-weight: 600; transition: opacity .2s, transform .2s; }
+  .d-btn:hover { transform: translateY(-1px); }
+  .d-btn[disabled] { opacity: .35; pointer-events: none; }
+  .d-chat { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .d-chat-top { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+  .d-av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #f3e9e2; display: grid; place-items: center; font-size: 12px; font-weight: 600; flex: none; }
+  .d-msg { max-width: 86%; padding: 10px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; opacity: 0; animation: msg .4s ease forwards; }
+  .d-msg.ell { background: var(--surface); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .d-msg.yo { background: var(--accent); color: #f3e9e2; border-bottom-right-radius: 4px; align-self: flex-end; }
+  .d-msg small { display: block; font-size: 10.5px; opacity: .6; margin-top: 3px; }
+  @keyframes msg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .d-video { position: relative; flex: 1; border-radius: 18px; background: linear-gradient(160deg, #6a2a31, #2e1215); overflow: hidden; display: grid; place-items: center; margin-bottom: 12px; min-height: 0; }
+  .d-video .d-av { width: 72px; height: 72px; font-size: 22px; background: #f3e9e2; color: var(--accent); box-shadow: 0 0 0 0 rgba(243,233,226,.4); animation: habla 1.6s ease-out infinite; }
+  @keyframes habla { to { box-shadow: 0 0 0 18px rgba(243,233,226,0); } }
+  .d-video .nom { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: #f3e9e2; }
+  .d-video .tu { position: absolute; right: 10px; top: 10px; width: 64px; height: 84px; border-radius: 10px; background: #8a5a5f; display: grid; place-items: center; color: #f3e9e2; font-size: 12px; }
+  .d-video .reloj { position: absolute; left: 12px; top: 10px; font-size: 12px; color: #f3e9e2; background: rgba(0,0,0,.25); padding: 3px 8px; border-radius: 999px; }
+  .d-temas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .d-temas span { font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--surface); color: var(--ink-soft); opacity: 0; animation: msg .4s ease forwards; }
+  .d-check { list-style: none; display: grid; gap: 8px; margin: 6px 0 12px; }
+  .d-check li { display: flex; gap: 10px; align-items: center; font-size: 13.5px; padding: 10px 12px; border-radius: 12px; background: var(--surface); opacity: .35; transition: opacity .4s; }
+  .d-check li.ok { opacity: 1; }
+  .d-check li i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; background: var(--line); color: transparent; transition: all .3s; flex: none; }
+  .d-check li.ok i { background: var(--accent-vivid); color: #fff; }
+  .d-logo { width: 64px; height: 64px; margin: 2px auto 10px; fill: var(--accent); }
+  .d-ops { display: grid; gap: 8px; margin-bottom: 10px; overflow: auto; }
+  .d-op { all: unset; box-sizing: border-box; cursor: pointer; padding: 11px 12px; border-radius: 14px; background: var(--surface); border: 1.5px solid transparent; display: grid; grid-template-columns: 40px 1fr; gap: 2px 10px; transition: border-color .2s, transform .2s; }
+  .d-op:hover { transform: translateY(-1px); }
+  .d-op[aria-pressed="true"] { border-color: var(--accent); }
+  .d-op .d-av { color: #fff; grid-row: span 2; width: 40px; height: 40px; background: var(--accent-vivid); }
+  .d-op b { font-size: 13.5px; }
+  .d-op span { font-size: 12px; color: var(--ink-soft); line-height: 1.4; }
+  .d-op .por { grid-column: 1 / -1; display: none; font-size: 12px; line-height: 1.45; color: var(--ink); background: var(--bg); padding: 8px 10px; border-radius: 10px; margin-top: 6px; }
+  .d-op[aria-pressed="true"] .por { display: block; }
+  .d-fin { text-align: center; align-items: center; justify-content: center; }
+  .d-fin .d-av { width: 64px; height: 64px; font-size: 18px; margin-bottom: 12px; }
+  .d-precio { margin: 12px 0; }
+  .d-precio s { color: var(--ink-soft); font-size: 14px; margin-right: 8px; }
+  .d-precio b { font-size: 30px; font-weight: 300; color: var(--accent-vivid); }
+  .demo-nav { display: flex; align-items: center; gap: 14px; }
+  .demo-flecha { all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--accent); font-size: 18px; transition: background .2s; }
+  .demo-flecha:hover { background: var(--bg); }
+  .demo-flecha:focus-visible { outline: 2px solid var(--accent); }
+  .demo-flecha[disabled] { opacity: .3; pointer-events: none; }
+  .demo-ej { font-family: var(--font-body); font-size: 12px; color: var(--ink-soft); }
+  @media (max-width: 768px) {
+    .demo { padding: 44px 24px; }
+    .demo-grid { grid-template-columns: 1fr; gap: 26px; }
+    .demo-pasos { display: none; }
+    .demo-tel { max-width: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .d-msg, .d-temas span { animation: none; opacity: 1; } .d-video .d-av { animation: none; } }
+  /* ── PALETA (burdeos, opción 2) ── */
+
+  :root[data-paleta="p2"] { --bg:#F6E8E6; --surface:#FFFBF9; --ink:#2F1B1E; --ink-soft:#71565A; --accent:#4B1E23; --accent-deep:#3A171B; --accent-vivid:#A8545F; --line:#ECD9D6; --line-strong:#D6B9B6; }
+  :root[data-paleta="p2"] .porq { background: var(--accent); }
+  :root[data-paleta="p2"] .quienes { background: #7E3843; }
+  :root[data-paleta="p2"] .alianza { background: var(--surface); }
+  :root[data-paleta="p2"] .b1 { background: #A8545F; }
+  :root[data-paleta="p2"] .b2 { background: #d79ba2; opacity: .3; }
+  :root[data-paleta="p2"] .b3 { background: #f1d3d0; }
+
+  :root[data-paleta="p1"] .req-item::before, :root[data-paleta="p2"] .req-item::before { color: var(--ink-soft); }
+  :root[data-paleta="p1"] .ali-b, :root[data-paleta="p2"] .ali-b { fill: rgba(111,85,89,.16); }
+
+
+
+    background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); font-family: var(--font-body); font-size: 13px; }
+
+  .ig-link { display: inline-flex; align-items: center; gap: 6px; }
+  .ig-ico { flex: none; }
+  .cta-ig { font-family: var(--font-body); font-size: 14px; color: rgba(237,224,212,.7); margin-top: 22px; }
+  .cta-ig a { color: #f3e9e2; text-underline-offset: 3px; }
+
+  /* fotos chicas en círculo */
+  .fc-f { padding: 20px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+  .fc-foto { width: 84px; height: 84px; aspect-ratio: 1; border-radius: 50%; object-position: 50% 22%; flex: none; border: 3px solid rgba(243,233,226,.85); }
+  .fc-btn:hover .fc-foto { transform: none; }
+  .fc-f .fc-txt { padding: 0; flex: 1; min-width: 0; }
+  .fc-f .fc-toca { padding: 8px 0 0; width: 100%; }
+  .fc-in { min-height: 170px; }
+  .fc-b { padding: 20px 22px; }
+  .fc-b .fc-q { font-size: 22px; }
+  .fc-b .fc-toca { padding-top: 12px; }
+
+  .fund { align-items: stretch; }
+  .fc-btn { flex: 1; display: flex; } .fc-in { flex: 1; min-height: 150px; }
+  .fc-foto { object-position: 50% 50%; width: 92px; height: 92px; }
+  .fc-b .fc-q { font-size: 20px; }
+
+  /* ── AJUSTES CELULAR ── */
+  details.faq-item summary { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  details.faq-item summary::after { content: '+'; flex: none; font-size: 24px; line-height: 1; color: var(--accent); transition: transform .25s; margin-top: 2px; }
+  details.faq-item[open] summary::after { transform: rotate(45deg); }
+  .fund-wa { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+  .fund-wa .ig-link { margin-left: 0 !important; }
+  @media (max-width: 768px) {
+    .hero .t-circulo svg { left: -5%; width: 110%; }
+    .demo-tel { max-width: 290px; aspect-ratio: 9 / 16.5; border-radius: 36px; padding: 10px; }
+    .demo-pant { border-radius: 28px; padding: 58px 14px 14px; }
+    .demo-prog { top: 42px; left: 24px; right: 24px; }
+    .demo-notch { top: 15px; }
+    .d-h { font-size: 17px; }
+    .vc-f, .vc-b { padding: 22px; }
+    .vc-f .valor-big { font-size: 42px; }
+    .vc-toca { padding-top: 12px; }
+    .cmp-vis { width: 100%; max-width: 230px; gap: 6px; margin: 0 auto; }
+    .cmp { gap: 18px; }
+    .cmp-lista li { font-size: 16px; padding: 10px 0 10px 28px; }
+    .footer-links .ig-link { display: inline-flex; }
+    .franja { padding: 52px 20px; }
+    .fc-f { padding: 16px; } .fc-foto { width: 76px !important; height: 76px !important; }
+    .fc-n { font-size: 18px; }
+    .fc-in { min-height: 0 !important; }
+    .section-title .t-sub svg { bottom: -.22em; height: .32em; }
+  }
 </style>
 <script type="application/ld+json">
 [
@@ -930,6 +1448,7 @@
   "description": "Servicio chileno que conecta a personas con el psicólogo o psicóloga adecuado mediante la Sesión de Arquitectura, una pre-entrevista clínica online de 40 minutos con psicólogas, tras la cual se diseñan a mano 2 o 3 opciones.",
   "email": "contacto@psync.cl",
   "telephone": "+56981420732",
+  "sameAs": ["https://www.instagram.com/psync.cl/"],
   "areaServed": {
    "@type": "Country",
    "name": "Chile"
@@ -1054,7 +1573,7 @@
     <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
   </ul>
   <div class="nav-actions">
-    <a href="#caminos" class="nav-portal" data-abrir-camino="psicologo">Soy psicólogo/a</a>
+    <a href="#para-psicologos" class="nav-portal">Soy psicólogo/a</a>
     <a href="formulario.html" class="nav-cta">Reservar sesión →</a>
   </div>
   <a href="formulario.html" class="nav-reservar">Reservar</a>
@@ -1064,239 +1583,266 @@
     <li><a href="#sesiones-y-valores">Sesiones y valores</a></li>
     <li><a href="#mas-informacion">Más información</a></li>
     <li><a href="#quienes-somos">Quiénes somos</a></li>
-    <li><a href="#para-psicologos">Para psicólogos/as</a></li>
     <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>
-    <li><a href="#caminos" data-abrir-camino="psicologo">Soy psicólogo/a</a></li>
+    <li><a href="#para-psicologos">Soy psicólogo/a</a></li>
     <li><a href="formulario.html" class="nav-mobile-cta">Reservar sesión →</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hero-fondo" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="hero-logo"><span class="anillo a1" aria-hidden="true"></span><span class="anillo a2" aria-hidden="true"></span><span class="anillo a3" aria-hidden="true"></span>
   <div class="hero-circle">
-    <img src="logo-burdeos-360.webp" alt="PSYNC" width="160" height="160">
+    <svg class="logo-vivo" viewBox="0 0 360 360" role="img" aria-label="PSYNC"><circle class="ld ld-a" cx="180" cy="64" r="10.5"/><path class="lb lb0" d="M180,103.5 Q158.175,98.0 141.5,93.5 A10,10 0 1 0 141.5,113.5 Q158.175,109.0 180,103.5 Z M180,103.5 Q201.825,98.0 218.5,93.5 A10,10 0 1 1 218.5,113.5 Q201.825,109.0 180,103.5 Z"/><path class="lb lb1" d="M180,142 Q145.8,136.5 114,132 A10,10 0 1 0 114,152 Q145.8,147.5 180,142 Z M180,142 Q214.2,136.5 246,132 A10,10 0 1 1 246,152 Q214.2,147.5 180,142 Z"/><path class="lb lb2" d="M180,179 Q144.0,173.5 110,169 A10,10 0 1 0 110,189 Q144.0,184.5 180,179 Z M180,179 Q216.0,173.5 250,169 A10,10 0 1 1 250,189 Q216.0,184.5 180,179 Z"/><path class="lb lb3" d="M180,214 Q145.8,208.5 114,204 A10,10 0 1 0 114,224 Q145.8,219.5 180,214 Z M180,214 Q214.2,208.5 246,204 A10,10 0 1 1 246,224 Q214.2,219.5 180,214 Z"/><path class="lb lb4" d="M180,251.5 Q158.175,246.0 141.5,241.5 A10,10 0 1 0 141.5,261.5 Q158.175,257.0 180,251.5 Z M180,251.5 Q201.825,246.0 218.5,241.5 A10,10 0 1 1 218.5,261.5 Q201.825,257.0 180,251.5 Z"/><circle class="ld ld-b" cx="180" cy="289" r="10.5"/></svg>
+  </div>
   </div>
   <p class="hero-wordmark">psync</p>
-  <h1 class="hero-title">No te damos una lista de psicólogos. Primero te conocemos.</h1>
-  <p class="hero-lead">En la sesión de arquitectura, 40 minutos con psicólogas de nuestro equipo, conversamos sobre lo que de verdad necesitas. Después diseñamos a mano 2 o 3 opciones pensadas para ti.</p>
+  <h1 class="hero-title">Te ayudamos a encontrar al psicólogo o psicóloga <span class="trazo t-circulo"><em>correcto</em><svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36 C 6 16, 64 4, 118 6 C 172 8, 198 20, 192 36 C 186 53, 122 58, 72 55 C 26 52, 2 42, 12 26 C 20 16, 44 11, 66 9" pathLength="1"/></svg></span> para ti.</h1>
+  <p class="hero-lead">Conversas 40 minutos online con una psicóloga de nuestro equipo para ver qué necesitas, y elegimos a mano 2 o 3 profesionales de nuestra red para ti.</p>
+  <p class="hero-nota"><span class="chip">$25.000</span><span class="chip">40 min online</span><span class="chip">No es terapia: es el primer paso</span></p>
   <div class="caminos" id="caminos">
     <div class="puertas">
-      <button type="button" class="puerta" data-camino="paciente" aria-pressed="false" aria-controls="camino-paciente">Busco psicólogo/a</button>
-      <button type="button" class="puerta" data-camino="psicologo" aria-pressed="false" aria-controls="camino-psicologo">Soy psicólogo/a</button>
+      <button type="button" class="puerta" data-camino="paciente" aria-pressed="false" aria-controls="camino-paciente"><span class="p-txt"><span class="p-t">Busco psicólogo/a</span><span class="p-s">Encuentra a la persona indicada</span></span><svg class="p-flecha" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a href="#para-psicologos" class="puerta puerta-psi"><span class="p-txt"><span class="p-t">Soy psicólogo/a</span><span class="p-s">Súmate a nuestra red</span></span><svg class="p-flecha" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
 
     <div class="camino-panel" id="camino-paciente" hidden>
       <ol class="camino-pasos">
-        <li class="camino-paso"><span class="camino-num">1</span><h3 class="camino-titulo">Reservas tu Sesión de Arquitectura</h3><p class="camino-texto">Eliges día y hora en línea y completas un breve formulario.</p></li>
-        <li class="camino-paso"><span class="camino-num">2</span><h3 class="camino-titulo">Conversas 40 minutos con nuestro equipo</h3><p class="camino-texto">Una pre-entrevista clínica sobre lo que de verdad necesitas.</p></li>
-        <li class="camino-paso"><span class="camino-num">3</span><h3 class="camino-titulo">En la sesión de devolución te presentamos 2 o 3 opciones</h3><p class="camino-texto">Psicólogos/as elegidos a mano para ti, y te contamos por qué.</p></li>
+        <li class="camino-paso"><span class="camino-num">1</span><h3 class="camino-titulo">Completas un formulario de 5 minutos</h3><p class="camino-texto">Te escribimos en 24 a 48 horas para coordinar tu Sesión de Arquitectura.</p></li>
+        <li class="camino-paso"><span class="camino-num">2</span><h3 class="camino-titulo">Sesión de Arquitectura: conversas 40 minutos con nuestro equipo</h3><p class="camino-texto">Vemos juntas qué necesitas y qué tipo de profesional te puede ayudar ($25.000).</p></li>
+        <li class="camino-paso"><span class="camino-num">3</span><h3 class="camino-titulo">Sesión de Devolución: te presentamos 2 o 3 opciones</h3><p class="camino-texto">Psicólogos/as de nuestra red elegidos a mano para ti, y te contamos por qué.</p></li>
         <li class="camino-paso"><span class="camino-num">4</span><h3 class="camino-titulo">Eliges y agendas tu primera sesión con 15% de descuento</h3><p class="camino-texto">Agendas directo con quien elijas; el descuento es solo para esa primera sesión.</p></li>
       </ol>
       <a href="formulario.html" class="btn-cta">Reservar mi sesión de arquitectura</a>
     </div>
 
-    <div class="camino-panel" id="camino-psicologo" hidden>
-      <ol class="camino-pasos">
-        <li class="camino-paso"><span class="camino-num">1</span><h3 class="camino-titulo">Postulas con el formulario</h3><p class="camino-texto">Nos cuentas tu formación, tu enfoque y tu experiencia clínica.</p></li>
-        <li class="camino-paso"><span class="camino-num">2</span><h3 class="camino-titulo">Revisamos tu perfil</h3><p class="camino-texto">Verificamos tu título, tu enfoque terapéutico y tu experiencia.</p></li>
-        <li class="camino-paso"><span class="camino-num">3</span><h3 class="camino-titulo">Entrevista con nuestro equipo</h3><p class="camino-texto">Conversamos contigo para conocer cómo trabajas.</p></li>
-        <li class="camino-paso"><span class="camino-num">4</span><h3 class="camino-titulo">Completas el C-NIP</h3><p class="camino-texto">Un cuestionario sobre tu estilo terapéutico que usamos para el match.</p></li>
-        <li class="camino-paso"><span class="camino-num">5</span><h3 class="camino-titulo">Entras a la red</h3><p class="camino-texto">Empezamos a acercarte pacientes que calzan contigo.</p></li>
-      </ol>
-      <a href="postulacion-psicologo.html" class="btn-cta">Postular a la red</a>
-    </div>
   </div>
 </section>
 
-<!-- BIENVENIDA -->
-<section class="welcome">
-  <div class="welcome-statement-wrap">
-    <p class="section-tag">Bienvenido/a</p>
-    <h2 class="welcome-statement">Un match terapéutico diseñado para ti.</h2>
-  </div>
-  <div class="welcome-text">
-    <p class="section-italic">Estamos aquí para ayudarte.</p>
-    <p class="section-body">PSYNC conecta a personas con psicólogos y psicólogas en Chile a través de la sesión de arquitectura: una pre-entrevista clínica de 40 minutos con las cofundadoras de PSYNC, ambas psicólogas. Después diseñamos a mano las 2 o 3 opciones que mejor se adaptan a ti y te las presentamos en una sesión de devolución. Sin algoritmos — el match lo piensa una persona.</p>
-    <a href="formulario.html" class="link-arrow">agendar mi sesión →</a>
+<!-- DEMO -->
+<section class="demo" id="demo">
+  <div class="wrap demo-grid">
+    <div class="demo-txt rv">
+      <p class="section-tag">Pruébalo</p>
+      <h2 class="section-title">Así es entrar a PSYNC</h2>
+      <p class="section-body">Un recorrido de ejemplo, de tu primer mensaje a tu primera sesión. Toca dentro del celular.</p>
+      <ol class="demo-pasos" id="demoPasos"></ol>
+    </div>
+    <div class="demo-tel-wrap rv">
+      <div class="demo-tel" aria-live="polite">
+        <div class="demo-notch" aria-hidden="true"></div>
+        <div class="demo-prog" id="demoProg" aria-hidden="true"></div>
+        <div class="demo-pant" id="demoPant"></div>
+      </div>
+      <div class="demo-nav">
+        <button type="button" class="demo-flecha" id="demoAtras" aria-label="Paso anterior">←</button>
+        <span class="demo-ej">Ejemplo ilustrativo</span>
+        <button type="button" class="demo-flecha" id="demoSig" aria-label="Paso siguiente">→</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- CÓMO FUNCIONA -->
 <section class="proceso" id="como-funciona">
-  <p class="section-tag">Cómo funciona</p>
-  <h2 class="section-title">El plano del proceso</h2>
-  <p class="section-body">Cinco etapas, pensadas como se piensa un proyecto. Primero se escucha, después se diseña. Cada etapa existe para que tu match no dependa de la suerte ni de un cuestionario automático.</p>
-  <div class="steps-list">
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">01</div>
-        <div class="step-time">~5 min</div>
-      </div>
-      <div>
-        <h3 class="step-title">Formulario inicial</h3>
-        <p class="step-body">Nos cuentas quién eres, qué te trae a terapia y qué necesitas en este momento.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">02</div>
-        <div class="step-time">40 min · $25.000</div>
-      </div>
-      <div>
-        <h3 class="step-title">Sesión de arquitectura</h3>
-        <p class="step-body">Una pre-entrevista clínica online con las cofundadoras de PSYNC, psicólogas. Una conversación real, no un formulario: conversamos sobre lo que de verdad necesitas.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">03</div>
-        <div class="step-time">Interno</div>
-      </div>
-      <div>
-        <h3 class="step-title">Diseño del match</h3>
-        <p class="step-body">Cruzamos tus respuestas con el perfil clínico de cada profesional de la red: enfoque, experiencia, estilo y disponibilidad.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">04</div>
-        <div class="step-time">~20 min</div>
-      </div>
-      <div>
-        <h3 class="step-title">Sesión de devolución</h3>
-        <p class="step-body">Te presentamos entre 2 y 3 profesionales pensados específicamente para ti, y te explicamos por qué.</p>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-left">
-        <div class="step-num">05</div>
-        <div class="step-time">15% dcto.</div>
-      </div>
-      <div>
-        <h3 class="step-title">Primera sesión</h3>
-        <p class="step-body">Agendas directo con la persona que elijas, con un 15% de descuento sobre su tarifa solo en esta primera sesión. Desde la segunda sesión rige su tarifa regular.</p>
-        <p class="step-body">Las sesiones siguientes pueden ser presenciales u online, según el psicólogo o psicóloga asignada.</p>
-      </div>
-    </div>
+  <div class="wrap rv">
+    <p class="section-tag">Cómo funciona</p>
+    <h2 class="section-title">De tu primer mensaje a tu <span class="trazo t-sub">primera sesión<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 48 C 44 41, 92 45, 132 42 S 182 40, 197 45" pathLength="1"/></svg></span></h2>
+    <p class="section-body">Cinco pasos. <span class="pista">Toca cada uno para ver el detalle.</span></p>
+    <ol class="tl" id="tl">
+      <span class="tl-linea" aria-hidden="true"><span class="tl-relleno" id="tlRelleno"></span></span>
+      <li class="tl-paso">
+        <span class="tl-punto" aria-hidden="true">1</span>
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-0">
+          <span class="tl-titulo">Formulario inicial</span><span class="tl-tiempo">~5 min</span><span class="tl-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="tl-det" id="tl-0" hidden><p>Nos cuentas qué te trae a terapia y qué necesitas. Te escribimos en 24 a 48 horas para coordinar.</p></div>
+      </li>
+      <li class="tl-paso">
+        <span class="tl-punto" aria-hidden="true">2</span>
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-1">
+          <span class="tl-titulo">Sesión de Arquitectura</span><span class="tl-tiempo">40 min · $25.000</span><span class="tl-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="tl-det" id="tl-1" hidden><p>Una conversación online con las cofundadoras de PSYNC, ambas psicólogas, para ver qué necesitas y qué tipo de profesional te puede ayudar. No es un cuestionario ni una sesión de terapia.</p></div>
+      </li>
+      <li class="tl-paso">
+        <span class="tl-punto" aria-hidden="true">3</span>
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-2">
+          <span class="tl-titulo">Diseño del match</span><span class="tl-tiempo">Lo hacemos nosotras</span><span class="tl-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="tl-det" id="tl-2" hidden><p>Cruzamos lo que nos contaste con el perfil de cada profesional de la red: enfoque, experiencia, estilo y disponibilidad.</p></div>
+      </li>
+      <li class="tl-paso">
+        <span class="tl-punto" aria-hidden="true">4</span>
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-3">
+          <span class="tl-titulo">Sesión de Devolución</span><span class="tl-tiempo">~20 min</span><span class="tl-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="tl-det" id="tl-3" hidden><p>Te presentamos 2 o 3 profesionales de nuestra red pensados para ti, y te explicamos por qué.</p></div>
+      </li>
+      <li class="tl-paso">
+        <span class="tl-punto" aria-hidden="true">5</span>
+        <button type="button" class="tl-btn" aria-expanded="false" aria-controls="tl-4">
+          <span class="tl-titulo">Primera sesión</span><span class="tl-tiempo">15% de descuento</span><span class="tl-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="tl-det" id="tl-4" hidden><p>Agendas directo con quien elijas. El descuento es solo para esta primera sesión; puede ser online o presencial, según la profesional.</p></div>
+      </li>
+    </ol>
   </div>
 </section>
 
 <!-- SERVICIOS Y VALORES -->
 <section class="valores" id="sesiones-y-valores">
-  <p class="section-tag">Qué incluye</p>
-  <h2 class="section-title">Servicios y valores</h2>
-  <div class="valores-grid">
-    <div class="valor-card">
-      <p class="valor-precio">$25.000 CLP</p>
-      <h3 class="valor-title">Sesión de arquitectura</h3>
-      <p class="valor-body">Una pre-entrevista clínica de 40 minutos con las psicólogas del equipo PSYNC, para entender lo que de verdad necesitas.</p>
+  <div class="wrap">
+    <p class="section-tag rv">Qué incluye</p>
+    <h2 class="section-title rv">Servicios y valores</h2>
+    <div class="valores-grid">
+      <button type="button" class="vc rv" aria-pressed="false" aria-label="Sesión de Arquitectura: ver detalle">
+        <span class="vc-in">
+          <span class="vc-f"><span class="valor-big">$25.000</span><span class="valor-title">Sesión de Arquitectura</span><span class="vc-sub">40 minutos online para ver qué necesitas.</span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Toca para ver qué incluye</span></span>
+          <span class="vc-b"><span class="vc-bt">Sesión de Arquitectura</span><span class="vc-ul"><span class="vc-li">40 minutos online con una psicóloga del equipo</span><span class="vc-li">Vemos qué necesitas y qué tipo de profesional te puede ayudar</span><span class="vc-li">No es terapia: es el paso previo para empezar bien</span></span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Volver</span></span>
+        </span>
+      </button>
+      <button type="button" class="vc rv" aria-pressed="false" aria-label="Opciones elegidas a mano: ver detalle">
+        <span class="vc-in">
+          <span class="vc-f"><span class="valor-big">2 o 3</span><span class="valor-title">Opciones elegidas a mano</span><span class="vc-sub">Profesionales de nuestra red, pensados para ti.</span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Toca para ver qué incluye</span></span>
+          <span class="vc-b"><span class="vc-bt">Opciones elegidas a mano</span><span class="vc-ul"><span class="vc-li">Profesionales de nuestra red, elegidos por una persona, no por un algoritmo</span><span class="vc-li">Te explicamos por qué cada una en la Sesión de Devolución (~20 min)</span><span class="vc-li">Si ninguna te convence, lo conversamos y ajustamos</span></span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Volver</span></span>
+        </span>
+      </button>
+      <button type="button" class="vc rv" aria-pressed="false" aria-label="Dcto. en tu primera sesión: ver detalle">
+        <span class="vc-in">
+          <span class="vc-f"><span class="valor-big">15%</span><span class="valor-title">Dcto. en tu primera sesión</span><span class="vc-sub">Con la persona que elijas.</span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Toca para ver qué incluye</span></span>
+          <span class="vc-b"><span class="vc-bt">Dcto. en tu primera sesión</span><span class="vc-ul"><span class="vc-li">Sobre la tarifa de la persona que elijas</span><span class="vc-li">Solo en la primera sesión; después rige su tarifa regular</span><span class="vc-li">Calcula cuánto pagarías aquí abajo ↓</span></span><span class="vc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Volver</span></span>
+        </span>
+      </button>
     </div>
-    <div class="valor-card">
-      <p class="valor-precio">2 o 3 opciones</p>
-      <h3 class="valor-title">Match humano y personalizado</h3>
-      <p class="valor-body">2 o 3 profesionales elegidos a mano para ti, que te presentamos en la sesión de devolución. Lo piensa una persona, no un algoritmo.</p>
-    </div>
-    <div class="valor-card">
-      <p class="valor-precio">15% de descuento</p>
-      <h3 class="valor-title">Primera sesión con quien elijas</h3>
-      <p class="valor-body">15% de descuento sobre su tarifa, solo en la primera sesión. Desde la segunda rige su tarifa regular.</p>
+    <div class="calc rv">
+      <label class="calc-lbl" for="calcTarifa">Si tu psicóloga cobra <strong id="calcTarifaTxt">$40.000</strong> por sesión…</label>
+      <input type="range" id="calcTarifa" min="20000" max="80000" step="1000" value="40000">
+      <div class="calc-res">
+        <div><span class="calc-k">Tu primera sesión</span><span class="calc-v" id="calcPrimera">$34.000</span><span class="calc-n" id="calcAhorro">ahorras $6.000</span></div>
+        <div><span class="calc-k">Desde la segunda</span><span class="calc-v calc-v2" id="calcSegunda">$40.000</span><span class="calc-n">su tarifa regular</span></div>
+      </div>
+      <p class="calc-nota">Es un ejemplo: cada profesional define su tarifa.</p>
     </div>
   </div>
 </section>
 
+<section class="franja grano-c" aria-label="Frase">
+  <p class="franja-t rv"><span class="f1">No buscamos al psicólogo disponible.</span><span class="f2">Buscamos al <span class="trazo t-circulo">correcto<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36 C 6 16, 64 4, 118 6 C 172 8, 198 20, 192 36 C 186 53, 122 58, 72 55 C 26 52, 2 42, 12 26 C 20 16, 44 11, 66 9" pathLength="1"/></svg></span>.</span></p>
+</section>
+
 <!-- POR QUÉ PSYNC -->
 <section class="porq">
-  <p class="section-tag">Por qué PSYNC</p>
-  <h2 class="section-title">No es una app de citas para terapia.</h2>
-  <p class="section-italic">Lo que hace la diferencia es la conversación.</p>
-  <div class="porq-grid">
-    <div class="porq-card">
-      <p class="porq-card-label">Personas, no formularios</p>
-      <h3 class="porq-card-title">Te escucha alguien, no un cuestionario</h3>
-      <p class="porq-card-body">La Sesión de Arquitectura existe porque hay matices que ningún formulario capta. Hay una persona del equipo al otro lado.</p>
+  <div class="wrap">
+    <p class="section-tag rv">Por qué PSYNC</p>
+    <h2 class="section-title rv">No es una <span class="trazo t-tacha">app de citas<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M2 33 C 52 27, 118 35, 198 25" pathLength="1"/></svg></span> para terapia.</h2>
+    <div class="sw rv" role="radiogroup" aria-label="Comparar">
+      <button type="button" class="sw-op" role="radio" aria-checked="false" data-modo="solo">Buscar por mi cuenta</button>
+      <button type="button" class="sw-op" role="radio" aria-checked="true" data-modo="psync">Con PSYNC</button>
+      <span class="sw-ind" aria-hidden="true"></span>
     </div>
-    <div class="porq-card">
-      <p class="porq-card-label">Red curada</p>
-      <h3 class="porq-card-title">Cada psicólogo/a pasa por un proceso</h3>
-      <p class="porq-card-body">Validamos título, experiencia, enfoque terapéutico, supervisión y disponibilidad antes de incorporar a alguien a la red.</p>
-    </div>
-    <div class="porq-card">
-      <p class="porq-card-label">Variables clínicas reales</p>
-      <h3 class="porq-card-title">El match mira más que "especialidad"</h3>
-      <p class="porq-card-body">Consideramos estilo terapéutico, manejo de crisis, calidez, modalidad, presupuesto y más — no solo la etiqueta del problema.</p>
+    <div class="cmp rv" id="cmp" data-modo="psync">
+      <div class="cmp-vis" aria-hidden="true" id="cmpVis"></div>
+      <ul class="cmp-lista cmp-solo">
+        <li>Revisas decenas de perfiles</li>
+        <li>Eliges por foto, precio y una etiqueta</li>
+        <li>Si no hay clic, vuelves a empezar</li>
+      </ul>
+      <ul class="cmp-lista cmp-psync">
+        <li><strong>Una psicóloga ve contigo qué necesitas,</strong> no un cuestionario</li>
+        <li><strong>Tenemos nuestra propia red de psicólogos/as:</strong> a cada uno lo conocemos y revisamos su título, experiencia y forma de trabajar</li>
+        <li><strong>El match mira más que la especialidad:</strong> estilo, calidez, manejo de crisis, modalidad y presupuesto</li>
+      </ul>
     </div>
   </div>
 </section>
 
 <!-- MÁS INFORMACIÓN -->
 <section class="corrientes" id="mas-informacion">
-  <p class="section-tag">Más información</p>
-  <h2 class="section-title">Enfoques terapéuticos</h2>
-  <p class="section-body">Cada corriente tiene una forma distinta de entender y abordar el malestar. Encuentra la que se adapta más a ti.</p>
-  <div class="corrientes-grid">
-    <div class="corriente-card">
-      <h3 class="corriente-name">Terapia Cognitivo-Conductual (TCC)</h3>
-      <p class="corriente-body">Trabaja la relación entre pensamientos, emociones y conductas. Orientada a resultados concretos, con herramientas prácticas para el día a día.</p>
+  <div class="wrap">
+    <p class="section-tag rv">Más información</p>
+    <h2 class="section-title rv">¿Qué enfoque podría ir <span class="trazo t-circulo">contigo<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36 C 6 16, 64 4, 118 6 C 172 8, 198 20, 192 36 C 186 53, 122 58, 72 55 C 26 52, 2 42, 12 26 C 20 16, 44 11, 66 9" pathLength="1"/></svg></span>?</h2>
+    <p class="section-body rv">Responde 3 preguntas y te mostramos una orientación. No necesitas saber esto para empezar.</p>
+    <div class="guia rv" id="guia">
+      <div class="guia-prog" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="guia-caja" id="guiaCaja" aria-live="polite"></div>
     </div>
-    <div class="corriente-card">
-      <h3 class="corriente-name">Sistémica</h3>
-      <p class="corriente-body">Entiende al individuo dentro de sus sistemas relacionales — familia, pareja, entorno. Útil para conflictos vinculares y dinámicas relacionales.</p>
-    </div>
-    <div class="corriente-card">
-      <h3 class="corriente-name">Psicoanálisis</h3>
-      <p class="corriente-body">Explora el mundo interno, los conflictos inconscientes y la historia personal. Un proceso más profundo y de largo aliento.</p>
-    </div>
-    <div class="corriente-card">
-      <h3 class="corriente-name">Humanista</h3>
-      <p class="corriente-body">Centra el proceso en la persona, su crecimiento y su potencial. Valora la relación terapéutica como motor del cambio.</p>
+    <p class="enf-sub rv">Los 4 enfoques</p>
+    <div class="enf rv">
+      <div class="enf-tabs" role="tablist"><button type="button" class="enf-tab" role="tab" id="tab-tcc" aria-selected="true" aria-controls="enf-tcc" data-enf="tcc">Cognitivo-Conductual</button><button type="button" class="enf-tab" role="tab" id="tab-sis" aria-selected="false" aria-controls="enf-sis" data-enf="sis">Sistémica</button><button type="button" class="enf-tab" role="tab" id="tab-psi" aria-selected="false" aria-controls="enf-psi" data-enf="psi">Psicoanálisis</button><button type="button" class="enf-tab" role="tab" id="tab-hum" aria-selected="false" aria-controls="enf-hum" data-enf="hum">Humanista</button></div>
+      <div class="enf-panel" role="tabpanel" id="enf-tcc" aria-labelledby="tab-tcc"><h3>Cognitivo-Conductual (TCC)</h3><p>Trabaja la relación entre pensamientos, emociones y conductas. Orientada a resultados concretos, con herramientas prácticas para el día a día.</p></div><div class="enf-panel" role="tabpanel" id="enf-sis" aria-labelledby="tab-sis" hidden><h3>Sistémica</h3><p>Entiende a la persona dentro de sus relaciones: familia, pareja, entorno. Útil para conflictos y dinámicas relacionales.</p></div><div class="enf-panel" role="tabpanel" id="enf-psi" aria-labelledby="tab-psi" hidden><h3>Psicoanálisis</h3><p>Explora el mundo interno, la historia personal y lo que se repite. Un proceso más profundo y de largo aliento.</p></div><div class="enf-panel" role="tabpanel" id="enf-hum" aria-labelledby="tab-hum" hidden><h3>Humanista</h3><p>Centra el proceso en la persona, su crecimiento y su potencial. La relación terapéutica es el motor del cambio.</p></div>
     </div>
   </div>
 </section>
 
 <!-- LA ALIANZA TERAPÉUTICA -->
-<section class="alianza">
-  <div class="alianza-inner">
-    <p class="section-tag">Por qué el match importa</p>
-    <h2 class="section-title">La alianza terapéutica</h2>
-    <p class="section-body">La alianza terapéutica es el vínculo que se forma entre una persona y su terapeuta: la sensación de ser comprendido/a, de poder hablar con honestidad, y de sentir que hay un trabajo conjunto hacia un objetivo común.</p>
-    <p class="section-body">La investigación ha demostrado consistentemente que es uno de los factores que más influye en que una terapia funcione — por encima del enfoque o la técnica utilizada.</p>
-    <p class="section-body">Por eso el match importa. No se trata solo de encontrar a alguien competente, sino a alguien con quien puedas construir ese vínculo. En PSYNC diseñamos cada conexión pensando en eso.</p>
+<section class="alianza" id="alianza">
+  <div class="wrap alianza-grid">
+    <div class="rv">
+      <p class="section-tag">Por qué el match importa</p>
+      <h2 class="section-title">La <span class="trazo t-sub">alianza<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 48 C 44 41, 92 45, 132 42 S 182 40, 197 45" pathLength="1"/></svg></span> terapéutica</h2>
+      <p class="section-body">Es el vínculo entre tú y tu terapeuta: sentirte comprendido/a, poder hablar con honestidad y trabajar juntos hacia un objetivo.</p>
+      <p class="alianza-dest">La investigación muestra que es uno de los factores que más influyen en que una terapia funcione, por encima del enfoque o la técnica.</p>
+    </div>
+    <div class="ali-vis" aria-hidden="true">
+      <svg viewBox="0 -10 400 270" id="aliSvg">
+        <defs><clipPath id="aliClip"><circle id="aliClipC" cx="150" cy="130" r="88"/></clipPath></defs>
+        <circle id="aliA" class="ali-c ali-a" cx="150" cy="130" r="88"/>
+        <circle id="aliB" class="ali-c ali-b" cx="250" cy="130" r="88"/>
+        <circle id="aliI" class="ali-i" cx="250" cy="130" r="88" clip-path="url(#aliClip)"/>
+        <text id="aliTA" class="ali-t" x="150" y="26" text-anchor="middle">Tú</text>
+        <text id="aliTB" class="ali-t" x="250" y="26" text-anchor="middle">Tu psicóloga</text>
+        <text id="aliTI" class="ali-ti" x="200" y="134" text-anchor="middle">alianza</text>
+      </svg>
+    </div>
   </div>
+</section>
+
+<section class="franja grano-c" aria-label="Frase">
+  <p class="franja-t rv"><span class="f1">Tu historia merece</span><span class="f2">a la persona <span class="trazo t-sub">correcta<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 48 C 44 41, 92 45, 132 42 S 182 40, 197 45" pathLength="1"/></svg></span>.</span></p>
 </section>
 
 <!-- QUIÉNES SOMOS -->
 <section class="quienes" id="quienes-somos">
-  <div class="quienes-inner">
-    <p class="section-tag">Quiénes somos</p>
-    <h2 class="section-title">Dominga Martin y Angelita Silva</h2>
-    <p class="section-italic">Psicólogas clínicas y las personas detrás de PSYNC</p>
-    <p class="quienes-body" style="margin-top:24px">¡Hola! Somos Dominga Martin y Angelita Silva, psicólogas clínicas egresadas de la Universidad de los Andes y las personas detrás de PSYNC.</p>
-    <div class="quienes-contacto">
-      <a href="mailto:dominga@psync.cl"><span>Dominga</span>dominga@psync.cl</a>
-      <a href="mailto:angelita@psync.cl"><span>Angelita</span>angelita@psync.cl</a>
-      <a href="https://wa.me/56981420732?text=Hola%20PSYNC%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Sesi%C3%B3n%20de%20Arquitectura" target="_blank" rel="noopener"><span>WhatsApp</span>+56 9 8142 0732</a>
+  <div class="wrap">
+    <p class="section-tag rv">Quiénes somos</p>
+    <h2 class="section-title rv"><span class="trazo t-sub">Dos psicólogas<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M3 48 C 44 41, 92 45, 132 42 S 182 40, 197 45" pathLength="1"/></svg></span> detrás de PSYNC</h2>
+    <p class="section-italic rv">Psicólogas clínicas de la Universidad de los Andes</p>
+    <div class="fund">
+      <div class="fc rv">
+        <button type="button" class="fc-btn" aria-pressed="false" aria-label="Dominga Martin: ver su frase">
+          <span class="fc-in">
+            <span class="fc-f"><img class="fc-foto" src="dominga.webp" alt="Foto de Dominga Martin" width="240" height="240" loading="lazy"><span class="fc-txt"><span class="fc-n">Dominga Martin</span><span class="fc-r">Psicóloga clínica · Cofundadora</span></span><span class="fc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Toca para conocerla</span></span>
+            <span class="fc-b"><span class="fc-q">“Pedir ayuda ya es un acto valiente. Lo que viene después no debería ser una búsqueda a ciegas.”</span><span class="fc-firma">— Dominga</span><span class="fc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Volver</span></span>
+          </span>
+        </button>
+        <a class="fc-mail" href="mailto:dominga@psync.cl">dominga@psync.cl</a>
+      </div>
+      <div class="fc rv">
+        <button type="button" class="fc-btn" aria-pressed="false" aria-label="Angelita Silva: ver su frase">
+          <span class="fc-in">
+            <span class="fc-f"><img class="fc-foto" src="angelita.webp" alt="Foto de Angelita Silva" width="240" height="240" loading="lazy"><span class="fc-txt"><span class="fc-n">Angelita Silva</span><span class="fc-r">Psicóloga clínica · Cofundadora</span></span><span class="fc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Toca para conocerla</span></span>
+            <span class="fc-b"><span class="fc-q">“Me gusta escuchar con calma: entender a la persona antes que al problema es lo que hace que un match funcione.”</span><span class="fc-firma">— Angelita</span><span class="fc-toca"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Volver</span></span>
+          </span>
+        </button>
+        <a class="fc-mail" href="mailto:angelita@psync.cl">angelita@psync.cl</a>
+      </div>
     </div>
-
-    <div class="expand-hidden" id="quienes-more">
-      <p class="quienes-body">Durante nuestra formación y experiencia clínica nos dimos cuenta de algo que se repetía una y otra vez: empezar terapia no es fácil. Abrirse con alguien que no conoces, hablar de cosas que muchas veces nunca has dicho en voz alta y confiar en otra persona requiere mucha valentía. Y para dar ese paso, necesitas sentirte cómodo. Necesitas sentir que hay una conexión.</p>
-      <p class="quienes-body">Eso nos hizo preguntarnos por qué encontrar un psicólogo con quien realmente hagas "clic" sigue siendo, muchas veces, un proceso tan difícil.</p>
-
-      <h3 class="quienes-subh">Lo que aprendimos</h3>
-      <p class="quienes-body">La investigación ha mostrado de forma consistente que uno de los factores que más influye en que una terapia funcione es la alianza terapéutica: el vínculo de confianza, colaboración y seguridad que se construye entre el paciente y su terapeuta.</p>
-      <p class="quienes-body">En otras palabras, no es suficiente con que un psicólogo sea un excelente profesional. También importa que sea el profesional adecuado para ti.</p>
-      <p class="quienes-body">Sin embargo, hoy buscar psicólogo muchas veces se parece más a elegir un producto de un catálogo que a encontrar a la persona con quien vas a compartir una parte importante de tu historia. Perfiles, listas interminables y muy poca información sobre lo que realmente hace que una terapia funcione.</p>
-      <p class="quienes-body">Y sabemos que cuando alguien ya reunió el valor para pedir ayuda, tener que probar, equivocarse y volver a empezar puede ser muy desgastante.</p>
-
-      <h3 class="quienes-subh">Así nació PSYNC</h3>
-      <p class="quienes-body">PSYNC nació porque creemos que ese proceso puede ser distinto.</p>
-      <p class="quienes-body">Queremos hacer que encontrar psicólogo sea una experiencia más humana, más simple y más personalizada. Un lugar donde puedas conocer profesionales altamente capacitados, pero también acercarte a aquel con quien tengas mayores posibilidades de construir una buena alianza terapéutica desde el comienzo.</p>
-      <p class="quienes-body">Somos dos psicólogas apasionadas por la psicoterapia y convencidas de que la evidencia científica y la tecnología pueden trabajar juntas para mejorar el acceso a la salud mental, sin perder nunca de vista lo más importante: que detrás de cada búsqueda hay una persona, una historia y una forma única de vivir las cosas.</p>
-      <p class="quienes-body">Detrás de PSYNC hay mucho trabajo, investigación y dedicación, pero también una convicción muy simple: una buena terapia comienza con una buena conexión.</p>
-
-      <p class="quienes-closing">Esperamos poder acompañarte en ese primer paso.</p>
+    <p class="fund-wa rv"><a href="https://wa.me/56981420732?text=Hola%20PSYNC%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Sesi%C3%B3n%20de%20Arquitectura" target="_blank" rel="noopener">Escríbenos por WhatsApp · +56 9 8142 0732</a><a href="https://www.instagram.com/psync.cl/" target="_blank" rel="noopener" class="ig-link" style="margin-left:18px"><svg class="ig-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@psync.cl</a></p>
+    <div class="hist rv">
+      <button type="button" class="hist-abrir" id="histAbrir" aria-expanded="false" aria-controls="hist">
+        <span class="hist-ring" aria-hidden="true"><span class="fund-av">PS</span></span>
+        <span><span class="hist-t">Nuestra historia</span><span class="hist-s">Por qué creamos PSYNC · 1 min</span></span>
+      </button>
+      <div class="st" id="hist" hidden>
+        <div class="st-prog" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+        <div class="st-cuerpo" aria-live="polite"><div class="st-slide" data-i="0"><p class="st-k">1 de 4 · Lo que vimos</p><p class="st-p">Empezar terapia no es fácil. Abrirse con alguien que no conoces y hablar de cosas que nunca has dicho en voz alta requiere valentía. Y para dar ese paso, necesitas sentir que hay una conexión.</p></div><div class="st-slide" data-i="1" hidden><p class="st-k">2 de 4 · La pregunta</p><p class="st-p">¿Por qué encontrar a un psicólogo con quien realmente hagas “clic” sigue siendo tan difícil? Hoy se parece más a elegir de un catálogo: perfiles, listas interminables y poca información sobre lo que hace que una terapia funcione.</p></div><div class="st-slide" data-i="2" hidden><p class="st-k">3 de 4 · Lo que aprendimos</p><p class="st-p">La investigación muestra que la alianza terapéutica es uno de los factores que más influyen en que una terapia funcione. No basta con un excelente profesional: tiene que ser el adecuado para ti.</p></div><div class="st-slide" data-i="3" hidden><p class="st-k">4 de 4 · Así nació PSYNC</p><p class="st-p">Queremos que encontrar psicólogo sea más humano, más simple y más personalizado. Que la evidencia y la tecnología trabajen juntas, sin perder de vista que detrás de cada búsqueda hay una persona y una historia.</p></div><div class="st-slide" data-i="4" hidden><p class="st-p"><span class="st-final">Una buena terapia comienza con una buena conexión.</span><span class="st-cierre">Esperamos poder acompañarte en ese primer paso.</span></p></div></div>
+        <button type="button" class="st-zona st-ant" aria-label="Anterior"></button>
+        <button type="button" class="st-zona st-sig" aria-label="Siguiente"></button>
+        <div class="st-pie"><span class="st-hint">Toca a los lados para avanzar</span><button type="button" class="st-cerrar">Cerrar</button></div>
+      </div>
     </div>
-
-    <button class="expand-btn" id="quienes-btn" aria-expanded="false">Leer más →</button>
   </div>
 </section>
 
@@ -1304,16 +1850,42 @@
 <section class="psicologos" id="para-psicologos">
   <div class="psicologos-inner">
     <p class="section-tag">Para psicólogos/as</p>
-    <h2 class="section-title">¿Quieres formar parte de la red?</h2>
-    <p class="section-italic">Para profesionales</p>
-    <p class="section-body">Buscamos profesionales con enfoque claro, experiencia específica y compromiso con la calidad de atención. PSYNC se encarga de acercarte pacientes ya preparados para empezar un proceso contigo.</p>
-    <ul class="req-list">
-      <li class="req-item">Título validado</li>
-      <li class="req-item">Enfoque terapéutico definido</li>
-      <li class="req-item">Experiencia clínica</li>
-      <li class="req-item">Espacio en supervisión</li>
+    <h2 class="section-title">¿Qué significa ser parte de la <span class="trazo t-circulo">red<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36 C 6 16, 64 4, 118 6 C 172 8, 198 20, 192 36 C 186 53, 122 58, 72 55 C 26 52, 2 42, 12 26 C 20 16, 44 11, 66 9" pathLength="1"/></svg></span>?</h2>
+    <p class="section-body">Te derivamos pacientes que conocimos antes y que calzan contigo.</p>
+    <p class="red-sub">Cómo entrar a la red</p>
+    <ol class="pr"><li class="pr-paso rv"><span class="pr-num">1</span><h3>Postulas</h3><p>Nos cuentas tu formación, enfoque y experiencia.</p></li><li class="pr-paso rv"><span class="pr-num">2</span><h3>Revisamos tu perfil</h3><p>Verificamos título, enfoque y experiencia.</p></li><li class="pr-paso rv"><span class="pr-num">3</span><h3>Entrevista</h3><p>Conversamos contigo para conocer cómo trabajas.</p></li><li class="pr-paso rv"><span class="pr-num">4</span><h3>Completas el C-NIP</h3><p>Un cuestionario sobre tu estilo terapéutico.</p></li><li class="pr-paso rv"><span class="pr-num">5</span><h3>Entras a la red</h3><p>Cuando llega un paciente que calza contigo, te lo proponemos.</p></li></ol>
+    <p class="red-sub">Qué te ofrece la red <span class="red-hint">· toca cada punto</span></p>
+    <div class="red-grid">
+      <div class="red-item">
+        <button type="button" class="red-btn" aria-expanded="false" aria-controls="red-0">
+          <span class="red-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c0-3 2.5-5 5-5s5 2 5 5M11 19c0-3 2.5-5 5-5s5 2 5 5"/></svg></span><span class="red-titulo">Pacientes que calzan contigo</span><span class="red-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="red-det" id="red-0" hidden><p>Ya tuvieron su Sesión de Arquitectura con nosotras y saben por qué te recomendamos.</p></div>
+      </div>
+      <div class="red-item">
+        <button type="button" class="red-btn" aria-expanded="false" aria-controls="red-1">
+          <span class="red-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="red-titulo">Sigues siendo independiente</span><span class="red-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="red-det" id="red-1" hidden><p>Tu agenda, tu tarifa, tu modalidad y tus boletas.</p></div>
+      </div>
+      <div class="red-item">
+        <button type="button" class="red-btn" aria-expanded="false" aria-controls="red-2">
+          <span class="red-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></span><span class="red-titulo">Sin mensualidad</span><span class="red-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="red-det" id="red-2" hidden><p>Solo hay comisión en la primera sesión de cada paciente que te derivamos.</p><div class="ses-strip"><span class="ses ses-com">Sesión 1<small>comisión</small></span><span class="ses">Sesión 2<small>100% tuyo</small></span><span class="ses">Sesión 3<small>100% tuyo</small></span><span class="ses ses-mas">…</span></div></div>
+      </div>
+      <div class="red-item">
+        <button type="button" class="red-btn" aria-expanded="false" aria-controls="red-3">
+          <span class="red-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><span class="red-titulo">Sin exclusividad</span><span class="red-mas" aria-hidden="true">+</span>
+        </button>
+        <div class="red-det" id="red-3" hidden><p>Sigues atendiendo a tus otros pacientes. Derivamos cuando hay buen match, sin un mínimo fijo.</p></div>
+      </div>
+    </div>
+    <p class="red-sub">Qué buscamos</p>
+    <ul class="req-chips">
+      <li>Título validado</li><li>Enfoque definido</li><li>Experiencia clínica</li><li>Supervisión</li><li>Responder en 24–48 h</li>
     </ul>
-    <a href="postulacion-psicologo.html" class="link-arrow">Postular a la red →</a>
+    <a href="postulacion-psicologo.html" class="btn-cta btn-red">Postular a la red</a>
   </div>
 </section>
 
@@ -1361,12 +1933,17 @@
   </div>
 </section>
 
+<section class="franja grano-c" aria-label="Frase">
+  <p class="franja-t rv"><span class="f1">Elegir bien también</span><span class="f2">es <span class="trazo t-circulo">cuidarse<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M14 36 C 6 16, 64 4, 118 6 C 172 8, 198 20, 192 36 C 186 53, 122 58, 72 55 C 26 52, 2 42, 12 26 C 20 16, 44 11, 66 9" pathLength="1"/></svg></span>.</span></p>
+</section>
+
 <!-- CTA FINAL -->
 <section class="cta-final">
   <p class="section-tag">El primer paso</p>
   <h2 class="section-title">Cuéntanos qué te trae a terapia.<br>Lo demás lo diseñamos nosotros.</h2>
   <p class="section-body">Una sesión de arquitectura de 40 minutos con psicólogas de nuestro equipo es todo lo que necesitas para empezar. Después diseñamos a mano 2 o 3 opciones para ti y te las presentamos en una sesión de devolución.</p>
   <a href="formulario.html" class="btn-cta">Reservar mi sesión de arquitectura →</a>
+  <p class="cta-ig">Síguenos en Instagram: <a href="https://www.instagram.com/psync.cl/" target="_blank" rel="noopener" class="ig-link"><svg class="ig-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@psync.cl</a></p>
 </section>
 
 <!-- TÉRMINOS Y CONDICIONES -->
@@ -1386,6 +1963,7 @@
     <li><a href="#preguntas-frecuentes">FAQ</a></li>
     <li><a href="mailto:contacto@psync.cl">contacto@psync.cl</a></li>
     <li><a href="https://wa.me/56981420732?text=Hola%20PSYNC%2C%20quiero%20saber%20m%C3%A1s%20sobre%20la%20Sesi%C3%B3n%20de%20Arquitectura" target="_blank" rel="noopener">WhatsApp +56 9 8142 0732</a></li>
+    <li><a href="https://www.instagram.com/psync.cl/" target="_blank" rel="noopener" class="ig-link"><svg class="ig-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@psync.cl</a></li>
     <li><a href="terminos.html">Términos y Condiciones</a></li>
     <li><a href="politica-de-privacidad.html">Política de Privacidad</a></li>
   </ul>
@@ -1444,7 +2022,7 @@
   syncCtaFija();
 
   // Puertas de entrada: muestran los pasos de cada camino sin cambiar de página
-  const puertas = document.querySelectorAll('.puerta');
+  const puertas = document.querySelectorAll('.puerta[data-camino]');
   const abrirCamino = (camino) => {
     puertas.forEach(btn => {
       const activo = btn.dataset.camino === camino;
@@ -1454,22 +2032,242 @@
     pedirSyncCta();
   };
   puertas.forEach(btn => btn.addEventListener('click', () => abrirCamino(btn.dataset.camino)));
-  document.querySelectorAll('[data-abrir-camino]').forEach(link => {
-    link.addEventListener('click', () => abrirCamino(link.dataset.abrirCamino));
-  });
-  if (location.hash === '#caminos') abrirCamino('psicologo');
 
   // Leer más — Quiénes somos
   const quienesMore = document.getElementById('quienes-more');
   const quienesBtn  = document.getElementById('quienes-btn');
-  quienesBtn.addEventListener('click', () => {
+  if (quienesBtn) quienesBtn.addEventListener('click', () => {
     const open = quienesMore.classList.toggle('open');
-    quienesBtn.textContent = open ? 'Leer menos ←' : 'Leer más →';
+    quienesBtn.textContent = open ? 'Cerrar nuestra historia ←' : 'Leer nuestra historia →';
     quienesBtn.setAttribute('aria-expanded', open);
   });
 
 </script>
 
+
+
+<script>
+document.querySelectorAll(".red-btn").forEach(btn=>btn.addEventListener("click",()=>{const det=document.getElementById(btn.getAttribute("aria-controls"));const abrir=det.hidden;det.hidden=!abrir;btn.setAttribute("aria-expanded",abrir);btn.parentElement.classList.toggle("abierto",abrir);}));
+</script>
+<script>
+{
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => '$' + Math.round(n).toLocaleString('es-CL');
+
+  // 7 · aparición al bajar
+  const rvObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); rvObs.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+  // 1 · línea de tiempo
+  const tl = document.getElementById('tl'), relleno = document.getElementById('tlRelleno');
+  const pasos = [...tl.querySelectorAll('.tl-paso')];
+  tl.querySelectorAll('.tl-btn').forEach(btn => btn.addEventListener('click', () => {
+    const det = document.getElementById(btn.getAttribute('aria-controls')); const abrir = det.hidden;
+    det.hidden = !abrir; btn.setAttribute('aria-expanded', abrir);
+  }));
+
+  // 5 · alianza
+  const ali = document.getElementById('alianza');
+  const A = document.getElementById('aliA'), B = document.getElementById('aliB'), I = document.getElementById('aliI'), CC = document.getElementById('aliClipC');
+  const TA = document.getElementById('aliTA'), TB = document.getElementById('aliTB'), TI = document.getElementById('aliTI');
+  const dibujarAlianza = p => {
+    const sep = 150 * (1 - p);                  // distancia de cada círculo al centro
+    const xa = 200 - 40 - sep, xb = 200 + 40 + sep;
+    A.setAttribute('cx', xa); CC.setAttribute('cx', xa); TA.setAttribute('x', xa - 20);
+    B.setAttribute('cx', xb); I.setAttribute('cx', xb); TB.setAttribute('x', xb + 20);
+    const o = Math.max(0, (p - .55) / .45);
+    I.style.opacity = o; TI.style.opacity = o;
+  };
+
+  const alScroll = () => {
+    const vh = innerHeight;
+    // línea de tiempo
+    const r = tl.getBoundingClientRect();
+    const pt = Math.min(1, Math.max(0, (vh * .6 - r.top) / r.height));
+    relleno.style.height = (pt * 100) + '%';
+    pasos.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < vh * .6));
+    // alianza
+    const ra = ali.getBoundingClientRect();
+    const pa = Math.min(1, Math.max(0, (vh - ra.top) / (vh * .75)));
+    dibujarAlianza(pa);
+  };
+  if (reducir) { relleno.style.height = '100%'; pasos.forEach(li => li.classList.add('on')); dibujarAlianza(1); }
+  else {
+    let pend = false;
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; alScroll(); }); } }, { passive: true });
+    addEventListener('resize', alScroll); alScroll();
+  }
+
+  // 2 · calculadora
+  const tar = document.getElementById('calcTarifa');
+  const calc = () => { const v = +tar.value;
+    document.getElementById('calcTarifaTxt').textContent = fmt(v);
+    document.getElementById('calcPrimera').textContent = fmt(v * .85);
+    document.getElementById('calcAhorro').textContent = 'ahorras ' + fmt(v * .15);
+    document.getElementById('calcSegunda').textContent = fmt(v); };
+  tar.addEventListener('input', calc); calc();
+
+  // 3 · interruptor
+  const sw = document.querySelector('.sw'), cmp = document.getElementById('cmp'), vis = document.getElementById('cmpVis');
+  const elegidos = [11, 31, 42];
+  vis.innerHTML = Array.from({ length: 54 }, (_, i) => `<span${elegidos.includes(i) ? ' class="elegido"' : ''}></span>`).join('');
+  const modo = m => { sw.dataset.modo = m; cmp.dataset.modo = m;
+    sw.querySelectorAll('.sw-op').forEach(b => b.setAttribute('aria-checked', b.dataset.modo === m)); };
+  sw.querySelectorAll('.sw-op').forEach(b => b.addEventListener('click', () => modo(b.dataset.modo)));
+  modo('solo');
+  // al verlo por primera vez, pasa solo a "Con PSYNC"
+  const swObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { setTimeout(() => modo('psync'), reducir ? 0 : 1300); swObs.disconnect(); } }, { threshold: .6 });
+  swObs.observe(cmp);
+
+  // 4 · guía de enfoques
+  const enf = {
+    tcc: ['Cognitivo-Conductual (TCC)', 'Trabaja la relación entre pensamientos, emociones y conductas, con herramientas prácticas para el día a día.'],
+    sis: ['Sistémica', 'Mira lo que te pasa dentro de tus relaciones: familia, pareja, entorno.'],
+    psi: ['Psicoanálisis', 'Explora tu historia y lo que se repite, en un proceso más profundo y sin apuro.'],
+    hum: ['Humanista', 'Se centra en ti, en tu crecimiento y en la relación con tu terapeuta como motor del cambio.']
+  };
+  const preguntas = [
+    ['¿Qué te gustaría llevarte de tus sesiones?', [['Herramientas concretas para el día a día', 'tcc'], ['Entender cómo me relaciono con mi familia o pareja', 'sis'], ['Entender de dónde viene lo que me pasa', 'psi'], ['Un espacio para conocerme y crecer', 'hum']]],
+    ['¿Qué ritmo te acomoda?', [['Estructurado, con ejercicios entre sesiones', 'tcc'], ['Que a veces puedan participar otras personas', 'sis'], ['Un proceso profundo, sin apuro', 'psi'], ['Libre, a mi propio ritmo', 'hum']]],
+    ['¿Qué está más presente hoy?', [['Pensamientos o hábitos que quiero cambiar', 'tcc'], ['Conflictos con personas cercanas', 'sis'], ['Patrones que se repiten en mi vida', 'psi'], ['Preguntas sobre quién soy o qué quiero', 'hum']]]
+  ];
+  const caja = document.getElementById('guiaCaja'), barras = document.querySelectorAll('.guia-prog span');
+  let paso = 0, puntos = {};
+  const pintar = () => {
+    barras.forEach((b, i) => b.classList.toggle('ok', i < paso));
+    if (paso < preguntas.length) {
+      const [q, ops] = preguntas[paso];
+      caja.innerHTML = `<div class="guia-anim"><p class="guia-q">${q}</p><div class="guia-ops">${ops.map(([t, k]) => `<button type="button" class="guia-op" data-k="${k}">${t}</button>`).join('')}</div></div>`;
+      caja.querySelectorAll('.guia-op').forEach(b => b.addEventListener('click', () => { puntos[b.dataset.k] = (puntos[b.dataset.k] || 0) + 1; paso++; pintar(); }));
+    } else {
+      const max = Math.max(...Object.values(puntos));
+      const top = Object.keys(enf).filter(k => puntos[k] === max);
+      const nombres = top.map(k => enf[k][0]);
+      caja.innerHTML = `<div class="guia-anim guia-res"><p class="k">Podría acomodarte</p><h3>${nombres.join(' o ')}</h3>${top.map(k => `<p>${enf[k][1]}</p>`).join('')}
+        <p class="aviso">Es solo una orientación, no un diagnóstico. En la Sesión de Arquitectura lo conversamos contigo y elegimos juntas.</p>
+        <div class="guia-acc"><a href="formulario.html" class="btn-cta">Reservar mi sesión</a><button type="button" class="guia-otra">Volver a empezar</button></div></div>`;
+      caja.querySelector('.guia-otra').addEventListener('click', () => { paso = 0; puntos = {}; pintar(); });
+      verEnfoque(top[0]);
+    }
+  };
+  // pestañas de enfoques
+  const tabs = document.querySelectorAll('.enf-tab');
+  const verEnfoque = k => tabs.forEach(t => { const on = t.dataset.enf === k; t.setAttribute('aria-selected', on); document.getElementById('enf-' + t.dataset.enf).hidden = !on; });
+  tabs.forEach(t => t.addEventListener('click', () => verEnfoque(t.dataset.enf)));
+  pintar();
+}
+</script>
+<script>
+{
+  const pant = document.getElementById('demoPant'), prog = document.getElementById('demoProg'), lista = document.getElementById('demoPasos');
+  const atras = document.getElementById('demoAtras'), sig = document.getElementById('demoSig');
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motivos = ['Ansiedad', 'Pareja', 'Duelo', 'Autoestima', 'Estrés laboral', 'Otro'];
+  const st = { motivo: null, modo: null, op: null };
+  const logo = '<svg class="d-logo" viewBox="0 0 360 360" aria-hidden="true">' + document.querySelector('.logo-vivo').innerHTML + '</svg>';
+  const pasos = [
+    { t: 'Completas el formulario', r: () => `<div>
+        <p class="d-k">Formulario · ~5 min</p><p class="d-h">¿Qué te trae a terapia?</p>
+        <div class="d-chips">${motivos.map(m => `<button type="button" class="d-chip" data-m="${m}" aria-pressed="${st.motivo === m}">${m}</button>`).join('')}</div>
+        <p class="d-k">¿Cómo prefieres?</p>
+        <div class="d-chips">${['Online', 'Presencial'].map(m => `<button type="button" class="d-chip" data-mo="${m}" aria-pressed="${st.modo === m}">${m}</button>`).join('')}</div>
+        <p class="d-p">Además te preguntamos por horarios, presupuesto y si prefieres a alguien en particular.</p>
+        <button type="button" class="d-btn" data-sig ${st.motivo && st.modo ? '' : 'disabled'}>Enviar</button></div>` },
+    { t: 'Te escribimos para coordinar', r: () => `<div>
+        <div class="d-chat-top"><span class="d-av">PS</span><div><b style="font-size:14px">Equipo PSYNC</b><div class="d-p" style="font-size:11.5px">en 24 a 48 horas</div></div></div>
+        <div class="d-chat">
+          <div class="d-msg ell">¡Hola! Te escribimos del equipo PSYNC. Leímos tu formulario 🌿<small>10:12</small></div>
+          <div class="d-msg ell" style="animation-delay:.7s">¿Te acomoda el jueves a las 18:00 para tu Sesión de Arquitectura? Son 40 minutos por videollamada.<small>10:12</small></div>
+          <div class="d-msg yo" style="animation-delay:1.6s">¡Sí, perfecto!<small>10:20</small></div>
+        </div>
+        <button type="button" class="d-btn" data-sig>Ir a la sesión</button></div>` },
+    { t: 'Sesión de Arquitectura', r: () => `<div>
+        <p class="d-k">Sesión de Arquitectura · 40 min</p>
+        <div class="d-video"><span class="reloj" id="dReloj">00:00</span><span class="d-av">PS</span><span class="nom">Psicóloga · Equipo PSYNC</span><span class="tu">Tú</span></div>
+        <p class="d-p" style="margin-bottom:8px">Conversamos para ver qué necesitas:</p>
+        <div class="d-temas">${['qué te pasa', 'qué buscas en una terapia', 'cómo te gustaría que fuera', 'horarios y presupuesto'].map((x, i) => `<span style="animation-delay:${.4 + i * .5}s">${x}</span>`).join('')}</div>
+        <button type="button" class="d-btn" data-sig>Terminar la sesión</button></div>` },
+    { t: 'Diseñamos tu match', r: () => `<div>
+        <p class="d-k">Lo hacemos nosotras</p>${logo}
+        <p class="d-h" style="text-align:center">Buscamos en nuestra red</p>
+        <ul class="d-check">${['Experiencia en ' + (st.motivo || 'tu motivo').toLowerCase(), 'Enfoque que te acomode', 'Estilo y calidez', 'Atención ' + (st.modo || 'online').toLowerCase(), 'Tu presupuesto'].map(x => `<li><i>✓</i>${x}</li>`).join('')}</ul>
+        <button type="button" class="d-btn" data-sig disabled>Ver mis opciones</button></div>`,
+      al: () => { const lis = pant.querySelectorAll('.d-check li'), b = pant.querySelector('.d-btn');
+        lis.forEach((li, i) => setTimeout(() => li.classList.add('ok'), reducir ? 0 : 450 * (i + 1)));
+        setTimeout(() => b.disabled = false, reducir ? 0 : 450 * (lis.length + 1)); } },
+    { t: 'Sesión de Devolución', r: () => { const m = (st.motivo || 'lo que te trae').toLowerCase();
+      const ops = [
+        ['A', 'Opción A', 'Psicóloga · TCC · 9 años', `Trabaja con herramientas concretas y tiene mucha experiencia en ${m}.`],
+        ['B', 'Opción B', 'Psicóloga · Humanista · 12 años', `Su estilo es cálido y pausado, ideal si quieres ir a tu ritmo con ${m}.`],
+        ['C', 'Opción C', 'Psicólogo · Sistémica · 7 años', `Mira lo que te pasa en tus relaciones; calza si ${m} tiene que ver con tu entorno.`]];
+      return `<div><p class="d-k">Sesión de Devolución · ~20 min</p><p class="d-h">Tus 3 opciones</p>
+        <div class="d-ops">${ops.map(([k, n, d, p]) => `<button type="button" class="d-op" data-op="${k}" aria-pressed="${st.op === k}"><span class="d-av">${k}</span><b>${n}</b><span>${d} · ${st.modo || 'Online'}</span><span class="por"><b>Por qué la elegimos:</b> ${p}</span></button>`).join('')}</div>
+        <button type="button" class="d-btn" data-sig ${st.op ? '' : 'disabled'}>Elegir y agendar</button></div>`; } },
+    { t: 'Tu primera sesión', r: () => `<div class="d-fin">
+        <span class="d-av">${st.op || 'B'}</span><p class="d-k">Primera sesión agendada</p>
+        <p class="d-h">Con la Opción ${st.op || 'B'}</p>
+        <p class="d-precio"><s>$40.000</s><b>$34.000</b></p>
+        <p class="d-p">15% de descuento en esta primera sesión. Desde aquí sigues directo con tu psicólogo/a.</p>
+        <a href="formulario.html" class="d-btn" style="width:100%;margin-top:22px">Quiero empezar</a>
+        <button type="button" class="guia-otra" data-reini style="margin-top:12px">Ver de nuevo</button></div>` }
+  ];
+  let i = 0, reloj;
+  lista.innerHTML = pasos.map((p, k) => `<li><button type="button" data-ir="${k}"><span class="n">${k + 1}</span>${p.t}</button></li>`).join('');
+  prog.innerHTML = pasos.map(() => '<span></span>').join('');
+  const ir = k => { i = Math.max(0, Math.min(pasos.length - 1, k)); clearInterval(reloj);
+    pant.innerHTML = pasos[i].r();
+    prog.querySelectorAll('span').forEach((s, k) => s.classList.toggle('ok', k <= i));
+    lista.querySelectorAll('button').forEach((b, k) => { b.toggleAttribute('aria-current', k === i); if (k === i) b.setAttribute('aria-current', 'step'); b.classList.toggle('hecho', k < i); });
+    atras.disabled = i === 0; sig.disabled = i === pasos.length - 1;
+    if (pasos[i].al) pasos[i].al();
+    const r = document.getElementById('dReloj');
+    if (r) { let t = 0; reloj = setInterval(() => { t += 37; if (t > 2400) t = 2400; r.textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }, 60); }
+  };
+  pant.addEventListener('click', e => {
+    const c = e.target.closest('[data-m],[data-mo],[data-op],[data-sig],[data-reini]'); if (!c) return;
+    if (c.dataset.m) { st.motivo = c.dataset.m; ir(i); }
+    else if (c.dataset.mo) { st.modo = c.dataset.mo; ir(i); }
+    else if (c.dataset.op) { st.op = c.dataset.op; ir(i); }
+    else if (c.hasAttribute('data-sig')) ir(i + 1);
+    else if (c.hasAttribute('data-reini')) { st.motivo = st.modo = st.op = null; ir(0); }
+  });
+  lista.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(+b.dataset.ir); });
+  atras.addEventListener('click', () => ir(i - 1));
+  sig.addEventListener('click', () => { if (i === 0 && !st.motivo) { st.motivo = 'Ansiedad'; st.modo = 'Online'; } if (i === 4 && !st.op) st.op = 'B'; ir(i + 1); });
+  ir(0);
+}
+</script>
+
+
+<script>
+{
+  document.querySelectorAll('.vc').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+}
+</script>
+<script>
+{
+  document.querySelectorAll('.fc-btn').forEach(c => c.addEventListener('click', () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true')));
+  const abrir = document.getElementById('histAbrir'), st = document.getElementById('hist');
+  const slides = [...st.querySelectorAll('.st-slide')], barras = st.querySelectorAll('.st-prog span');
+  let i = 0;
+  const ver = k => { i = Math.max(0, Math.min(slides.length - 1, k));
+    slides.forEach((s, n) => s.hidden = n !== i);
+    barras.forEach((b, n) => b.classList.toggle('ok', n <= i));
+    st.querySelector('.st-hint').textContent = i === slides.length - 1 ? '' : 'Toca a los lados para avanzar'; };
+  const cerrar = () => { st.hidden = true; abrir.setAttribute('aria-expanded', 'false'); abrir.focus(); };
+  abrir.addEventListener('click', () => { st.hidden = false; abrir.setAttribute('aria-expanded', 'true'); ver(0); st.querySelector('.st-sig').focus(); });
+  st.querySelector('.st-sig').addEventListener('click', () => i === slides.length - 1 ? cerrar() : ver(i + 1));
+  st.querySelector('.st-ant').addEventListener('click', () => ver(i - 1));
+  st.querySelector('.st-cerrar').addEventListener('click', cerrar);
+  st.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ver(i + 1); if (e.key === 'ArrowLeft') ver(i - 1); if (e.key === 'Escape') cerrar(); });
+}
+</script>
+<script>
+{
+  const tObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('dibujado'); tObs.unobserve(e.target); } }), { threshold: 1, rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.trazo').forEach(t => tObs.observe(t));
+}
+</script>
 <script src="visitas.js" defer></script>
 <script src="asistente.js" defer></script>
 </body>
